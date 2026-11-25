@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+:root {
+  font-family: 'DM Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  color: #1F241E;
+  background-color: #F7F3E8;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Editorial Research Palette */
+  --ivory: #F7F3E8;
+  --ivory-subtle: #EFEBDC;
+  --paper: #FFFCF5;
+  --card-bg: #FFFFFF;
+  
+  --emerald: #145A42;
+  --emerald-dark: #0D3225;
+  --emerald-hover: #196D50;
+  --emerald-soft: #EAF3EE;
+  --emerald-glow: rgba(20, 90, 66, 0.18);
+
+  --vermilion: #E65336;
+  --vermilion-hover: #CF4429;
+  --vermilion-soft: #FDEEEB;
+  --vermilion-glow: rgba(230, 83, 54, 0.18);
+
+  --ink: #1F241E;
+  --ink-secondary: #42493E;
+  --muted: #797E70;
+  --muted-light: #9B9F93;
+  --line: #DDDCCF;
+  --line-subtle: #E9E7DC;
+
+  --gold: #B68625;
+  --gold-soft: #FDF7E7;
+  --blue: #235F8E;
+  --blue-soft: #ECF4FB;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(20, 30, 20, 0.04);
+  --shadow-sm: 0 2px 6px rgba(20, 30, 20, 0.06);
+  --shadow-md: 0 6px 18px rgba(20, 30, 20, 0.08);
+  --shadow-lg: 0 14px 34px rgba(20, 30, 20, 0.12);
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 240ms;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--ivory);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+body, button, textarea, input, select {
+  font-family: 'DM Sans', 'Noto Sans Devanagari', sans-serif;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--emerald);
+  color: var(--paper);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C9C8B9;
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #AFAEA0;
+}

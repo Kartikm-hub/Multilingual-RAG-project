@@ -1,0 +1,61 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Testing / tooling
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Environment secrets (never commit real keys)
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+
+# Large / generated model artifacts
+models/**
+!models/.gitkeep
+*.bin
+*.pt
+*.onnx
+*.safetensors
+
+# Generated embeddings / vector indexes (Day 2+)
+data/processed/**
+!data/processed/.gitkeep
+*.faiss
+*.index
+*.pkl
+*.pickle
+*.npy
+*.npz
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.log
+
+# Private datasets — keep folder structure, ignore actual PDFs by default
+# Remove these two lines if you intentionally want to version small sample PDFs.
+data/raw/hindi/*.pdf
+data/raw/english/*.pdf
+data/evaluation/**
+!data/evaluation/.gitkeep

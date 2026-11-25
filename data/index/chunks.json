@@ -1,0 +1,559 @@
+[
+  {
+    "chunk_id": "doc_001_chunk_001",
+    "document_id": "doc_001",
+    "document_name": "hindi_rag_practice.pdf",
+    "language": "hi",
+    "page_number": 1,
+    "page_numbers": [
+      1
+    ],
+    "text": "IIIII III: RAG IIIIII\nIIII 1: IIIIIIIII IIIII\nसामुदायिक बगीचा एक साझा स्थान होता है, जहाँ लोग फल, सब्जियाँ, जड़ी-बूटियाँ और फूल उगाते हैं। लोग मिलकर मिट्टी\nतैयार करते हैं, बीज बोते हैं, पौधों को पानी देते हैं और खरपतवार हटाते हैं। ऐसे बगीचे ताज़ा भोजन उपलब्ध करा सकते हैं और\nलोगों को प्रकृति के बारे में सीखने में मदद करते हैं।\nपौधों को बढ़ने के लिए सूर्य का प्रकाश, पानी, हवा और पोषक तत्व चाहिए। जड़ें मिट्टी से पानी और खनिज अवशोषित\nकरती हैं, जबकि पत्तियाँ सूर्य के प्रकाश की सहायता से भोजन बनाने में मदद करती हैं। फलों के छिलकों और सूखी पत्तियों\nसे बनी खाद मिट्टी की गुणवत्ता सुधार सकती है।\nसामुदायिक बगीचे पड़ोस के लोगों को एक-दूसरे के करीब लाते हैं। लोग बागवानी की सलाह साझा करते हैं, उपज बाँटते हैं और\nपर्यावरण को हरा-भरा बनाते हैं। बगीचे को स्वस्थ रखने के लिए आवश्यकतानुसार पानी देना, पानी की बर्बादी से बचना और\nकीटों को नियंत्रित करने के उचित तरीके अपनाना चाहिए।\nIIII 2: IIII IIIII\nस्वच्छ पानी मनुष्यों, जानवरों और पौधों के लिए महत्वपूर्ण है। हम टपकते नलों की मरम्मत करके, दाँत साफ करते समय"
+  },
+  {
+    "chunk_id": "doc_001_chunk_002",
+    "document_id": "doc_001",
+    "document_name": "hindi_rag_practice.pdf",
+    "language": "hi",
+    "page_number": 1,
+    "page_numbers": [
+      1
+    ],
+    "text": "त तरीके अपनाना चाहिए।\nIIII 2: IIII IIIII\nस्वच्छ पानी मनुष्यों, जानवरों और पौधों के लिए महत्वपूर्ण है। हम टपकते नलों की मरम्मत करके, दाँत साफ करते समय\nनल बंद रखकर और जहाँ उचित हो वहाँ पाइप की जगह बाल्टी का उपयोग करके पानी बचा सकते हैं।\nवर्षा जल संचयन में बारिश के पानी को इकट्ठा करके बाद में उपयोग के लिए सुरक्षित रखा जाता है। इस पानी का उपयोग\nबगीचों में किया जा सकता है और नालियों में बहने वाले पानी की मात्रा कम हो सकती है। हर घर पानी का सावधानी से उपयोग\nकरने के लिए छोटे-छोटे कदम उठा सकता है।\nIIIIII II IIIII IIIIII\nप्रश्न 1: सामुदायिक बगीचा क्या होता है?\nउत्तर: यह एक साझा स्थान है जहाँ लोग फल, सब्जियाँ, जड़ी-बूटियाँ और फूल उगाते हैं।\nप्रश्न 2: पौधों का कौन-सा भाग पानी और खनिज अवशोषित करता है?\nउत्तर: जड़ें मिट्टी से पानी और खनिज अवशोषित करती हैं।\nप्रश्न 3: खाद पौधों की कैसे मदद कर सकती है?\nउत्तर: खाद मिट्टी की गुणवत्ता सुधार सकती है।\nप्रश्न 4: पानी बचाने के दो तरीके बताइए।\nउत्तर: टपकते नलों की मरम्मत करना और दाँत साफ करते समय नल बंद रखना।\nप्रश्न 5: वर्षा जल संचयन क्या है?"
+  },
+  {
+    "chunk_id": "doc_001_chunk_003",
+    "document_id": "doc_001",
+    "document_name": "hindi_rag_practice.pdf",
+    "language": "hi",
+    "page_number": 1,
+    "page_numbers": [
+      1
+    ],
+    "text": "सकती है।\nप्रश्न 4: पानी बचाने के दो तरीके बताइए।\nउत्तर: टपकते नलों की मरम्मत करना और दाँत साफ करते समय नल बंद रखना।\nप्रश्न 5: वर्षा जल संचयन क्या है?\nउत्तर: बारिश के पानी को इकट्ठा करके बाद में उपयोग के लिए सुरक्षित रखना वर्षा जल संचयन कहलाता है।"
+  },
+  {
+    "chunk_id": "doc_002_chunk_001",
+    "document_id": "doc_002",
+    "document_name": "sample_jalvayu_hi.pdf",
+    "language": "hi",
+    "page_number": 1,
+    "page_numbers": [
+      1,
+      2
+    ],
+    "text": "नवीकरणीय ऊर्जा में सौर ऊर्जा, पवन ऊर्जा और जलविद्युत शामिल हैं। भारत में सौर ऊर्जा क्षमता\n\nजलवायु परिवर्तन एक गंभीर वैश्विक चुनौती है। हिंदी और अंग्रेजी दस्तावेजों से जानकारी प्राप्त करन"
+  },
+  {
+    "chunk_id": "doc_003_chunk_001",
+    "document_id": "doc_003",
+    "document_name": "english_rag_practice.pdf",
+    "language": "en",
+    "page_number": 1,
+    "page_numbers": [
+      1
+    ],
+    "text": "English Text for RAG Practice\nTopic 1: Community Gardens\nA community garden is a shared space where people grow fruits, vegetables, herbs, and flowers.\nResidents work together to prepare the soil, plant seeds, water plants, and remove weeds. These\ngardens can provide fresh food and help people learn about nature.\nPlants need sunlight, water, air, and nutrients to grow. Roots absorb water and minerals from the soil,\nwhile leaves use sunlight to help make food. Compost made from fruit peels and dry leaves can improve\nsoil quality.\nCommunity gardens bring neighbors together. People exchange gardening advice, share harvests, and\ncreate a greener environment. Volunteers can keep a garden healthy by watering plants when needed,\navoiding water waste, and managing pests responsibly.\nTopic 2: Saving Water\nFresh water is important for people, animals, and plants. We can save water by fixing leaking taps,"
+  },
+  {
+    "chunk_id": "doc_003_chunk_002",
+    "document_id": "doc_003",
+    "document_name": "english_rag_practice.pdf",
+    "language": "en",
+    "page_number": 1,
+    "page_numbers": [
+      1
+    ],
+    "text": "managing pests responsibly.\nTopic 2: Saving Water\nFresh water is important for people, animals, and plants. We can save water by fixing leaking taps,\nturning off the tap while brushing our teeth, and using a bucket instead of a hose when appropriate.\nRainwater harvesting collects and stores rain for later use. It can help water gardens and reduce the\namount of rainwater flowing into drains. Every household can take small steps to use water carefully.\nQuestion and Answer Practice\nQ1. What is a community garden?\nA1. It is a shared space where people grow fruits, vegetables, herbs, and flowers.\nQ2. Which part of a plant absorbs water and minerals?\nA2. The roots absorb water and minerals from the soil.\nQ3. How can compost help plants?\nA3. Compost can improve soil quality.\nQ4. Give two ways to save water.\nA4. Fix leaking taps and turn off the tap while brushing teeth.\nQ5. What is rainwater harvesting?\nA5. It is the collection and storage of rainwater for later use."
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p1_c001",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 1,
+    "language": "hi",
+    "text": "AUTOMATION USING AI AGENTS\nDetailed Academic Report\nSUMMER CERTIFICATION COURSE\nSubmitted By\n[Your Name]\nRoll Number\n[Your Roll Number]\nBranch / Program\n[Your Branch]\nSemester\n[Your Semester]\nCollege / University\n[College Name]\nCourse Provider\n[Course Provider]\nCourse Duration\n[Start Date – End Date]\nAcademic Session\nAcademic Session 2026–27\nSubmitted in partial fulfillment of academic requirements."
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p2_c002",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 2,
+    "language": "hi",
+    "text": "AUTOMATION USING AI AGENTS\nAcademic Report\n2\nCERTIFICATE\nThis page is reserved for insertion of the official course completion certificate. The original certificate issued by\nthe course provider may be placed below or attached as a separate supporting document.\nCOURSE COMPLETION CERTIFICATE — PLACEHOLDER"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p3_c003",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 3,
+    "language": "hi",
+    "text": "AUTOMATION USING AI AGENTS\nAcademic Report\n3\nDECLARATION\nI hereby declare that this report is an authentic academic record of the knowledge and skills acquired during the\ncertification course titled “Automation Using AI Agents.” The report has been prepared for academic submission\nand presents the concepts, technologies, learning exercises, and practical understanding developed during the\ncourse. Where a practical application is described without confirmed evidence of implementation, it is prese"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p3_c004",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 3,
+    "language": "hi",
+    "text": " confirmed evidence of implementation, it is presented\nas a workflow example, practical concept, or application studied during the course rather than as a claim of\ncompleted project work.\nStudent Signature: ______________________________\nName: [Your Name]\nDate: ____________________"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p4_c005",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 4,
+    "language": "hi",
+    "text": "AUTOMATION USING AI AGENTS\nAcademic Report\n4\nACKNOWLEDGEMENT\nI express my sincere gratitude to my college and department for providing the academic environment and\nencouragement required to undertake this certification course. I am thankful to the faculty members for their\nguidance and support throughout my learning. I also acknowledge the course instructors and the learning\nresources and platforms that provided the technical material used during the course. The exposure to AI agents,\nautomation"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p4_c006",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 4,
+    "language": "hi",
+    "text": " the course. The exposure to AI agents,\nautomation, APIs, machine learning, and AI-assisted development has contributed meaningfully to my technical\nlearning and academic growth."
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p5_c007",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 5,
+    "language": "hi",
+    "text": "AUTOMATION USING AI AGENTS\nAcademic Report\n5\nABSTRACT\nThis report presents the learning experience gained during the summer certification course “Automation Using AI\nAgents.” The course introduced the foundations of Artificial Intelligence, automation, Agentic AI, AI agents,\nworkflow orchestration, API integration, local AI, messaging automation, LangChain, LangGraph, Python,\nmachine learning, career automation, GitHub automation, and AI-assisted development. A central theme of the\ncourse was th"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p5_c008",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 5,
+    "language": "hi",
+    "text": " development. A central theme of the\ncourse was that practical AI systems are not limited to a language model or prompt; they require tools, data,\nAPIs, state, workflows, validation, testing, and error handling.\nThe learning progression moved from fundamental concepts to applied workflow design. n8n was studied as a\nworkflow automation environment, while REST APIs and HTTP methods provided the basis for connecting\nsoftware services. Docker and Ollama introduced local deployment and local model c"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p5_c009",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 5,
+    "language": "hi",
+    "text": "lama introduced local deployment and local model concepts. Messaging\nplatforms demonstrated event-driven automation, and LangChain and LangGraph introduced structured and\nstateful AI application development. Python, NumPy, pandas, Google Colab, Kaggle, and scikit-learn provided a\nfoundation for data processing and machine-learning workflows. Additional modules connected AI automation\nwith career workflows, GitHub, and AI-assisted software development.\nOverall, the course strengthened technical a"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p5_c010",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 5,
+    "language": "hi",
+    "text": "ment.\nOverall, the course strengthened technical awareness, practical problem-solving, and understanding of modern\nAI systems. It provided a foundation for continued learning in AI engineering, RAG, multi-agent systems,\nproduction automation, advanced machine learning, deployment, monitoring, and evaluation."
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p6_c011",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 6,
+    "language": "hi",
+    "text": "AUTOMATION USING AI AGENTS\nAcademic Report\n6\nTABLE OF CONTENTS\n1. Introduction ........................................................\n2. About the Certification Course ........................................................\n3. Objectives of the Course ........................................................\n4. Technology and Tool Stack ........................................................\n5. Module 1 — Agentic AI & n8n Foundations ........................................................\n6."
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p6_c012",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 6,
+    "language": "hi",
+    "text": "...............................................\n6. Module 2 — Local AI & Messaging Automation ........................................................\n7. Module 3 — LangChain, Memory & LangGraph ........................................................\n8. Module 4 — Python, Machine Learning & Career Automation ........................................................\n9. Practical Applications ........................................................\n10. Skills Acquired ............................."
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p6_c013",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 6,
+    "language": "hi",
+    "text": "\n10. Skills Acquired ........................................................\n11. Challenges and Problem-Solving ........................................................\n12. Learning Outcomes ........................................................\n13. Personal Reflection ........................................................\n14. Future Scope ........................................................\n15. Conclusion ........................................................\n16. References ........."
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p6_c014",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 6,
+    "language": "hi",
+    "text": ".........................\n16. References ........................................................\n17. Appendix ........................................................\nNote: Page numbers are generated by the final PDF layout. This contents page is structured to remain readable even if\npagination changes after edits."
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p7_c015",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 7,
+    "language": "hi",
+    "text": "AUTOMATION USING AI AGENTS\nAcademic Report\n7\n1. INTRODUCTION\nArtificial Intelligence\nArtificial Intelligence (AI) refers to computational systems designed to perform tasks that normally require\nhuman-like capabilities such as learning, pattern recognition, language understanding, reasoning, and decision\nsupport. Modern AI increasingly combines large language models with external tools and structured workflows.\nAutomation\nAutomation is the use of software and systems to execute repeatable tasks w"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p7_c016",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 7,
+    "language": "hi",
+    "text": "software and systems to execute repeatable tasks with limited manual intervention.\nTraditional automation generally follows predefined rules and sequences, making it effective for predictable\nprocesses.\nAI Agents and Agentic AI\nAI agents extend automation by combining an AI model with tools, context, state, and decision-making\ncapabilities. Agentic AI refers to systems that can interpret a goal, select appropriate actions, use tools, process\nresults, and continue through multiple steps. The key "
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p7_c017",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 7,
+    "language": "hi",
+    "text": "lts, and continue through multiple steps. The key distinction is that an agent can adapt its next action\naccording to the information available during execution.\nTraditional Automation versus Agentic Workflows\nTraditional workflows normally follow a fixed path: trigger → action → output. An agentic workflow may instead\nfollow: goal → reasoning or decision → tool use → observation → next action → final result. This makes agentic\nsystems useful for tasks where inputs or required actions are not co"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p7_c018",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 7,
+    "language": "hi",
+    "text": " tasks where inputs or required actions are not completely predictable.\nRole of APIs, Tools, Memory, State, and Workflow Engines\nAPIs connect software systems and allow workflows to exchange data. Tools give an AI system access to\nfunctions beyond text generation. Memory and state preserve relevant information across steps or interactions.\nWorkflow engines such as n8n coordinate triggers, transformations, API calls, branching, error paths, and\noutputs. Together, these components turn an AI model"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p7_c019",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 7,
+    "language": "hi",
+    "text": "tputs. Together, these components turn an AI model into a more complete application.\n2. ABOUT THE CERTIFICATION COURSE\nCourse Overview\nThe certification course titled “Automation Using AI Agents” was undertaken during the summer vacation to\ndevelop an applied understanding of AI-driven automation. The learning progression covered agentic AI\nconcepts, workflow automation, API integration, local AI, messaging systems, LangChain, LangGraph, Python,\nmachine learning, career automation, GitHub automa"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p7_c020",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 7,
+    "language": "hi",
+    "text": "machine learning, career automation, GitHub automation, and AI-assisted development.\nPurpose and Practical Orientation\nThe course was oriented toward understanding how modern AI systems are assembled rather than treating an AI\nmodel as an isolated component. Learning exercises connected concepts with workflow design, API requests,\ndata processing, tool calling, state management, and software-development practices.\nLearning Progression\nThe progression moved from foundations to implementation conc"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p7_c021",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 7,
+    "language": "hi",
+    "text": "sion moved from foundations to implementation concepts: understanding agents and n8n; working\nwith APIs and local models; exploring messaging automation; studying LangChain and LangGraph; applying\nPython and machine-learning concepts; and finally examining career, GitHub, and AI-assisted development\nworkflows.\n3. OBJECTIVES OF THE COURSE"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p8_c022",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 8,
+    "language": "hi",
+    "text": "AUTOMATION USING AI AGENTS\nAcademic Report\n8\nCore Objectives\nThe major objectives were to understand Agentic AI and AI agents; learn n8n and workflow automation;\nunderstand API integration; study LangChain and LangGraph; develop awareness of machine-learning\nworkflows; explore messaging automation; understand GitHub automation; and use AI-assisted development\nconcepts.\nExpected Learning Capabilities\nThe course was designed to build the ability to reason about an automation problem as a sequence "
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p8_c023",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 8,
+    "language": "hi",
+    "text": " reason about an automation problem as a sequence of inputs,\ndecisions, tools, state transitions, outputs, and error-handling paths. It also aimed to strengthen practical\nsoftware-development and problem-solving awareness.\n4. TECHNOLOGY AND TOOL STACK\nTechnology\nWhat it is\nWhat was learned\nn8n\nWorkflow automation platform\nLearned workflow design, nodes, triggers, expressions, credentials, branching, execution and e\nGemini\nGenerative AI / language-model service\nStudied its role as an AI component"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p8_c024",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 8,
+    "language": "hi",
+    "text": "-model service\nStudied its role as an AI component within automation and model-based workflows.\nREST APIs\nWeb service interface style\nLearned endpoints, HTTP methods, headers, parameters, JSON, authentication, chaining and p\nHTTP\nProtocol for web communication\nStudied request/response methods and how APIs communicate through HTTP.\nTelegram\nMessaging platform with bot APIs\nStudied message triggers and automated responses.\nWhatsApp Cloud API\nProgrammatic WhatsApp messaging interface\nStudied authen"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p8_c025",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 8,
+    "language": "hi",
+    "text": "mmatic WhatsApp messaging interface\nStudied authentication, webhooks, text/media messages, templates and branching.\nDocker\nContainerization platform\nStudied local deployment and reproducible application environments.\nOllama\nLocal AI model runtime\nStudied local model execution as an alternative to remote inference for selected workflows.\nLangChain\nFramework for LLM applications\nStudied chat models, messages, prompts, chains, runnables, tools, agents and structured outpu\nLangGraph\nFramework for st"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p8_c026",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 8,
+    "language": "hi",
+    "text": "ts and structured outpu\nLangGraph\nFramework for stateful graph-based AI workflows\nStudied StateGraph, nodes, edges, conditional transitions, START/END, compile and invoke.\nPython\nGeneral-purpose programming language\nStudied core data structures, functions, comprehensions and modules.\nNumPy\nNumerical Python library\nStudied arrays and numerical operations.\npandas\nData-analysis library\nStudied DataFrames, manipulation and cleaning.\nGoogle Colab\nCloud notebook environment\nStudied running Python note"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p8_c027",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 8,
+    "language": "hi",
+    "text": "d notebook environment\nStudied running Python notebooks and installing packages.\nKaggle\nData-science platform\nStudied datasets and machine-learning experimentation.\nscikit-learn\nMachine-learning library\nStudied estimators, preprocessing, pipelines, evaluation and model comparison.\nLinkedIn APIs\nDeveloper interfaces for LinkedIn services Studied API, OAuth, content workflow, scheduling, approval and logging concepts.\nGitHub\nSoftware development and repository platform\nStudied repository automatio"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p8_c028",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 8,
+    "language": "hi",
+    "text": "d repository platform\nStudied repository automation, REST API, pull-request workflows and secrets.\nGitHub Actions\nRepository automation system\nStudied YAML workflows and automated development tasks.\nClaude Code\nAI-assisted development tool\nStudied repository context, coding assistance, debugging, testing and iterative development.\n5. MODULE 1 — AGENTIC AI & N8N FOUNDATIONS\nAgentic AI\nAgentic AI combines an AI model with tools, context, state, and an execution loop. An AI agent can interpret an\no"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p8_c029",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 8,
+    "language": "hi",
+    "text": " an execution loop. An AI agent can interpret an\nobjective, decide which action or tool is relevant, observe the result, and continue until the task reaches an\nappropriate stopping point. Compared with a fixed workflow, the agent has more flexibility in choosing its next\nstep.\nAI Agents\nAn AI agent can be understood as a software component that uses an AI model to make decisions while\ninteracting with external tools or information sources. Agents are particularly useful when the exact sequence o"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p8_c030",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 8,
+    "language": "hi",
+    "text": " are particularly useful when the exact sequence of\nactions cannot be completely predetermined."
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p9_c031",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 9,
+    "language": "hi",
+    "text": "AUTOMATION USING AI AGENTS\nAcademic Report\n9\nTools, Decision-Making and Multi-Step Execution\nTools may include APIs, databases, messaging services, search functions, code execution, or other software\noperations. The model determines when a tool is useful, receives the result, and uses that information in the next\nstage. Multi-step execution therefore combines reasoning, action, observation, and continuation.\nn8n\nn8n is a workflow automation platform based on connected nodes. A workflow can start"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p9_c032",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 9,
+    "language": "hi",
+    "text": "orm based on connected nodes. A workflow can start from a trigger, transform\ndata, call external services, branch according to conditions, and produce an output. Important concepts include\nnodes, triggers, credentials, expressions, data flow, and workflow execution.\nn8n Architecture and Workflow Concepts\nA workflow is represented as a connected sequence or graph of nodes. Triggers start execution, action nodes\nperform operations, expressions dynamically reference data, and credentials securely p"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p9_c033",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 9,
+    "language": "hi",
+    "text": "mically reference data, and credentials securely provide access to external\nservices. Data moves between nodes, allowing one operation to use the output of another.\nREST APIs\nREST APIs expose resources through HTTP endpoints. Common methods include GET for retrieving\ninformation, POST for creating or submitting data, PUT for replacing resources, PATCH for partial updates, and\nDELETE for removal. Requests may contain headers, query parameters, JSON bodies, and authentication\ninformation.\nAPI Chai"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p9_c034",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 9,
+    "language": "hi",
+    "text": "N bodies, and authentication\ninformation.\nAPI Chaining, Pagination and Error Handling\nAPI chaining means using the result of one API request as input to another. Pagination is required when an API\nreturns large collections in multiple pages. Robust workflows also validate responses, handle authentication\nfailures, retry suitable transient failures, record useful logs, and route execution to error paths.\nDocker, Local n8n and Ollama\nDocker provides a portable way to package and run applications i"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p9_c035",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 9,
+    "language": "hi",
+    "text": "s a portable way to package and run applications in containers. It can be used to deploy n8n\nlocally in a controlled environment. Ollama supports running compatible AI models locally, allowing\nexperimentation with local inference and reducing dependence on remote model endpoints for selected use\ncases.\n6. MODULE 2 — LOCAL AI & MESSAGING AUTOMATION\nTelegram Automation\nTelegram bots can receive messages and trigger automated workflows. A typical learning exercise involves a\nmessage trigger, proces"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p9_c036",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 9,
+    "language": "hi",
+    "text": "arning exercise involves a\nmessage trigger, processing step, optional AI response, and automated reply. This demonstrates event-driven\nautomation and the connection between messaging platforms and workflow systems.\nWhatsApp Cloud API\nThe WhatsApp Cloud API enables programmatic messaging through API requests. Important concepts include\nAPI setup, authentication, sending and receiving messages, webhooks, text and media messages, images,\nbinary data, templates, and branching logic.\nAdvanced Workflo"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p9_c037",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 9,
+    "language": "hi",
+    "text": ", templates, and branching logic.\nAdvanced Workflow Concepts\nReliable messaging workflows require validation before processing, retries for suitable failures, logging for\ndiagnosis, failure handling, monitoring, and explicit error paths. These controls help separate successful\nexecution from exceptional conditions and make workflows easier to maintain.\n7. MODULE 3 — LANGCHAIN, MEMORY & LANGGRAPH"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p10_c038",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 10,
+    "language": "hi",
+    "text": "AUTOMATION USING AI AGENTS\nAcademic Report\n10\nLangChain\nLangChain is a framework for developing applications around language models. Relevant concepts include chat\nmodels, messages, prompt templates, chains, runnables, tools, tool calling, agents, and structured output. These\nabstractions help organize model interactions and connect language models with external operations.\nMemory and State\nConversation state represents information that needs to remain available during an interaction or workflow"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p10_c039",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 10,
+    "language": "hi",
+    "text": "remain available during an interaction or workflow.\nShort-term memory can preserve recent conversational context, while agent state can store structured\ninformation required by later nodes or decisions. Persistence allows selected state to survive beyond a single\nexecution.\nLangGraph\nLangGraph provides a graph-oriented approach for building stateful AI workflows. A StateGraph represents state\nand connected nodes. Edges define transitions, while conditional edges allow the next step to depend on "
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p10_c040",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 10,
+    "language": "hi",
+    "text": "onditional edges allow the next step to depend on current\ninformation. START and END identify workflow boundaries. A graph is compiled before it is invoked, enabling\nstructured execution of stateful workflows.\nBeginner-Friendly View\nA useful mental model is to think of LangChain as a set of building blocks for model-based applications and\nLangGraph as a way to organize those components into a controlled stateful graph. This distinction helps explain\nwhy graphs are useful when an AI workflow need"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p10_c041",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 10,
+    "language": "hi",
+    "text": "ain\nwhy graphs are useful when an AI workflow needs branching, repeated steps, or persistent state.\n8. MODULE 4 — PYTHON, MACHINE LEARNING & CAREER\nAUTOMATION\nPython Fundamentals\nPython topics included lists, tuples, sets, dictionaries, functions, comprehensions, and modules. These structures\nare important for organizing data, writing reusable logic, and building automation scripts.\nNumPy and pandas\nNumPy provides arrays and efficient numerical operations. pandas provides DataFrames and tools fo"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p10_c042",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 10,
+    "language": "hi",
+    "text": "perations. pandas provides DataFrames and tools for data\nmanipulation and cleaning. Together they form a common foundation for practical data-processing workflows.\nGoogle Colab and Kaggle\nGoogle Colab provides a notebook environment for running Python and installing packages. Kaggle provides\ndatasets and an environment for machine-learning experimentation. These platforms support iterative learning,\ndata exploration, and model development.\nMachine Learning\nThe machine-learning concepts studied i"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p10_c043",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 10,
+    "language": "hi",
+    "text": "e Learning\nThe machine-learning concepts studied included problem framing, features, targets, train-test splitting,\npreprocessing, regression, classification, estimators, pipelines, evaluation metrics, data leakage, and model\ncomparison. The focus was on understanding the overall workflow from defining a problem through evaluating a\nmodel.\nLinkedIn Automation\nThe course covered developer concepts, APIs, OAuth, content workflows, scheduling, approvals, and logging in\nthe context of career-related"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p10_c044",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 10,
+    "language": "hi",
+    "text": "vals, and logging in\nthe context of career-related automation. These concepts illustrate how authenticated services can be\nincorporated into structured workflows."
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p11_c045",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 11,
+    "language": "hi",
+    "text": "AUTOMATION USING AI AGENTS\nAcademic Report\n11\nAI Career Agent\nAn AI career agent can be treated as a workflow concept that extracts job requirements, matches skills, analyzes\njob descriptions, examines resume information, and produces structured outputs. It can connect these steps into\na repeatable career-analysis workflow without assuming that a particular implementation was completed.\nGitHub Automation\nGitHub automation concepts included repository automation, the GitHub REST API, GitHub Actio"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p11_c046",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 11,
+    "language": "hi",
+    "text": "tory automation, the GitHub REST API, GitHub Actions, YAML\nworkflows, pull-request automation, and secrets. These mechanisms can automate software-development tasks\nwhile keeping credentials separate from source code.\nClaude Code and AI-Assisted Development\nAI-assisted development can use repository context to support feature development, coding assistance,\ndebugging, testing, iterative development, and project refinement. The important learning point is that AI\nassistance works most effectively"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p11_c047",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 11,
+    "language": "hi",
+    "text": "point is that AI\nassistance works most effectively when combined with human review, testing, and incremental validation.\n9. PRACTICAL APPLICATIONS\nA. AI-Powered Messaging Assistant\nInput: an incoming message. Processing: validation and interpretation. AI component: language-model response\ngeneration where appropriate. Tools/APIs: messaging API and workflow nodes. State/memory: conversation\ncontext when required. Output: an automated response. Error handling: validation, retries, logging, and an "
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p11_c048",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 11,
+    "language": "hi",
+    "text": "or handling: validation, retries, logging, and an error\npath. This is presented as a practical workflow example.\nB. AI Career Analysis Workflow\nInput: job description and resume information. Processing: extraction and normalization of requirements. AI\ncomponent: structured skill and requirement analysis. Tools/APIs: document or text processing and optional\nexternal services. State/memory: extracted requirements and matching results. Output: structured analysis. Error\nhandling: missing fields, in"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p11_c049",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 11,
+    "language": "hi",
+    "text": "tured analysis. Error\nhandling: missing fields, invalid input, and model-output validation.\nC. Automated Job-Search Workflow\nInput: search criteria. Processing: retrieve and filter job information. AI component: classify or summarize relevant\nroles. Tools/APIs: job-related data sources where available. State/memory: previously processed opportunities.\nOutput: organized job information. Error handling: API limits, missing data, and duplicate results.\nD. AI-Assisted Software Development Workflow\nI"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p11_c050",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 11,
+    "language": "hi",
+    "text": "ts.\nD. AI-Assisted Software Development Workflow\nInput: feature request or issue. Processing: understand repository context, plan changes, implement, and test. AI\ncomponent: coding assistance. Tools/APIs: repository tools and development environment. State/memory:\nrepository context and task progress. Output: reviewed code changes. Error handling: failed tests, incorrect\nassumptions, and iterative debugging.\nE. API-Based Automation Workflow\nInput: event or scheduled trigger. Processing: call one"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p11_c051",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 11,
+    "language": "hi",
+    "text": ": event or scheduled trigger. Processing: call one or more REST endpoints. AI component: optional\ninterpretation or transformation. Tools/APIs: HTTP/REST services. State/memory: request results and execution\nmetadata. Output: updated system or notification. Error handling: authentication, invalid requests, timeouts,\nretries, and logging.\nF. Stateful AI-Agent Workflow\nInput: a user goal. Processing: agent decides actions, invokes tools, observes results, and updates state. AI\ncomponent: agent rea"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p11_c052",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 11,
+    "language": "hi",
+    "text": "esults, and updates state. AI\ncomponent: agent reasoning and tool selection. Tools/APIs: selected external tools. State/memory: workflow\nstate and relevant context. Output: completed task or controlled stopping point. Error handling: tool failures,\ninvalid state, and termination conditions."
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p12_c053",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 12,
+    "language": "hi",
+    "text": "AUTOMATION USING AI AGENTS\nAcademic Report\n12\n10. SKILLS ACQUIRED\nSkill Area\nLearning Evidence\nAI and Agentic AI\nUnderstanding agents, tools, decision-making and multi-step execution.\nWorkflow automation\nDesigning connected trigger, processing, branching and output stages.\nAPI integration\nWorking with REST endpoints, HTTP methods, JSON, authentication and chaining.\nLLM applications\nConnecting language-model capabilities with structured application workflows.\nLangChain\nUnderstanding prompts, mess"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p12_c054",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 12,
+    "language": "hi",
+    "text": "n workflows.\nLangChain\nUnderstanding prompts, messages, chains, tools, agents and structured outputs.\nLangGraph\nUnderstanding stateful graph-based workflows and conditional execution.\nLocal AI\nUnderstanding local model execution and local automation concepts.\nPython\nUsing core language structures for automation and data work.\nData processing\nWorking with arrays, DataFrames, manipulation and cleaning.\nMachine learning\nUnderstanding the end-to-end ML workflow and evaluation concepts.\nMessaging aut"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p12_c055",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 12,
+    "language": "hi",
+    "text": "ML workflow and evaluation concepts.\nMessaging automation\nUnderstanding Telegram and WhatsApp workflow concepts.\nCareer automation\nUnderstanding job analysis, skill matching and structured career workflows.\nGitHub automation\nUnderstanding APIs, Actions, YAML, pull requests and secrets.\nAI-assisted development\nUsing AI support for feature work, debugging and testing with human review.\nDebugging\nIsolating failures and validating inputs, outputs, credentials and configuration.\nProblem solving\nBreak"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p12_c056",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 12,
+    "language": "hi",
+    "text": "edentials and configuration.\nProblem solving\nBreaking complex workflows into testable components and controlled execution paths.\n11. CHALLENGES AND PROBLEM-SOLVING\nCommon Challenges\nThe learning process involved understanding API authentication, incorrect request formats, JSON and data\nmapping, workflow failures, credentials, webhooks, model outputs, state management, debugging, and\nenvironment configuration.\nGeneral Problem-Solving Approach\nA systematic debugging process is useful: first isolat"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p12_c057",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 12,
+    "language": "hi",
+    "text": "stematic debugging process is useful: first isolate the failing component, inspect inputs and outputs, verify\ncredentials and endpoint details, validate JSON structure, test individual API requests, examine workflow\nexecution data, and then reconnect the components. Logging and explicit error paths make failures easier to\nidentify. For model outputs, structured formats and validation reduce ambiguity. For stateful workflows, defining\nwhat state is required and where it changes helps prevent inco"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p12_c058",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 12,
+    "language": "hi",
+    "text": "s required and where it changes helps prevent inconsistent execution.\n12. LEARNING OUTCOMES\nTechnical Knowledge\nThe course developed a broader understanding of AI agents, workflow automation, APIs, LLM applications, local\nAI, LangChain, LangGraph, Python, data processing, machine learning, messaging automation, GitHub\nautomation, and AI-assisted development.\nPractical Understanding\nA major outcome was learning to view AI applications as systems rather than isolated prompts. A useful\nimplementati"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p12_c059",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 12,
+    "language": "hi",
+    "text": "ather than isolated prompts. A useful\nimplementation must connect models with tools, data, state, workflows, testing, and error handling."
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p13_c060",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 13,
+    "language": "hi",
+    "text": "AUTOMATION USING AI AGENTS\nAcademic Report\n13\nProblem-Solving and Workflow Design\nThe course strengthened the ability to break a problem into triggers, processing stages, decisions, API calls,\nstate transitions, outputs, and failure paths. This approach is transferable to many software and automation\nproblems.\nModern AI Awareness\nThe course provided awareness of how contemporary AI systems combine language models with software\ninfrastructure. It also introduced the importance of evaluation, moni"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p13_c061",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 13,
+    "language": "hi",
+    "text": "also introduced the importance of evaluation, monitoring, security, reproducibility, and human\nreview in practical systems.\n13. PERSONAL REFLECTION\nReflection\nDuring this certification course, my understanding of Artificial Intelligence changed from viewing AI mainly as a\nmodel or a prompt-based technology to viewing it as a complete engineering system. I learned that useful AI\napplications require more than generating an answer. They require tools, APIs, data, state, workflows, testing,\nand err"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p13_c062",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 13,
+    "language": "hi",
+    "text": "ls, APIs, data, state, workflows, testing,\nand error handling.\nLearning Perspective\nWorking through concepts such as n8n, API integration, LangChain, LangGraph, Python, machine learning,\nmessaging automation, GitHub automation, and AI-assisted development helped me connect different areas of\ntechnology. I also developed a stronger appreciation for debugging and systematic problem-solving because an\nautomated system must handle real inputs, failures, and changing conditions.\nKey Realization\nOne o"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p13_c063",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 13,
+    "language": "hi",
+    "text": "es, and changing conditions.\nKey Realization\nOne of the most important lessons I gained was: “AI is not only about using a model or writing prompts; practical\nAI systems require tools, APIs, data, state, workflows, testing, and error handling.” This perspective has made my\nunderstanding of AI more practical and engineering-oriented.\n14. FUTURE SCOPE\nAdvanced AI Systems\nFuture learning can extend toward advanced AI agents, Retrieval-Augmented Generation (RAG), multi-agent\nsystems, and AI engineer"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p13_c064",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 13,
+    "language": "hi",
+    "text": "ration (RAG), multi-agent\nsystems, and AI engineering. These areas build upon the foundations of tools, state, workflow orchestration, and\nmodel integration.\nProduction and Deployment\nProduction automation introduces additional requirements such as deployment, monitoring, evaluation, security,\nreliability, observability, and controlled updates. Understanding these areas is important for moving from learning\nexercises to dependable real-world systems.\nAdvanced Development\nFurther study can includ"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p13_c065",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 13,
+    "language": "hi",
+    "text": "ems.\nAdvanced Development\nFurther study can include advanced machine learning, AI coding agents, evaluation frameworks, scalable\nworkflow architectures, and more sophisticated integrations. These topics can support continued development\ntoward AI engineering and automation-focused software roles.\n15. CONCLUSION"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p14_c066",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 14,
+    "language": "hi",
+    "text": "AUTOMATION USING AI AGENTS\nAcademic Report\n14\nConclusion\nThe “Automation Using AI Agents” certification course provided a broad introduction to the technical foundations\nof modern AI automation. The learning covered Agentic AI, n8n, REST APIs, Docker, local AI with Ollama,\nmessaging automation, LangChain, LangGraph, Python, data processing, machine learning, career automation,\nGitHub workflows, and AI-assisted development.\nOverall Learning Experience\nThe course demonstrated that effective AI aut"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p14_c067",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 14,
+    "language": "hi",
+    "text": "ence\nThe course demonstrated that effective AI automation is a combination of models, software tools, data, APIs,\nworkflow orchestration, state management, testing, and error handling. The knowledge gained provides a\nfoundation for further study and practical exploration of AI engineering, intelligent automation, and software\ndevelopment.\nFinal Statement\nOverall, the certification experience strengthened my technical awareness, problem-solving approach, and\nunderstanding of how AI can be integra"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p14_c068",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 14,
+    "language": "hi",
+    "text": "proach, and\nunderstanding of how AI can be integrated into structured software workflows. It also provided a clear direction\nfor continued learning in advanced AI systems and automation.\n16. REFERENCES\nDocumentation and Learning Resources\nThe report is based on the course learning materials and the official documentation resources associated with the\ntechnologies studied, including n8n, LangChain, LangGraph, Google Gemini, Docker, Ollama, Python, NumPy,\npandas, scikit-learn, WhatsApp Cloud API, "
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p14_c069",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 14,
+    "language": "hi",
+    "text": " NumPy,\npandas, scikit-learn, WhatsApp Cloud API, LinkedIn Developer resources, and GitHub documentation. Specific\ncourse-provider details have not been invented because they were not supplied.\n17. APPENDIX\nCertificate Placeholder\nInsert the actual course completion certificate here.\nScreenshots Placeholder\nInsert relevant screenshots of learning activities, notebooks, APIs, workflow interfaces, or course modules here.\nProject Screenshots Placeholder\nInsert screenshots only for projects or pract"
+  },
+  {
+    "chunk_id": "Automation_Using_AI_Agents_Report.pdf_p14_c070",
+    "document_name": "Automation_Using_AI_Agents_Report.pdf",
+    "page_number": 14,
+    "language": "hi",
+    "text": "lder\nInsert screenshots only for projects or practical work that was actually completed or demonstrated.\nWorkflow Screenshots Placeholder\nInsert workflow diagrams or screenshots where they provide evidence of learning activities.\nAdditional Notes\nThis appendix can contain supporting notes, selected outputs, configuration references, or other evidence\nrelevant to the certification course."
+  }
+]
