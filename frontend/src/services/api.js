@@ -3,7 +3,7 @@
  * Communicates with the FastAPI backend at http://127.0.0.1:8000
  */
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+const API_BASE_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://127.0.0.1:8000" : "");
 
 /**
  * Health check endpoint
@@ -58,6 +58,7 @@ export async function askQuestion({
   top_k = 3,
   response_language = "auto",
   document_filter = null,
+  mode = "generate",
 }) {
   const body = {
     question: question.trim(),
@@ -69,7 +70,13 @@ export async function askQuestion({
     body.document_filter = document_filter;
   }
 
-  const response = await fetch(`${API_BASE_URL}/ask`, {
+  if (mode === "verify") {
+    body.evidence_language = response_language === "auto"
+      ? (/\p{Script=Devanagari}/u.test(question) ? "hi" : "en")
+      : response_language;
+  }
+
+  const response = await fetch(`${API_BASE_URL}${mode === "generate" ? "/ask" : "/search"}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -80,9 +87,21 @@ export async function askQuestion({
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(data.detail || "Unable to process your question at this time.");
+    throw new Error(typeof data.detail === "string" ? data.detail : "Unable to process your question at this time.");
   }
 
+  if (mode === "verify") {
+    return {
+      ...data,
+      answer: data.evidence_supported
+        ? `Possible supporting evidence found.\n\n${data.sources[0]?.text || ""}`
+        : "Insufficient supporting evidence in the retrieved passages.",
+      sourceLabel: data.evidence_supported ? "Possible supporting passages" : "Retrieved passages for review",
+    };
+  }
+  if (mode === "search") {
+    return {...data, answer: data.sources.length ? "Open a source below to read the retrieved passage." : "No passages found."};
+  }
   return data;
 }
 
@@ -184,6 +203,19 @@ export async function compareDocuments({ filenames, aspect = null, language = "e
     throw new Error(data.detail || "Failed to generate document comparison.");
   }
 
+  return data;
+}
+
+export async function verifyInvoice(filename, pageBudget = 6) {
+  const response = await fetch(`${API_BASE_URL}/verify-invoice`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ filename, page_budget: pageBudget }),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(typeof data.detail === "string" ? data.detail : "Invoice verification failed.");
+  }
   return data;
 }
 

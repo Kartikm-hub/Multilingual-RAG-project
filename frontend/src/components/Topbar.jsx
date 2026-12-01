@@ -15,6 +15,7 @@ export function Topbar({
     assistant: "AI Assistant",
     summarizer: "Document Summarization Studio",
     comparison: "Multi-Document Comparison",
+    "invoice-verification": "Invoice Verification",
     documents: "My Documents",
     history: "Search History",
   };

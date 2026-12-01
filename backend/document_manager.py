@@ -1,14 +1,16 @@
 import json
 import re
 from pathlib import Path
+from threading import Lock
 
 import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
 from fastapi import UploadFile, HTTPException
+from starlette.concurrency import run_in_threadpool
 
-from backend.document_loader import load_pdf
+from backend.document_loader import DocumentLoadError, load_pdf
 from backend.chunking import chunk_page_records
 from src.retriever import MODEL_NAME
 
@@ -26,6 +28,7 @@ METADATA_PATH = INDEX_DIR / "chunks.json"
 MAX_FILE_SIZE = 20 * 1024 * 1024
 
 _model = None
+_mutation_lock = Lock()
 
 
 def get_model():
@@ -35,6 +38,27 @@ def get_model():
         _model = SentenceTransformer(MODEL_NAME)
 
     return _model
+
+
+def read_indexed_pdf_pages(filename):
+    if filename != Path(filename).name or Path(filename).suffix.lower() != ".pdf":
+        raise ValueError("Invalid PDF filename.")
+
+    matches = [
+        (folder / filename, language)
+        for folder, language in ((HINDI_DIR, "hi"), (ENGLISH_DIR, "en"))
+        if (folder / filename).is_file()
+    ]
+    if not matches:
+        raise FileNotFoundError(f"Original PDF unavailable for {filename}.")
+    if len(matches) > 1:
+        raise ValueError(f"Multiple PDFs are named {filename}. Use unique filenames for verification.")
+
+    path, language = matches[0]
+    try:
+        return {page["page_number"]: page for page in load_pdf(path, language)}
+    except DocumentLoadError as error:
+        raise ValueError(f"Unable to read text from {filename}.") from error
 
 
 def rebuild_index():
@@ -50,9 +74,10 @@ def rebuild_index():
     ]
 
     if not chunks:
-        raise ValueError(
-            "Cannot build an empty index. At least one document is required."
-        )
+        INDEX_DIR.mkdir(parents=True, exist_ok=True)
+        INDEX_PATH.unlink(missing_ok=True)
+        METADATA_PATH.write_text("[]\n", encoding="utf-8")
+        return []
 
     model = get_model()
 
@@ -79,10 +104,15 @@ def rebuild_index():
 
 
 def refresh_retriever():
-    from backend.main import rag_service
+    from backend import main
 
     # Reuse the existing embedding model instead of loading it again.
     from src.retriever import Retriever
+
+    if not INDEX_PATH.is_file():
+        main.rag_service.retriever = None
+        main.startup_error = None
+        return
 
     retriever = Retriever.__new__(Retriever)
     retriever.index = faiss.read_index(str(INDEX_PATH))
@@ -92,7 +122,20 @@ def refresh_retriever():
 
     retriever.model = get_model()
 
-    rag_service.retriever = retriever
+    main.rag_service.retriever = retriever
+    main.startup_error = None
+
+
+def save_backups(paths):
+    return {path: path.read_bytes() if path.is_file() else None for path in paths}
+
+
+def restore_backups(backups):
+    for path, contents in backups.items():
+        if contents is None:
+            path.unlink(missing_ok=True)
+        else:
+            path.write_bytes(contents)
 
 
 async def upload_document(file: UploadFile, language: str):
@@ -118,14 +161,23 @@ async def upload_document(file: UploadFile, language: str):
             detail="Invalid PDF filename."
         )
 
-    content = await file.read()
+    content = await file.read(MAX_FILE_SIZE + 1)
 
     if not content or len(content) > MAX_FILE_SIZE:
         raise HTTPException(
             status_code=400,
-            detail="PDF must be non-empty and smaller than 20 MB."
+            detail="PDF must be non-empty and up to 20 MB."
         )
 
+    return await run_in_threadpool(save_document, filename, language, content)
+
+
+def save_document(filename, language, content):
+    with _mutation_lock:
+        return _save_document(filename, language, content)
+
+
+def _save_document(filename, language, content):
     folder = HINDI_DIR if language == "hi" else ENGLISH_DIR
     folder.mkdir(parents=True, exist_ok=True)
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
@@ -133,12 +185,13 @@ async def upload_document(file: UploadFile, language: str):
     pdf_path = folder / filename
     processed_path = PROCESSED_DIR / f"{language}_{filename}.json"
 
-    if pdf_path.exists():
+    if any((directory / filename).exists() for directory in (HINDI_DIR, ENGLISH_DIR)):
         raise HTTPException(
             status_code=409,
             detail="A document with this filename already exists."
         )
 
+    backups = save_backups((pdf_path, processed_path, INDEX_PATH, METADATA_PATH))
     try:
         pdf_path.write_bytes(content)
 
@@ -164,8 +217,7 @@ async def upload_document(file: UploadFile, language: str):
         }
 
     except Exception as error:
-        pdf_path.unlink(missing_ok=True)
-        processed_path.unlink(missing_ok=True)
+        restore_backups(backups)
 
         raise HTTPException(
             status_code=400,
@@ -174,6 +226,11 @@ async def upload_document(file: UploadFile, language: str):
 
 
 def delete_document(filename: str):
+    with _mutation_lock:
+        return _delete_document(filename)
+
+
+def _delete_document(filename: str):
     filename = Path(filename).name
 
     matches = []
@@ -198,17 +255,10 @@ def delete_document(filename: str):
 
     pdf_path = matches[0]
 
-    # Save backups in case rebuilding fails
-    backup_pdf = pdf_path.read_bytes()
-
-    processed_backups = {}
     updated_files = {}
 
     for file in PROCESSED_DIR.glob("*.json"):
-        original = file.read_bytes()
-        processed_backups[file] = original
-
-        chunks = json.loads(original.decode("utf-8"))
+        chunks = json.loads(file.read_text(encoding="utf-8"))
 
         remaining = [
             chunk for chunk in chunks
@@ -218,16 +268,7 @@ def delete_document(filename: str):
         if len(remaining) != len(chunks):
             updated_files[file] = remaining
 
-    if not updated_files:
-        raise HTTPException(
-            status_code=404,
-            detail="No indexed chunks found for this document."
-        )
-
-    # Preserve existing index files
-    index_backup = INDEX_PATH.read_bytes()
-    metadata_backup = METADATA_PATH.read_bytes()
-
+    backups = save_backups((pdf_path, INDEX_PATH, METADATA_PATH, *updated_files))
     try:
         # Remove the PDF
         pdf_path.unlink()
@@ -239,11 +280,10 @@ def delete_document(filename: str):
                 encoding="utf-8"
             )
 
-        # Rebuild FAISS index
-        rebuild_index()
-
-        # Refresh the running retriever
-        refresh_retriever()
+        metadata = json.loads(backups[METADATA_PATH] or b"[]")
+        if updated_files or any(chunk.get("document_name") == filename for chunk in metadata):
+            rebuild_index()
+            refresh_retriever()
 
         return {
             "success": True,
@@ -253,18 +293,7 @@ def delete_document(filename: str):
 
     except Exception as error:
 
-        # Restore PDF
-        pdf_path.write_bytes(backup_pdf)
-
-        # Restore processed files
-        for file, content in processed_backups.items():
-            file.write_bytes(content)
-
-        # Restore previous FAISS index and metadata
-        INDEX_PATH.write_bytes(index_backup)
-        METADATA_PATH.write_bytes(metadata_backup)
-
-        refresh_retriever()
+        restore_backups(backups)
 
         raise HTTPException(
             status_code=500,

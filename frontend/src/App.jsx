@@ -5,6 +5,7 @@ import { DashboardView } from "./components/DashboardView";
 import { ChatView } from "./components/ChatView";
 import { SummarizerView } from "./components/SummarizerView";
 import { ComparisonView } from "./components/ComparisonView";
+import { InvoiceVerificationView } from "./components/InvoiceVerificationView";
 import { DocumentsView } from "./components/DocumentsView";
 import { HistoryView } from "./components/HistoryView";
 import { AuthView } from "./components/AuthView";
@@ -28,7 +29,6 @@ import "./App.css";
 function App() {
   const { isAuthenticated } = useAuth();
 
-  // Navigation state: "dashboard" | "assistant" | "summarizer" | "comparison" | "documents" | "history"
   const [activeView, setActiveView] = useState("dashboard");
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -38,6 +38,8 @@ function App() {
   // Chat state
   const [messages, setMessages] = useState([]);
   const [question, setQuestion] = useState("");
+  const [queryMode, setQueryMode] = useState("verify");
+  const [generationConfigured, setGenerationConfigured] = useState(false);
   const [language, setLanguage] = useState("Auto-detect"); // "Auto-detect" | "English" | "हिन्दी"
   const [isLoading, setIsLoading] = useState(false);
 
@@ -93,7 +95,8 @@ function App() {
     // 1. Check health
     checkHealth().then((health) => {
       if (isMounted) {
-        if (health.status === "healthy" || health.rag_initialized) {
+        setGenerationConfigured(Boolean(health.generation_configured));
+        if (["healthy", "awaiting_documents"].includes(health.status) || health.rag_initialized) {
           setBackendStatus("healthy");
         } else {
           setBackendStatus("unreachable");
@@ -134,6 +137,8 @@ function App() {
       text: queryText,
       timestamp: new Date().toISOString(),
       docFilter,
+      mode: queryMode,
+      language,
     };
 
     setMessages((prev) => [...prev, userMessage]);
@@ -148,6 +153,7 @@ function App() {
         top_k: docFilter ? 4 : 3,
         response_language: langCode,
         document_filter: docFilter,
+        mode: queryMode,
       });
 
       const assistantMessage = {
@@ -155,6 +161,7 @@ function App() {
         role: "assistant",
         text: result.answer,
         sources: result.sources || [],
+        sourceLabel: result.sourceLabel,
         timestamp: new Date().toISOString(),
       };
 
@@ -167,6 +174,9 @@ function App() {
         language,
         sources: result.sources || [],
         top_k: docFilter ? 4 : 3,
+        mode: queryMode,
+        sourceLabel: result.sourceLabel,
+        documentFilter: docFilter,
       });
 
       if (savedItem) {
@@ -199,20 +209,12 @@ function App() {
     if (messages.length === 0 || isLoading) return;
 
     // Find last user question
-    let lastUserQ = null;
-    let lastDocFilter = null;
-    for (let i = messages.length - 1; i >= 0; i--) {
-      if (messages[i].role === "user") {
-        lastUserQ = messages[i].text;
-        lastDocFilter = messages[i].docFilter || null;
-        break;
-      }
-    }
-
-    if (!lastUserQ) return;
+    const lastTurn = messages.findLast((message) => message.role === "user");
+    if (!lastTurn) return;
+    const { text: lastUserQ, docFilter: lastDocFilter, mode = queryMode, language: lastLanguage = language } = lastTurn;
 
     setIsLoading(true);
-    const langCode = getLanguageCode(language);
+    const langCode = getLanguageCode(lastLanguage);
 
     try {
       const result = await askQuestion({
@@ -220,6 +222,7 @@ function App() {
         top_k: lastDocFilter ? 4 : 3,
         response_language: langCode,
         document_filter: lastDocFilter,
+        mode,
       });
 
       const updatedAsst = {
@@ -227,6 +230,7 @@ function App() {
         role: "assistant",
         text: result.answer,
         sources: result.sources || [],
+        sourceLabel: result.sourceLabel,
         timestamp: new Date().toISOString(),
       };
 
@@ -241,16 +245,18 @@ function App() {
 
       showToast({
         type: "success",
-        title: "Answer Regenerated",
-        message: "Generated fresh cross-lingual synthesis.",
+        title: "Result refreshed",
       });
 
       saveHistoryItem({
         question: lastUserQ,
         answer: result.answer,
-        language,
+        language: lastLanguage,
         sources: result.sources || [],
-        top_k: 3,
+        top_k: lastDocFilter ? 4 : 3,
+        mode,
+        sourceLabel: result.sourceLabel,
+        documentFilter: lastDocFilter,
       });
       setHistory(getSearchHistory());
     } catch (error) {
@@ -319,12 +325,16 @@ function App() {
         role: "user",
         text: item.question,
         timestamp: item.timestamp,
+        mode: item.mode,
+        language: item.language,
+        docFilter: item.documentFilter,
       },
       {
         id: `reopened_a_${item.id}`,
         role: "assistant",
         text: item.answer,
         sources: item.sources || [],
+        sourceLabel: item.sourceLabel,
         timestamp: item.timestamp,
       },
     ]);
@@ -436,6 +446,9 @@ function App() {
               setQuestion={setQuestion}
               language={language}
               setLanguage={setLanguage}
+              queryMode={queryMode}
+              setQueryMode={setQueryMode}
+              generationConfigured={generationConfigured}
               onSubmit={handleQuestionSubmit}
               onClearChat={() => setMessages([])}
               onCopyAnswer={() => {
@@ -464,6 +477,16 @@ function App() {
           {activeView === "comparison" && (
             <ComparisonView
               documents={documents}
+              onNavigate={setActiveView}
+              onToast={showToast}
+            />
+          )}
+
+          {activeView === "invoice-verification" && (
+            <InvoiceVerificationView
+              documents={indexedDocs}
+              loading={documentsLoading}
+              documentsError={documentsError}
               onNavigate={setActiveView}
               onToast={showToast}
             />

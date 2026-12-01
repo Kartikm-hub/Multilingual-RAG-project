@@ -22,6 +22,9 @@ export function ChatView({
   setQuestion,
   language,
   setLanguage,
+  queryMode,
+  setQueryMode,
+  generationConfigured,
   onSubmit,
   onClearChat,
   onCopyAnswer,
@@ -131,7 +134,7 @@ export function ChatView({
         <div className="chat-header-info">
           <div className="chat-model-indicator">
             <span className="pulsing-green-dot" />
-            <span className="model-name">FAISS Vector Retriever + Gemini / Groq</span>
+            <span className="model-name">Local PDF search and evidence verification</span>
           </div>
           <span className="chat-header-separator">·</span>
           <span className="chat-header-desc">
@@ -321,7 +324,7 @@ export function ChatView({
                         <div className="sources-header">
                           <BookOpenIcon size={15} />
                           <strong className="sources-title">
-                            Retrieved Evidence Sources ({msg.sources.length})
+                            {msg.sourceLabel || "Retrieved passages"} ({msg.sources.length})
                           </strong>
                           <span className="sources-hint-click">
                             (Click any source to inspect retrieved passage)
@@ -336,7 +339,8 @@ export function ChatView({
                               : null;
 
                             return (
-                              <div
+                              <button
+                                type="button"
                                 key={sIdx}
                                 className="source-chip clickable"
                                 onClick={() => setActivePassage(src)}
@@ -369,7 +373,7 @@ export function ChatView({
                                     </span>
                                   )}
                                 </div>
-                              </div>
+                              </button>
                             );
                           })}
                         </div>
@@ -401,11 +405,8 @@ export function ChatView({
                     </div>
                     <div className="loading-stage-stack">
                       <p className="loading-stage-text">
-                        Searching FAISS vector space & synthesizing cross-lingual answer...
+                        Searching the selected PDFs…
                       </p>
-                      <span className="loading-sub-text">
-                        Devanagari Unicode & multi-page context preservation active
-                      </span>
                     </div>
                   </div>
                 </div>
@@ -428,6 +429,7 @@ export function ChatView({
               onKeyDown={handleKeyDown}
               placeholder="Ask a question in English or Hindi (e.g. 'Compare the major findings of these documents')..."
               rows={1}
+              maxLength={2000}
               disabled={isLoading}
               className="composer-textarea"
               aria-label="Ask your question"
@@ -447,12 +449,21 @@ export function ChatView({
           <div className="composer-toolbar-bottom">
             <div className="composer-controls-left">
               <label className="language-badge-selector">
+                <span className="lang-label">Mode</span>
+                <select value={queryMode} onChange={(event) => setQueryMode(event.target.value)}
+                  disabled={isLoading} className="lang-select" aria-label="Question mode">
+                  <option value="verify">Verify evidence</option>
+                  <option value="search">Find passages</option>
+                  {generationConfigured && <option value="generate">Generate answer</option>}
+                </select>
+              </label>
+              <label className="language-badge-selector">
                 <GlobeIcon size={14} />
-                <span className="lang-label">Response Language:</span>
+                <span className="lang-label">{queryMode === "verify" ? "Question language" : "Answer language"}</span>
                 <select
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
-                  disabled={isLoading}
+                  disabled={isLoading || queryMode === "search"}
                   className="lang-select"
                 >
                   <option value="Auto-detect">Auto-detect (Same as query)</option>
@@ -483,10 +494,7 @@ export function ChatView({
           </div>
         </form>
 
-        <p className="composer-disclaimer">
-          MultiRAG generates answers grounded in your uploaded documents. Always verify
-          critical citations against original PDF sources.
-        </p>
+        {queryMode === "verify" && <p className="composer-disclaimer">Experimental verifier. Check the quoted passage against your question.</p>}
       </div>
     </section>
   );

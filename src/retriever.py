@@ -89,14 +89,17 @@ class Retriever:
         print(f"Total initialization time: {total_time:.2f} seconds")
         print("=" * 50)
 
-    def search(self, question, top_k=3):
+    def search(
+        self, question, top_k=3, *, distinct_pages=False, exclude_source=None,
+        exclude_pages=(), prefer_chunk=None, include_sources=None,
+    ):
 
         # Validate the question
         if not isinstance(question, str) or not question.strip():
             raise ValueError("Question cannot be empty.")
 
-        # Restrict the number of results to the available chunks
-        top_k = max(1, min(top_k, self.index.ntotal))
+        # Page searches may return more than one page from a multi-page chunk.
+        top_k = max(1, top_k if distinct_pages else min(top_k, self.index.ntotal))
 
         # Convert the question into an embedding
         query_embedding = self.model.encode(
@@ -108,30 +111,43 @@ class Retriever:
         # Search FAISS for the closest vectors
         scores, indices = self.index.search(
             query_embedding,
-            top_k
+            self.index.ntotal if distinct_pages or include_sources is not None else top_k
         )
 
         results = []
+        seen_pages = set(exclude_pages)
+        ranked_hits = [
+            (score, int(index))
+            for score, index in zip(scores[0], indices[0])
+            if index != -1
+        ]
+        if distinct_pages and prefer_chunk is not None:
+            # Keep the semantic ordering within the preferred and remaining hits.
+            ranked_hits.sort(key=lambda hit: not prefer_chunk(self.chunks[hit[1]]["text"]))
 
-        for score, idx in zip(scores[0], indices[0]):
-
-            if idx == -1:
+        for score, index in ranked_hits:
+            chunk = self.chunks[index]
+            source = chunk.get("document_name", "Unknown document")
+            if include_sources is not None and source not in include_sources:
                 continue
+            page = chunk.get("page_number", "Unknown")
+            if distinct_pages and source == exclude_source:
+                continue
+            pages = (chunk.get("page_numbers") or [page]) if distinct_pages else [page]
+            for page in pages:
+                if distinct_pages:
+                    if (source, page) in seen_pages:
+                        continue
+                    seen_pages.add((source, page))
 
-            chunk = self.chunks[int(idx)]
-
-            results.append({
-                "text": chunk["text"],
-                "source": chunk.get(
-                    "document_name",
-                    "Unknown document"
-                ),
-                "page": chunk.get(
-                    "page_number",
-                    "Unknown"
-                ),
-                "score": float(score)
-            })
+                results.append({
+                    "text": chunk["text"],
+                    "source": source,
+                    "page": page,
+                    "score": float(score)
+                })
+                if len(results) == top_k:
+                    return results
 
         return results
 

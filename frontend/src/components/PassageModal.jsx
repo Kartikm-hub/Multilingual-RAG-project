@@ -56,7 +56,7 @@ export function PassageModal({ source, isOpen, onClose, onToast }) {
             <BookOpenIcon size={22} />
           </div>
           <div>
-            <span className="passage-eyebrow">VERIFIED SOURCE PASSAGE</span>
+            <span className="passage-eyebrow">PDF SOURCE PASSAGE</span>
             <h3 id="passage-modal-title" className="passage-doc-title">
               {source.source}
             </h3>

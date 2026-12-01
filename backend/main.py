@@ -1,31 +1,40 @@
 from fastapi import UploadFile, File, Form, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from backend.document_manager import (
     upload_document,
-    delete_document
+    delete_document,
+    read_indexed_pdf_pages,
 )
 
-import json
 from pathlib import Path
 from collections import Counter
 from contextlib import asynccontextmanager
+from functools import cache
 
 from backend.schemas import (
     QuestionRequest,
     QuestionResponse,
+    SearchRequest,
+    SearchResponse,
     SummarizeRequest,
     SummarizeResponse,
     CompareRequest,
     CompareResponse,
     SuggestedQuestionsRequest,
     SuggestedQuestionsResponse,
+    InvoiceVerificationRequest,
 )
+from backend.invoice_verification import indexed_pdf_pages, verify_invoice
 from backend.rag_service import RAGService
+from src.evidence_gate import LocalEvidenceVerifier, PASSAGE_LIMIT
+from src.generator import gemini_client, groq_client
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+WEBSITE = PROJECT_ROOT / "frontend" / "dist"
 
 rag_service = RAGService()
 startup_error = None
@@ -67,6 +76,8 @@ app.add_middleware(
 
 @app.get("/")
 def home():
+    if (WEBSITE / "index.html").is_file():
+        return FileResponse(WEBSITE / "index.html", headers={"Cache-Control": "no-cache"})
     return {
         "message": "Multilingual RAG API is running!"
     }
@@ -81,8 +92,9 @@ def health_check():
         )
 
     return {
-        "status": "healthy",
-        "rag_initialized": rag_service.retriever is not None
+        "status": "healthy" if rag_service.retriever is not None else "awaiting_documents",
+        "rag_initialized": rag_service.retriever is not None,
+        "generation_configured": groq_client is not None or gemini_client is not None,
     }
 
 
@@ -117,18 +129,36 @@ def ask_question(request: QuestionRequest):
         )
 
 
+@cache
+def get_evidence_verifier():
+    return LocalEvidenceVerifier()
+
+
+@app.post("/search", response_model=SearchResponse, response_model_exclude_unset=True)
+def search_documents(request: SearchRequest):
+    if rag_service.retriever is None:
+        raise HTTPException(status_code=503, detail="Upload a text-based PDF to initialize search.")
+    try:
+        sources = rag_service.search(
+            request.question, PASSAGE_LIMIT if request.evidence_language else request.top_k, request.document_filter,
+        )
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    if request.evidence_language is None:
+        return {"sources": sources}
+    try:
+        accepted = get_evidence_verifier().verify(request.question, sources, request.evidence_language) if sources else []
+    except (OSError, ValueError, RuntimeError) as error:
+        raise HTTPException(status_code=503, detail="The local evidence verifier is unavailable. Check the model cache.") from error
+    return {"sources": accepted or sources, "evidence_supported": bool(accepted)}
+
+
 @app.get("/documents")
 def get_documents():
     hindi_folder = PROJECT_ROOT / "data" / "raw" / "hindi"
     english_folder = PROJECT_ROOT / "data" / "raw" / "english"
-    chunks_path = PROJECT_ROOT / "data" / "index" / "chunks.json"
-
-    try:
-        with chunks_path.open("r", encoding="utf-8") as file:
-            chunks = json.load(file)
-
-    except (FileNotFoundError, json.JSONDecodeError):
-        chunks = []
+    retriever = rag_service.retriever
+    chunks = retriever.chunks if retriever is not None else []
 
     chunk_counts = Counter(
         chunk.get("document_name", "Unknown")
@@ -201,7 +231,8 @@ def get_raw_pdf(filename: str):
     return FileResponse(
         target_file,
         media_type="application/pdf",
-        filename=clean_name
+        filename=clean_name,
+        content_disposition_type="inline",
     )
 
 
@@ -237,6 +268,29 @@ def compare_docs(request: CompareRequest):
         raise HTTPException(status_code=500, detail=f"Comparison failed: {err}")
 
 
+@app.post("/verify-invoice")
+def check_invoice(request: InvoiceVerificationRequest):
+    retriever = rag_service.retriever
+    if retriever is None:
+        raise HTTPException(status_code=503, detail="Upload an invoice PDF to initialize the index.")
+
+    if not any(chunk.get("document_name") == request.filename for chunk in retriever.chunks):
+        raise HTTPException(status_code=404, detail="Choose an indexed invoice PDF.")
+
+    try:
+        return verify_invoice(
+            request.filename,
+            cache(read_indexed_pdf_pages),
+            retriever.search,
+            indexed_pages=indexed_pdf_pages(retriever.chunks),
+            page_budget=request.page_budget,
+        )
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+
+
 @app.post("/suggest-questions", response_model=SuggestedQuestionsResponse)
 def suggest_doc_questions(request: SuggestedQuestionsRequest):
     """Generate content-grounded research questions for a document."""
@@ -254,3 +308,7 @@ def suggest_doc_questions(request: SuggestedQuestionsRequest):
     except Exception as err:
         print(f"Question suggestion error: {err}")
         raise HTTPException(status_code=500, detail=f"Suggested questions generation failed: {err}")
+
+
+if WEBSITE.is_dir():
+    app.mount("/", StaticFiles(directory=WEBSITE, html=True), name="website")

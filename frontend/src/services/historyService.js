@@ -21,7 +21,7 @@ export function getSearchHistory() {
 /**
  * Save a new successful Q&A interaction to history
  */
-export function saveHistoryItem({ question, answer, language, sources = [], top_k = 3 }) {
+export function saveHistoryItem({ question, answer, language, sources = [], top_k = 3, mode, sourceLabel, documentFilter }) {
   if (!question || !answer) return null;
 
   try {
@@ -33,6 +33,9 @@ export function saveHistoryItem({ question, answer, language, sources = [], top_
       language,
       sources: Array.isArray(sources) ? sources : [],
       top_k,
+      mode,
+      sourceLabel,
+      documentFilter,
       timestamp: new Date().toISOString(),
     };
 

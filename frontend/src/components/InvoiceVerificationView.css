@@ -1,0 +1,194 @@
+.invoice-controls p,
+.invoice-report p,
+.invoice-format summary,
+.invoice-query summary {
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+}
+
+.invoice-form-row,
+.invoice-report-header,
+.invoice-line-heading {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.invoice-file-field,
+.invoice-budget-field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.invoice-file-field {
+  flex: 1 1 240px;
+}
+
+.invoice-budget-field input {
+  width: 100%;
+}
+
+.invoice-file-field select,
+.invoice-budget-field input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+.invoice-format summary,
+.invoice-query summary,
+.invoice-exclusions summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.invoice-format p,
+.invoice-query p {
+  margin-top: 8px;
+}
+
+.invoice-format pre {
+  overflow-x: auto;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  font-size: 0.8rem;
+}
+
+.invoice-controls .invoice-error {
+  color: #9b3020;
+}
+
+.invoice-report {
+  display: grid;
+  gap: 16px;
+}
+
+.invoice-report-header,
+.invoice-line-heading {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.invoice-line {
+  display: grid;
+  gap: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card-bg);
+  padding: 20px;
+}
+
+.invoice-methods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.invoice-method-comparison {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+}
+
+.invoice-method {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 10px;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  padding: 14px;
+}
+
+.invoice-method .invoice-verdict {
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--gold-soft);
+  color: #71511a;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.invoice-method .invoice-verdict.verified {
+  background: var(--emerald-soft);
+  color: var(--emerald-dark);
+}
+
+.invoice-method .invoice-verdict.review {
+  background: var(--vermilion-soft);
+  color: #9b3020;
+}
+
+.invoice-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+
+.invoice-metrics dt,
+.invoice-evidence span {
+  color: var(--ink-secondary);
+  font-size: 0.8rem;
+}
+
+.invoice-metrics dd {
+  font-weight: 700;
+}
+
+.invoice-evidence {
+  display: grid;
+  gap: 5px;
+  list-style: none;
+}
+
+.invoice-evidence li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.invoice-exclusions {
+  font-size: 0.8rem;
+}
+
+.invoice-exclusions ul {
+  margin-top: 8px;
+}
+
+.invoice-link {
+  color: var(--emerald);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.invoice-next-action {
+  padding: 10px 12px;
+  border-left: 3px solid var(--gold);
+  background: var(--gold-soft);
+}
+
+@media (max-width: 760px) {
+  .invoice-verification {
+    padding-inline: 16px;
+  }
+
+  .invoice-methods {
+    grid-template-columns: 1fr;
+  }
+}

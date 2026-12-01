@@ -8,6 +8,7 @@ import {
   LogOutIcon,
   CloseIcon,
   BookOpenIcon,
+  CheckCircleIcon,
 } from "./Icons";
 import { useAuth } from "../context/AuthContext";
 
@@ -33,7 +34,7 @@ export function Sidebar({
       id: "assistant",
       label: "AI Assistant",
       icon: <ChatIcon size={18} />,
-      badge: "Gemini",
+      badge: null,
     },
     {
       id: "summarizer",
@@ -46,6 +47,11 @@ export function Sidebar({
       label: "Doc Comparison",
       icon: <BookOpenIcon size={18} />,
       badge: "Multi-PDF",
+    },
+    {
+      id: "invoice-verification",
+      label: "Invoice Verification",
+      icon: <CheckCircleIcon size={18} />,
     },
     {
       id: "documents",

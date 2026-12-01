@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from src.retriever import Retriever
+from src.retriever import INDEX_PATH, Retriever
 from src.generator import (
     generate_answer,
     groq_client,
@@ -39,57 +39,30 @@ class RAGService:
         self.retriever = None
 
     def initialize(self):
+        self.retriever = None
+        if not INDEX_PATH.is_file():
+            return
         print("\nInitializing Multilingual RAG System...")
         self.retriever = Retriever()
         print("Multilingual RAG System is ready!")
 
-    def ask(self, question, top_k=3, response_language="auto", document_filter=None):
-
-        if self.retriever is None:
+    def search(self, question, top_k=3, document_filter=None):
+        retriever = self.retriever
+        if retriever is None:
             raise RuntimeError("RAG system is not initialized.")
 
-        # Step 1: Retrieve relevant document chunks
-        # If document_filter is provided, retrieve wider candidate pool and filter
-        if document_filter and len(document_filter) > 0:
-            candidate_pool = self.retriever.search(
-                question,
-                top_k=min(self.retriever.index.ntotal, max(top_k * 4, 15))
-            )
-            retrieved_chunks = [
-                c for c in candidate_pool
-                if c.get("source") in document_filter
-            ][:top_k]
-
-            # If filtered list is empty, fallback to candidates
-            if not retrieved_chunks:
-                retrieved_chunks = candidate_pool[:top_k]
-        else:
-            retrieved_chunks = self.retriever.search(
-                question,
-                top_k=top_k
-            )
-
-        # Step 2: Generate answer in the selected language
-        answer = generate_answer(
-            question,
-            retrieved_chunks,
-            response_language
+        sources = retriever.search(
+            question, top_k=top_k,
+            include_sources=set(document_filter) if document_filter else None,
         )
 
-        # Step 3: Prepare source citations (including retrieved text passage)
-        sources = []
+        return [{**source, "score": round(source["score"], 4)} for source in sources]
 
-        for chunk in retrieved_chunks:
-            sources.append({
-                "source": chunk["source"],
-                "page": chunk["page"],
-                "score": round(chunk["score"], 4),
-                "text": chunk.get("text", "")
-            })
-
+    def ask(self, question, top_k=3, response_language="auto", document_filter=None):
+        sources = self.search(question, top_k, document_filter)
         return {
-            "answer": answer,
-            "sources": sources
+            "answer": generate_answer(question, sources, response_language),
+            "sources": sources,
         }
 
     def get_document_chunks(self, filename: str) -> list[dict]:

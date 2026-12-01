@@ -1506,10 +1506,23 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   margin-top: 10px;
   padding-top: 8px;
   border-top: 1px solid var(--line-subtle);
   font-size: 12px;
+}
+
+.composer-controls-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.composer-controls-left .lang-select {
+  font-size: 0.875rem;
 }
 
 .language-badge-selector {
@@ -3240,6 +3253,7 @@
 
 .source-chip.clickable {
   cursor: pointer;
+  text-align: left;
   transition: all var(--duration-fast) ease;
 }
 

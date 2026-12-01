@@ -15,7 +15,7 @@ GEMINI_MODEL = os.getenv(
 
 GROQ_MODEL = os.getenv(
     "GROQ_MODEL",
-    "llama-3.3-70b-versatile"
+    "openai/gpt-oss-120b"
 )
 
 # Initialize API clients
@@ -125,6 +125,7 @@ def generate_with_gemini(prompt):
 def generate_with_groq(prompt):
     """Generate an answer using Groq."""
 
+    generation_options = {"reasoning_effort": "low"} if GROQ_MODEL.startswith("openai/gpt-oss-") else {}
     response = groq_client.chat.completions.create(
         model=GROQ_MODEL,
         messages=[
@@ -134,7 +135,8 @@ def generate_with_groq(prompt):
             }
         ],
         temperature=0.3,
-        max_tokens=1500
+        max_completion_tokens=3000,
+        **generation_options,
     )
 
     answer = response.choices[0].message.content

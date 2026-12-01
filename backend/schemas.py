@@ -1,7 +1,10 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field
+from backend.invoice_verification import MAX_PAGE_BUDGET, PAGE_BUDGET
 
 
-class QuestionRequest(BaseModel):
+class SearchRequest(BaseModel):
 
     question: str = Field(
         ...,
@@ -16,14 +19,18 @@ class QuestionRequest(BaseModel):
         le=15
     )
 
-    response_language: str = Field(
-        default="auto",
-        description="Preferred answer language: hi, en, or auto"
-    )
-
     document_filter: list[str] | None = Field(
         default=None,
         description="Optional list of document filenames to restrict search to"
+    )
+
+    evidence_language: Literal["en", "hi"] | None = None
+
+
+class QuestionRequest(SearchRequest):
+    response_language: str = Field(
+        default="auto",
+        description="Preferred answer language: hi, en, or auto"
     )
 
 
@@ -38,6 +45,11 @@ class QuestionResponse(BaseModel):
     success: bool
     answer: str
     sources: list[SourceResponse]
+
+
+class SearchResponse(BaseModel):
+    sources: list[SourceResponse]
+    evidence_supported: bool | None = None
 
 
 class SummarizeRequest(BaseModel):
@@ -98,3 +110,8 @@ class SuggestedQuestionsResponse(BaseModel):
     filename: str
     language: str
     questions: list[str]
+
+
+class InvoiceVerificationRequest(BaseModel):
+    filename: str = Field(min_length=1, max_length=255)
+    page_budget: int = Field(default=PAGE_BUDGET, ge=2, le=MAX_PAGE_BUDGET)
