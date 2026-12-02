@@ -19,7 +19,7 @@ MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
 class Retriever:
 
-    def __init__(self):
+    def __init__(self, model=None):
         total_start = time.perf_counter()
 
         # Check whether required files exist
@@ -71,9 +71,7 @@ class Retriever:
 
         print("Loading embedding model...")
 
-        self.model = SentenceTransformer(
-            MODEL_NAME
-        )
+        self.model = model if model is not None else SentenceTransformer(MODEL_NAME)
 
         print(
             f"Embedding model loaded in "
@@ -140,12 +138,15 @@ class Retriever:
                         continue
                     seen_pages.add((source, page))
 
-                results.append({
+                result = {
                     "text": chunk["text"],
                     "source": source,
                     "page": page,
                     "score": float(score)
-                })
+                }
+                if len(chunk.get("page_numbers") or []) > 1:
+                    result["page_numbers"] = chunk["page_numbers"]
+                results.append(result)
                 if len(results) == top_k:
                     return results
 

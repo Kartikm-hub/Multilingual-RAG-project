@@ -133,7 +133,7 @@ export function DashboardView({
           </h1>
           <p className="dashboard-subtitle">
             Grounded cross-language question answering across English and Hindi PDF
-            corpora using dense vector retrieval and neural generative synthesis.
+            corpora using local retrieval and fine-tuned mT5.
           </p>
 
           <div className="dashboard-hero-actions">
@@ -383,7 +383,7 @@ export function DashboardView({
               </div>
               <div className="action-info">
                 <strong>Document Summarizer</strong>
-                <p>Executive briefs, key findings, and multi-level summaries</p>
+                <p>Relevant excerpts with page references</p>
               </div>
               <ArrowRightIcon size={16} className="action-arrow" />
             </div>
@@ -440,9 +440,9 @@ export function DashboardView({
               </strong>
             </div>
             <div className="spec-item">
-              <span className="spec-label">Language Models</span>
+              <span className="spec-label">Answer Model</span>
               <strong className="spec-val">
-                Google Gemini API + Groq Fast Inference
+                Fine-tuned mT5-small (local)
               </strong>
             </div>
             <div className="spec-item">

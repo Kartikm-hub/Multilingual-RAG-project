@@ -15,7 +15,6 @@ from contextlib import asynccontextmanager
 from functools import cache
 
 from backend.schemas import (
-    QuestionRequest,
     QuestionResponse,
     SearchRequest,
     SearchResponse,
@@ -28,9 +27,9 @@ from backend.schemas import (
     InvoiceVerificationRequest,
 )
 from backend.invoice_verification import indexed_pdf_pages, verify_invoice
-from backend.rag_service import RAGService
-from src.evidence_gate import LocalEvidenceVerifier, PASSAGE_LIMIT
-from src.generator import gemini_client, groq_client
+from backend.rag_service import RAGService, get_evidence_verifier
+from src.evidence_gate import PASSAGE_LIMIT
+from src.local_mt5 import local_model_files_exist
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -94,44 +93,33 @@ def health_check():
     return {
         "status": "healthy" if rag_service.retriever is not None else "awaiting_documents",
         "rag_initialized": rag_service.retriever is not None,
-        "generation_configured": groq_client is not None or gemini_client is not None,
+        "local_generation_configured": local_model_files_exist(),
     }
 
 
 @app.post("/ask", response_model=QuestionResponse)
-def ask_question(request: QuestionRequest):
+def ask_question(request: SearchRequest):
     if startup_error or rag_service.retriever is None:
         raise HTTPException(
             status_code=503,
             detail="RAG system is not available."
         )
 
+    if not request.question.strip():
+        raise HTTPException(status_code=422, detail="Question cannot be empty.")
+
     try:
-        result = rag_service.ask(
+        return rag_service.ask(
             question=request.question,
             top_k=request.top_k,
-            response_language=request.response_language,
+            evidence_language=request.evidence_language,
             document_filter=request.document_filter
         )
-
-        return {
-            "success": True,
-            "answer": result["answer"],
-            "sources": result["sources"]
-        }
-
-    except Exception as error:
-        print(f"Question processing error: {error}")
-
+    except (ImportError, MemoryError, OSError, ValueError, RuntimeError) as error:
+        print(f"Local question processing error: {error}")
         raise HTTPException(
-            status_code=500,
-            detail="Unable to process your question. Please try again."
-        )
-
-
-@cache
-def get_evidence_verifier():
-    return LocalEvidenceVerifier()
+            status_code=503, detail="The local answer pipeline is unavailable. Check the mT5 files and embedding cache."
+        ) from error
 
 
 @app.post("/search", response_model=SearchResponse, response_model_exclude_unset=True)
@@ -238,7 +226,7 @@ def get_raw_pdf(filename: str):
 
 @app.post("/summarize", response_model=SummarizeResponse)
 def summarize_doc(request: SummarizeRequest):
-    """Generate a structured summary for a specific uploaded document."""
+    """Extract passages for a summary of an indexed PDF."""
     try:
         return rag_service.summarize_document(
             filename=request.filename,
@@ -254,7 +242,7 @@ def summarize_doc(request: SummarizeRequest):
 
 @app.post("/compare", response_model=CompareResponse)
 def compare_docs(request: CompareRequest):
-    """Generate a cross-document comparative analysis across multiple PDFs."""
+    """Retrieve passages for the same focus across indexed PDFs."""
     try:
         return rag_service.compare_documents(
             filenames=request.filenames,
@@ -293,7 +281,7 @@ def check_invoice(request: InvoiceVerificationRequest):
 
 @app.post("/suggest-questions", response_model=SuggestedQuestionsResponse)
 def suggest_doc_questions(request: SuggestedQuestionsRequest):
-    """Generate content-grounded research questions for a document."""
+    """Suggest questions about pages in an indexed PDF."""
     try:
         questions = rag_service.suggest_questions(
             filename=request.filename,
@@ -305,6 +293,8 @@ def suggest_doc_questions(request: SuggestedQuestionsRequest):
             "language": request.language,
             "questions": questions
         }
+    except ValueError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
     except Exception as err:
         print(f"Question suggestion error: {err}")
         raise HTTPException(status_code=500, detail=f"Suggested questions generation failed: {err}")

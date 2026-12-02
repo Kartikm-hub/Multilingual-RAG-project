@@ -42,8 +42,6 @@ def workspace(tmp_path, monkeypatch):
     monkeypatch.setattr(rag_service, "INDEX_PATH", index_path)
     monkeypatch.setattr(main, "PROJECT_ROOT", tmp_path)
     monkeypatch.setattr(main, "rag_service", rag_service.RAGService())
-    monkeypatch.setattr(main, "groq_client", None)
-    monkeypatch.setattr(main, "gemini_client", None)
 
     with TestClient(main.app) as client:
         def in_process_request(method, url, *, timeout, **kwargs):
@@ -103,39 +101,45 @@ def test_streamlit_upload_search_and_invoice_verification(workspace):
     assert app.get("download_button")
 
 
-def test_streamlit_analysis_dispatches_to_backend(workspace, monkeypatch):
+def test_streamlit_analysis_and_answers_run_locally(workspace, monkeypatch):
     client, demo = workspace
     assert upload(client, demo, DEMO_INVOICE).status_code == 200
     assert upload(client, demo, FIRST_RECEIPT).status_code == 200
-    monkeypatch.setattr(main, "groq_client", object())
-    monkeypatch.setattr(rag_service, "call_llm", lambda prompt: (
-        "How many units were billed?" if "Generate 5" in prompt else f"Analysis of {DEMO_INVOICE}."
-    ))
-    monkeypatch.setattr(rag_service, "generate_answer", lambda question, sources, language: "100 units were billed.")
+    monkeypatch.setattr(main, "local_model_files_exist", lambda: False)
+    monkeypatch.setattr(rag_service, "local_model_files_exist", lambda: False)
 
     app = AppTest.from_file(str(APP)).run(timeout=30)
     app.sidebar.radio[0].set_value("Document Analysis").run()
     click(app, "Summarize")
-    assert not app.exception
-    assert any(f"Analysis of {DEMO_INVOICE}" in entry.value for entry in app.markdown)
+    assert not app.exception and not app.error
+    assert any("Billed Quantity: 100" in entry.value for entry in app.text)
 
     next(radio for radio in app.radio if radio.label == "Analysis").set_value("Compare").run()
     app.multiselect[0].set_value([DEMO_INVOICE, FIRST_RECEIPT]).run()
     click(app, "Compare")
-    assert not app.exception
-    assert any(f"Analysis of {DEMO_INVOICE}" in entry.value for entry in app.markdown)
+    assert not app.exception and not app.error
+    assert any(DEMO_INVOICE in entry.value and FIRST_RECEIPT in entry.value for entry in app.text)
     assert len(app.expander) == 2
 
     next(radio for radio in app.radio if radio.label == "Analysis").set_value("Suggest questions").run()
     click(app, "Suggest questions")
-    assert not app.exception
-    assert any("How many units were billed?" in entry.value for entry in app.markdown)
+    assert not app.exception and not app.error
+    assert any(f"What is the main point on page 1 of {DEMO_INVOICE}?" in entry.value for entry in app.text)
+
+    monkeypatch.setattr(main, "local_model_files_exist", lambda: True)
+    monkeypatch.setattr(rag_service, "local_model_files_exist", lambda: True)
+    monkeypatch.setattr(rag_service, "get_evidence_verifier",
+                        lambda: SimpleNamespace(verify=lambda question, sources, language: sources))
+    monkeypatch.setattr(rag_service, "get_local_answer_model",
+                        lambda: SimpleNamespace(answer=lambda question, passage: "100"))
 
     app.sidebar.radio[0].set_value("Ask PDFs").run()
+    next(radio for radio in app.radio if radio.label == "Mode").set_value("Local answer (mT5)").run()
     app.multiselect[0].set_value([DEMO_INVOICE])
     app.chat_input[0].set_value("How many units were billed?").run()
-    assert not app.exception
-    assert any("100 units were billed." in entry.value for entry in app.markdown)
+    assert not app.exception and not app.error
+    assert app.session_state.chat_history[-1]["text"] == "100"
+    assert app.session_state.chat_history[-1]["sources"][0]["source"] == DEMO_INVOICE
 
 
 def test_upload_scope_and_last_document_removal(workspace):
@@ -228,3 +232,55 @@ def test_website_search_verifies_locally_and_preserves_review_sources(workspace,
     assert result.status_code == 200
     assert result.json()["evidence_supported"] is False
     assert len(result.json()["sources"]) == 2
+
+
+def test_website_ask_uses_only_verified_text(workspace, monkeypatch):
+    client, demo = workspace
+    assert upload(client, demo, FIRST_RECEIPT).status_code == 200
+    assert upload(client, demo, DEMO_INVOICE).status_code == 200
+    monkeypatch.setattr(rag_service, "local_model_files_exist", lambda: False)
+    assert client.post("/ask", json={"question": "What is the invoice number?"}).status_code == 503
+    monkeypatch.setattr(main, "local_model_files_exist", lambda: True)
+    monkeypatch.setattr(rag_service, "local_model_files_exist", lambda: True)
+
+    class Verifier:
+        def verify(self, question, sources, language):
+            assert language == "en"
+            if question == "What is the invoice number?":
+                return [source for source in sources if source["source"] == DEMO_INVOICE]
+            return []
+
+    class AnswerModel:
+        def answer(self, question, passage):
+            assert question == "What is the invoice number?"
+            assert "INV-104" in passage
+            return "INV-104"
+
+    monkeypatch.setattr(rag_service, "get_evidence_verifier", Verifier)
+    monkeypatch.setattr(rag_service, "get_local_answer_model", AnswerModel)
+    assert client.get("/health").json()["local_generation_configured"] is True
+    result = client.post("/ask", json={
+        "question": "What is the invoice number?",
+    })
+    assert result.status_code == 200
+    data = result.json()
+    assert data["answered"] is True
+    assert data["answer"] == "INV-104"
+    assert [(source["source"], source["page"]) for source in data["sources"]] == [(DEMO_INVOICE, 1)]
+
+    result = client.post("/ask", json={
+        "question": "What is the deadline?", "document_filter": [FIRST_RECEIPT],
+    })
+    assert result.status_code == 200
+    assert result.json()["answered"] is False
+    assert [source["source"] for source in result.json()["sources"]] == [FIRST_RECEIPT]
+
+
+def test_local_answer_resolves_page_in_an_older_multi_page_chunk(monkeypatch):
+    monkeypatch.setattr(document_manager, "read_indexed_pdf_pages", lambda _: {
+        1: {"text": "Invoice overview"},
+        2: {"text": "Invoice number INV-104"},
+    })
+    source = {"source": DEMO_INVOICE, "page": 1, "page_numbers": [1, 2], "score": 0.5}
+    assert rag_service.resolve_answer_page(source, "INV-104")["page"] == 2
+    assert rag_service.resolve_answer_page(source, "1044") is None

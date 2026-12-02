@@ -121,16 +121,16 @@ def show_documents(documents):
                     st.rerun()
 
 
-def show_assistant(filenames, generation_configured):
+def show_assistant(filenames, local_generation_configured):
     st.title("Ask PDFs")
     if not filenames:
         st.info("Index a PDF in Documents to start searching.")
         return
 
     modes = ["Find passages", "Verify evidence"]
-    if generation_configured:
-        modes.append("Generate answer")
-    mode = st.radio("Mode", modes, horizontal=True, index=2 if generation_configured else 0)
+    if local_generation_configured:
+        modes.append("Local answer (mT5)")
+    mode = st.radio("Mode", modes, horizontal=True)
     columns = st.columns([3, 1, 1])
     selected = columns[0].multiselect("Search only these PDFs", filenames, placeholder="All indexed PDFs")
     if mode == "Verify evidence":
@@ -140,7 +140,9 @@ def show_assistant(filenames, generation_configured):
         st.caption("Experimental local verifier. Check the quoted passage against your question.")
     else:
         top_k = columns[1].number_input("Passages", min_value=1, max_value=15, value=3)
-        language = columns[2].selectbox("Answer language", LANGUAGES, disabled=mode == "Find passages")
+        language = columns[2].selectbox("Question language", LANGUAGES, disabled=mode == "Find passages")
+        if mode == "Local answer (mT5)":
+            st.caption("Experimental mT5 selects a short answer in the source language. Check the cited page.")
     if st.button("Clear conversation"):
         st.session_state.pop("chat_history", None)
     history = st.session_state.setdefault("chat_history", [])
@@ -150,9 +152,10 @@ def show_assistant(filenames, generation_configured):
         history.append({"role": "user", "text": question})
         payload = {"question": question, "top_k": top_k, "document_filter": selected or None}
         path = "/search"
-        if mode == "Generate answer":
+        if mode == "Local answer (mT5)":
             path = "/ask"
-            payload["response_language"] = LANGUAGES[language]
+            if language != "Auto":
+                payload["evidence_language"] = LANGUAGES[language]
         with st.spinner("Searching your PDFs…"):
             try:
                 reply = request_api("POST", path, json=payload)
@@ -168,6 +171,8 @@ def show_assistant(filenames, generation_configured):
                         message.update(text="Possible supporting evidence found.", excerpt=accepted[0]["text"], sources=accepted)
                     else:
                         message.update(text="Insufficient supporting evidence in the retrieved passages.", review_only=True)
+                if mode == "Local answer (mT5)" and not reply["answered"]:
+                    message["review_only"] = True
                 history.append(message)
             except APIError as error:
                 history.append({"role": "assistant", "error": str(error)})
@@ -186,17 +191,16 @@ def show_assistant(filenames, generation_configured):
                 show_sources(message.get("sources", []))
 
 
-def show_analysis(filenames, generation_configured):
+def show_analysis(filenames):
     st.title("Document Analysis")
     if not filenames:
         st.info("Index a PDF in Documents to start an analysis.")
         return
-    if not generation_configured:
-        st.info("Set a Groq or Gemini API key in the backend environment to enable summaries and comparisons.")
-        return
-
     action = st.radio("Analysis", ["Summarize", "Compare", "Suggest questions"], horizontal=True)
-    language = LANGUAGES[st.selectbox("Language", ["English", "Hindi"])]
+    if action != "Suggest questions":
+        st.caption("The excerpts use the original PDF language.")
+    label = "Question language" if action == "Suggest questions" else "Focus and page label language"
+    language = LANGUAGES[st.selectbox(label, ["English", "Hindi"])]
     if action == "Compare":
         selected = st.multiselect("PDFs to compare", filenames, placeholder="Select at least two PDFs")
         aspect = st.text_input("Focus", placeholder="Optional, e.g. methods or findings").strip()
@@ -225,7 +229,7 @@ def show_analysis(filenames, generation_configured):
     if saved and saved[0] == signature:
         result = saved[1]
         output = result.get("summary") or result.get("comparison") or "\n".join(f"- {question}" for question in result.get("questions", []))
-        st.markdown(output)
+        st.text(output)
         show_sources(result.get("supporting_sources", []))
         st.download_button("Download analysis", output, file_name="document-analysis.md", mime="text/markdown")
 
@@ -318,13 +322,13 @@ def main():
 
     documents = library["documents"]
     filenames = [doc["name"] for doc in documents if doc["indexed"]]
-    generation_configured = health.get("generation_configured", False)
+    local_generation_configured = health.get("local_generation_configured", False)
     if view == "Documents":
         show_documents(documents)
     elif view == "Ask PDFs":
-        show_assistant(filenames, generation_configured)
+        show_assistant(filenames, local_generation_configured)
     elif view == "Document Analysis":
-        show_analysis(filenames, generation_configured)
+        show_analysis(filenames)
     else:
         show_invoices(filenames)
 

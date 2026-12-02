@@ -27,13 +27,6 @@ class SearchRequest(BaseModel):
     evidence_language: Literal["en", "hi"] | None = None
 
 
-class QuestionRequest(SearchRequest):
-    response_language: str = Field(
-        default="auto",
-        description="Preferred answer language: hi, en, or auto"
-    )
-
-
 class SourceResponse(BaseModel):
     source: str
     page: str | int
@@ -45,6 +38,7 @@ class QuestionResponse(BaseModel):
     success: bool
     answer: str
     sources: list[SourceResponse]
+    answered: bool
 
 
 class SearchResponse(BaseModel):
@@ -60,7 +54,7 @@ class SummarizeRequest(BaseModel):
     )
     language: str = Field(
         default="en",
-        description="Preferred summary language: hi, en, or auto"
+        description="Language for summary focus and page labels: hi or en"
     )
 
 
@@ -85,7 +79,7 @@ class CompareRequest(BaseModel):
     )
     language: str = Field(
         default="en",
-        description="Preferred comparison language: hi, en, or auto"
+        description="Language for page labels and the default focus: hi or en"
     )
 
 

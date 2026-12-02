@@ -33,38 +33,38 @@ export function SummarizerView({
   const summaryTypes = [
     {
       id: "detailed",
-      title: "Comprehensive Analysis",
-      desc: "Full multi-section research summary covering context, methodology, and implications.",
+      title: "Detailed Overview",
+      desc: "Up to five passages about the main topic, key facts, and conclusions.",
       icon: "📑",
     },
     {
       id: "short",
       title: "Concise Overview",
-      desc: "Brief 2-3 paragraph executive summary capturing core premises and conclusions.",
+      desc: "Up to two passages about the main topic and purpose.",
       icon: "⚡",
     },
     {
       id: "executive",
-      title: "Executive Brief",
-      desc: "High-level strategic briefing with key takeaways and actionable insights.",
+      title: "Decisions & Next Steps",
+      desc: "Passages related to decisions, recommendations, and next steps.",
       icon: "🎯",
     },
     {
       id: "key_findings",
       title: "Key Findings & Data",
-      desc: "Numbered extraction of critical findings, data metrics, and discoveries.",
+      desc: "Passages related to findings, results, and key facts.",
       icon: "🔍",
     },
     {
       id: "terminology",
       title: "Terminology & Concepts",
-      desc: "Glossary of specialized technical terms and conceptual frameworks.",
+      desc: "Passages related to technical terms and definitions.",
       icon: "📚",
     },
     {
       id: "conclusion",
       title: "Conclusions & Deductions",
-      desc: "Focused analysis of final deductions, stated limitations, and next steps.",
+      desc: "Passages related to conclusions and final recommendations.",
       icon: "🏁",
     },
   ];
@@ -149,8 +149,7 @@ export function SummarizerView({
           </div>
           <h1 className="summarizer-title">Document Summarization Studio</h1>
           <p className="summarizer-subtitle">
-            Generate grounded, multi-level academic summaries across Hindi and English
-            documents using neural synthesis over vector chunks.
+            Select a focus to extract relevant passages and page numbers. Excerpts use the PDF's original language.
           </p>
         </div>
       </div>
@@ -197,7 +196,7 @@ export function SummarizerView({
 
             {/* Language Select */}
             <div className="form-group">
-              <label className="form-label">Summary Output Language:</label>
+              <label className="form-label">Focus and page label language</label>
               <div className="lang-toggle-group">
                 <button
                   type="button"
@@ -249,7 +248,7 @@ export function SummarizerView({
               {isLoading ? (
                 <>
                   <RefreshIcon size={16} className="spin" />
-                  <span>Synthesizing Document Summary...</span>
+                  <span>Finding relevant passages...</span>
                 </>
               ) : (
                 <>
@@ -318,7 +317,7 @@ export function SummarizerView({
                   <span />
                   <span />
                 </div>
-                <p>Analyzing document passages and synthesizing {summaryType} summary...</p>
+                <p>Ranking passages for the selected summary focus...</p>
                 <span className="sub-hint">
                   Respecting Devanagari Unicode and cross-lingual context
                 </span>
@@ -335,7 +334,7 @@ export function SummarizerView({
                 <h3>Ready to Summarize</h3>
                 <p>
                   Choose a document and summary style on the left, then click
-                  "Generate Summary" to produce a grounded scholarly synthesis.
+                  "Generate Summary" to see relevant passages and their page numbers.
                 </p>
               </div>
             )}

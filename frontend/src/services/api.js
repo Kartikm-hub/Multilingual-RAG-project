@@ -50,33 +50,33 @@ export async function fetchDocuments() {
  * @param {Object} payload
  * @param {string} payload.question - The user query
  * @param {number} [payload.top_k=3] - Number of chunks to retrieve (1-15)
- * @param {string} [payload.response_language="auto"] - "auto" | "en" | "hi"
+ * @param {string} [payload.question_language="auto"] - "auto" | "en" | "hi"
  * @param {string[]} [payload.document_filter=null] - Optional list of document filenames
  */
 export async function askQuestion({
   question,
   top_k = 3,
-  response_language = "auto",
+  question_language = "auto",
   document_filter = null,
-  mode = "generate",
+  mode = "generate-local",
 }) {
   const body = {
     question: question.trim(),
     top_k,
-    response_language,
   };
 
   if (Array.isArray(document_filter) && document_filter.length > 0) {
     body.document_filter = document_filter;
   }
 
-  if (mode === "verify") {
-    body.evidence_language = response_language === "auto"
+  if (mode === "verify" || mode === "generate-local") {
+    body.evidence_language = question_language === "auto"
       ? (/\p{Script=Devanagari}/u.test(question) ? "hi" : "en")
-      : response_language;
+      : question_language;
   }
 
-  const response = await fetch(`${API_BASE_URL}${mode === "generate" ? "/ask" : "/search"}`, {
+  const route = mode === "generate-local" ? "/ask" : "/search";
+  const response = await fetch(`${API_BASE_URL}${route}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -101,6 +101,9 @@ export async function askQuestion({
   }
   if (mode === "search") {
     return {...data, answer: data.sources.length ? "Open a source below to read the retrieved passage." : "No passages found."};
+  }
+  if (mode === "generate-local") {
+    return { ...data, sourceLabel: data.answered ? "Cited passage" : "Retrieved passages for review" };
   }
   return data;
 }

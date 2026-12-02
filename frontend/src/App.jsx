@@ -39,7 +39,7 @@ function App() {
   const [messages, setMessages] = useState([]);
   const [question, setQuestion] = useState("");
   const [queryMode, setQueryMode] = useState("verify");
-  const [generationConfigured, setGenerationConfigured] = useState(false);
+  const [localGenerationConfigured, setLocalGenerationConfigured] = useState(false);
   const [language, setLanguage] = useState("Auto-detect"); // "Auto-detect" | "English" | "हिन्दी"
   const [isLoading, setIsLoading] = useState(false);
 
@@ -95,7 +95,7 @@ function App() {
     // 1. Check health
     checkHealth().then((health) => {
       if (isMounted) {
-        setGenerationConfigured(Boolean(health.generation_configured));
+        setLocalGenerationConfigured(Boolean(health.local_generation_configured));
         if (["healthy", "awaiting_documents"].includes(health.status) || health.rag_initialized) {
           setBackendStatus("healthy");
         } else {
@@ -151,7 +151,7 @@ function App() {
       const result = await askQuestion({
         question: queryText,
         top_k: docFilter ? 4 : 3,
-        response_language: langCode,
+        question_language: langCode,
         document_filter: docFilter,
         mode: queryMode,
       });
@@ -220,7 +220,7 @@ function App() {
       const result = await askQuestion({
         question: lastUserQ,
         top_k: lastDocFilter ? 4 : 3,
-        response_language: langCode,
+        question_language: langCode,
         document_filter: lastDocFilter,
         mode,
       });
@@ -325,7 +325,7 @@ function App() {
         role: "user",
         text: item.question,
         timestamp: item.timestamp,
-        mode: item.mode,
+        mode: item.mode === "generate" ? "generate-local" : item.mode,
         language: item.language,
         docFilter: item.documentFilter,
       },
@@ -448,7 +448,7 @@ function App() {
               setLanguage={setLanguage}
               queryMode={queryMode}
               setQueryMode={setQueryMode}
-              generationConfigured={generationConfigured}
+              localGenerationConfigured={localGenerationConfigured}
               onSubmit={handleQuestionSubmit}
               onClearChat={() => setMessages([])}
               onCopyAnswer={() => {

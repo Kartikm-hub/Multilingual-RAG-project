@@ -36,6 +36,9 @@ models/**
 *.pt
 *.onnx
 *.safetensors
+!models/mt5-qa-adapter/
+!models/mt5-qa-adapter/adapter_config.json
+!models/mt5-qa-adapter/adapter_model.safetensors
 
 # Generated embeddings / vector indexes (Day 2+)
 data/processed/**

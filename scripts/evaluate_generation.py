@@ -10,8 +10,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.retriever import Retriever
-from src.generator import generate_answer
+from backend.rag_service import RAGService
 
 # File paths
 
@@ -26,7 +25,7 @@ OUTPUT_PATH = (
     PROJECT_ROOT
     / "data"
     / "evaluation"
-    / "generation_evaluation_results.csv"
+    / "local_generation_evaluation_results.csv"
 )
 
 FIELDNAMES = [
@@ -37,17 +36,12 @@ FIELDNAMES = [
     "expected_answer",
     "generated_answer",
     "retrieved_sources",
-    "generation_time_seconds",
+    "answer_time_seconds",
     "language_status",
     "manual_faithfulness_review",
     "manual_correctness_review",
     "manual_abstention_review",
 ]
-
-QUOTA_ERROR_PREFIX = "GENERATION_FAILED_QUOTA:"
-GENERIC_ERROR = (
-    "The answer could not be generated due to repeated API errors."
-)
 
 def load_dataset():
     """Load evaluation questions from JSON."""
@@ -128,14 +122,7 @@ def is_successful(row):
     if not answer:
         return False
 
-    failure_markers = (
-        QUOTA_ERROR_PREFIX,
-        "ERROR:",
-        GENERIC_ERROR,
-        "The answer could not be generated because both AI providers failed",
-    )
-
-    return not answer.startswith(failure_markers)
+    return not answer.startswith("ERROR:")
 
 def main(limit=None, retry_failed=False):
     print("=" * 60)
@@ -186,7 +173,10 @@ def main(limit=None, retry_failed=False):
     print(f"\nQuestions requiring evaluation: {len(pending)}")
     print("Loading retriever...")
 
-    retriever = Retriever()
+    service = RAGService()
+    service.initialize()
+    if service.retriever is None:
+        raise RuntimeError("Index the evaluation PDFs before running this benchmark.")
 
     for number, item in enumerate(pending, start=1):
         question_id = str(item.get("id", ""))
@@ -200,24 +190,17 @@ def main(limit=None, retry_failed=False):
         print(f"Answerable: {answerable}")
 
         try:
-            retrieved_chunks = retriever.search(question, top_k=3)
+            start_time = time.perf_counter()
+            reply = service.ask(question)
+            answer_time = round(time.perf_counter() - start_time, 3)
+            answer = reply["answer"]
 
             sources = "; ".join(
                 dict.fromkeys(
-                    chunk.get("source", "Unknown")
-                    for chunk in retrieved_chunks
+                    f"{source['source']} (page {source['page']})"
+                    for source in reply["sources"]
                 )
             )
-
-            start_time = time.perf_counter()
-
-            answer = generate_answer(question, retrieved_chunks)
-
-            generation_time = round(
-                time.perf_counter() - start_time, 3
-            )
-
-            answer = str(answer).strip()
 
             # Record all answers, including failures, for review.
             language_status = get_language_status(
@@ -232,7 +215,7 @@ def main(limit=None, retry_failed=False):
                 "expected_answer": item.get("expected_answer", ""),
                 "generated_answer": answer,
                 "retrieved_sources": sources,
-                "generation_time_seconds": generation_time,
+                "answer_time_seconds": answer_time,
                 "language_status": language_status,
                 "manual_faithfulness_review": "",
                 "manual_correctness_review": "",
@@ -240,27 +223,11 @@ def main(limit=None, retry_failed=False):
             }
 
             print(f"\nGenerated answer:\n{answer}")
-            print(f"Generation time: {generation_time:.2f} seconds")
+            print(f"Answer time: {answer_time:.2f} seconds")
             print(f"Language check: {language_status}")
 
             save_results(results)
             print("Progress saved.")
-
-            if answer.startswith(QUOTA_ERROR_PREFIX):
-                print(
-                    "\nGeneration quota failure detected. "
-                    "Stopping evaluation to avoid repeated failures."
-                )
-                break
-
-            if answer.startswith(
-                "The answer could not be generated because both AI providers failed"
-            ):
-                print(
-                    "\nBoth AI providers failed. "
-                    "Stopping evaluation to avoid repeated failures."
-                )
-                break
 
         except Exception as error:
             print(f"Evaluation failed for {question_id}: {error}")
@@ -274,7 +241,7 @@ def main(limit=None, retry_failed=False):
                 "expected_answer": item.get("expected_answer", ""),
                 "generated_answer": f"ERROR: {error}",
                 "retrieved_sources": "",
-                "generation_time_seconds": "",
+                "answer_time_seconds": "",
                 "language_status": "Not evaluated",
                 "manual_faithfulness_review": "",
                 "manual_correctness_review": "",

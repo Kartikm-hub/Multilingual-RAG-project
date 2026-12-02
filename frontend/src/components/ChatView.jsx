@@ -24,7 +24,7 @@ export function ChatView({
   setLanguage,
   queryMode,
   setQueryMode,
-  generationConfigured,
+  localGenerationConfigured,
   onSubmit,
   onClearChat,
   onCopyAnswer,
@@ -452,14 +452,14 @@ export function ChatView({
                 <span className="lang-label">Mode</span>
                 <select value={queryMode} onChange={(event) => setQueryMode(event.target.value)}
                   disabled={isLoading} className="lang-select" aria-label="Question mode">
+                  {localGenerationConfigured && <option value="generate-local">Local answer (mT5)</option>}
                   <option value="verify">Verify evidence</option>
                   <option value="search">Find passages</option>
-                  {generationConfigured && <option value="generate">Generate answer</option>}
                 </select>
               </label>
               <label className="language-badge-selector">
                 <GlobeIcon size={14} />
-                <span className="lang-label">{queryMode === "verify" ? "Question language" : "Answer language"}</span>
+                <span className="lang-label">Question language</span>
                 <select
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
@@ -495,6 +495,7 @@ export function ChatView({
         </form>
 
         {queryMode === "verify" && <p className="composer-disclaimer">Experimental verifier. Check the quoted passage against your question.</p>}
+        {queryMode === "generate-local" && <p className="composer-disclaimer">Experimental mT5 selects a short answer in the source language. Check the cited page for accuracy.</p>}
       </div>
     </section>
   );

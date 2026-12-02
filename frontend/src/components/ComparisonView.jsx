@@ -97,7 +97,7 @@ export function ComparisonView({
     if (!comparisonResult) return;
     exportAsPdf({
       title: `Comparative Analysis: ${selectedDocs.join(" vs ")}`,
-      subtitle: aspect ? `Focus Area: ${aspect}` : "Comprehensive Multi-Document Synthesis",
+      subtitle: aspect ? `Focus Area: ${aspect}` : "Passages across documents",
       type: "Document Comparison",
       language: language === "hi" ? "हिन्दी" : "English",
       content: comparisonResult.comparison,
@@ -139,8 +139,8 @@ export function ComparisonView({
           </div>
           <h1 className="comparison-title">Multi-Document Comparison</h1>
           <p className="comparison-subtitle">
-            Perform side-by-side comparative research across multiple Hindi and English
-            PDFs with structured synthesis, contrast matrices, and document attributions.
+            Review passages about the same topic across Hindi and English PDFs.
+            Excerpts use the original language of each PDF.
           </p>
         </div>
       </div>
@@ -214,7 +214,7 @@ export function ComparisonView({
 
             {/* Language Selection */}
             <div className="form-group">
-              <label className="form-label">Analysis Output Language:</label>
+              <label className="form-label">Page label and default focus language</label>
               <div className="lang-toggle-group">
                 <button
                   type="button"
@@ -244,7 +244,7 @@ export function ComparisonView({
               {isLoading ? (
                 <>
                   <RefreshIcon size={16} className="spin" />
-                  <span>Synthesizing Comparative Analysis...</span>
+                  <span>Finding passages across PDFs...</span>
                 </>
               ) : (
                 <>
@@ -351,11 +351,10 @@ export function ComparisonView({
             ) : (
               <div className="summarizer-placeholder-state">
                 <BookOpenIcon size={44} />
-                <h3>Structured Cross-Document Synthesis</h3>
+                <h3>Compare passages across documents</h3>
                 <p>
                   Select 2 or more documents from your collection on the left, optionally
-                  specify a research aspect, and click "Compare Documents" to generate an
-                  in-depth comparative report.
+                  specify an optional focus, and click "Compare Documents" to review passages by document.
                 </p>
               </div>
             )}
