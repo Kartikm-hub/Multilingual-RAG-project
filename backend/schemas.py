@@ -1,7 +1,6 @@
 from typing import Literal
 
 from pydantic import BaseModel, Field
-from backend.invoice_verification import MAX_PAGE_BUDGET, PAGE_BUDGET
 
 
 class SearchRequest(BaseModel):
@@ -25,6 +24,7 @@ class SearchRequest(BaseModel):
     )
 
     evidence_language: Literal["en", "hi"] | None = None
+    answer_language: Literal["auto", "en", "hi"] | None = None
 
 
 class SourceResponse(BaseModel):
@@ -44,6 +44,9 @@ class QuestionResponse(BaseModel):
 class SearchResponse(BaseModel):
     sources: list[SourceResponse]
     evidence_supported: bool | None = None
+    answer: str | None = None
+    translation_unavailable: bool = False
+    answer_language: Literal["en", "hi"] | None = None
 
 
 class SummarizeRequest(BaseModel):
@@ -67,30 +70,6 @@ class SummarizeResponse(BaseModel):
     chunks_used: int
 
 
-class CompareRequest(BaseModel):
-    filenames: list[str] = Field(
-        ...,
-        min_length=2,
-        description="List of at least two document filenames to compare"
-    )
-    aspect: str | None = Field(
-        default=None,
-        description="Specific research aspect or topic to compare"
-    )
-    language: str = Field(
-        default="en",
-        description="Language for page labels and the default focus: hi or en"
-    )
-
-
-class CompareResponse(BaseModel):
-    success: bool
-    filenames: list[str]
-    language: str
-    comparison: str
-    supporting_sources: list[SourceResponse] = []
-
-
 class SuggestedQuestionsRequest(BaseModel):
     filename: str = Field(..., description="Target PDF document filename")
     language: str = Field(
@@ -104,8 +83,3 @@ class SuggestedQuestionsResponse(BaseModel):
     filename: str
     language: str
     questions: list[str]
-
-
-class InvoiceVerificationRequest(BaseModel):
-    filename: str = Field(min_length=1, max_length=255)
-    page_budget: int = Field(default=PAGE_BUDGET, ge=2, le=MAX_PAGE_BUDGET)

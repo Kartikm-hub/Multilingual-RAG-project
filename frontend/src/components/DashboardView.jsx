@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   DocumentIcon,
   LayersIcon,
@@ -7,44 +7,10 @@ import {
   UploadCloudIcon,
   CheckCircleIcon,
   ArrowRightIcon,
-  CpuIcon,
   BookOpenIcon,
   RefreshIcon,
   SparklesIcon,
 } from "./Icons";
-
-// Animated counter hook
-function useAnimatedCount(targetValue, duration = 800) {
-  const [count, setCount] = useState(() => Number(targetValue) || 0);
-
-  useEffect(() => {
-    let startTimestamp = null;
-    let animationFrameId = null;
-    const startVal = 0;
-    const endVal = Number(targetValue) || 0;
-
-    const step = (timestamp) => {
-      if (!startTimestamp) startTimestamp = timestamp;
-      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-      // ease-out-quad
-      const easeProgress = 1 - (1 - progress) * (1 - progress);
-      setCount(Math.floor(easeProgress * (endVal - startVal) + startVal));
-
-      if (progress < 1) {
-        animationFrameId = window.requestAnimationFrame(step);
-      } else {
-        setCount(endVal);
-      }
-    };
-
-    animationFrameId = window.requestAnimationFrame(step);
-    return () => {
-      if (animationFrameId) window.cancelAnimationFrame(animationFrameId);
-    };
-  }, [targetValue, duration]);
-
-  return count;
-}
 
 export function DashboardView({
   documentStats,
@@ -53,7 +19,6 @@ export function DashboardView({
   error,
   onRefresh,
   onNavigate,
-  onAskQuestion,
   onOpenSummarizer,
 }) {
   const totalDocs = documentStats?.total_documents || documents.length || 0;
@@ -68,41 +33,8 @@ export function DashboardView({
   const indexingRate =
     totalDocs > 0 ? Math.round((indexedDocs / totalDocs) * 100) : 0;
 
-  // Animated counters
-  const animatedTotalDocs = useAnimatedCount(totalDocs);
-  const animatedIndexedDocs = useAnimatedCount(indexedDocs);
-  const animatedChunks = useAnimatedCount(totalChunks);
-  const animatedRate = useAnimatedCount(indexingRate);
-
   // Chart hover state
   const [hoveredSlice, setHoveredSlice] = useState(null);
-
-  const samplePrompts = [
-    {
-      title: "Environmental Impact",
-      query: "जलवायु परिवर्तन के प्रमुख प्रभाव क्या हैं?",
-      lang: "हिन्दी",
-      icon: "🌱",
-    },
-    {
-      title: "Renewable Systems",
-      query: "What are the primary advantages of solar and wind energy?",
-      lang: "English",
-      icon: "☀️",
-    },
-    {
-      title: "Cross-Lingual Comparison",
-      query: "Compare the recommendations in Hindi and English reports regarding sustainability.",
-      lang: "Bilingual",
-      icon: "🌐",
-    },
-    {
-      title: "Agricultural Management",
-      query: "कृषि और जल संरक्षण के लिए किन नीतियों का उल्लेख है?",
-      lang: "हिन्दी",
-      icon: "💧",
-    },
-  ];
 
   function formatBytes(bytes) {
     if (!bytes) return "0 KB";
@@ -113,9 +45,9 @@ export function DashboardView({
   }
 
   // Calculate Language Distribution Donut
-  const totalLangDocs = (hindiDocs + englishDocs) || 1;
-  const hindiPercent = Math.round((hindiDocs / totalLangDocs) * 100);
-  const englishPercent = 100 - hindiPercent;
+  const totalLangDocs = hindiDocs + englishDocs;
+  const hindiPercent = totalLangDocs ? Math.round((hindiDocs / totalLangDocs) * 100) : 0;
+  const englishPercent = totalLangDocs ? 100 - hindiPercent : 0;
   const circumference = 2 * Math.PI * 42; // r = 42 -> ~263.89
   const hindiDash = (hindiPercent / 100) * circumference;
   const englishDash = (englishPercent / 100) * circumference;
@@ -125,16 +57,9 @@ export function DashboardView({
       {/* Welcome Hero Banner */}
       <div className="dashboard-hero">
         <div className="dashboard-hero-content">
-          <div className="eyebrow-tag">
-            <CpuIcon size={14} /> ACADEMIC RESEARCH PLATFORM
-          </div>
           <h1 className="dashboard-title">
-            Multilingual RAG Document Intelligence
+            PDF library
           </h1>
-          <p className="dashboard-subtitle">
-            Grounded cross-language question answering across English and Hindi PDF
-            corpora using local retrieval and fine-tuned mT5.
-          </p>
 
           <div className="dashboard-hero-actions">
             <button
@@ -152,23 +77,16 @@ export function DashboardView({
               <SparklesIcon size={16} />
               <span>Summarize PDF</span>
             </button>
-            <button
-              className="btn btn-secondary"
-              onClick={() => onNavigate("comparison")}
-            >
-              <BookOpenIcon size={16} />
-              <span>Compare Docs</span>
-            </button>
           </div>
         </div>
 
         <div className="dashboard-hero-badge">
           <div className="badge-ring">
-            <span className="badge-percent">{animatedRate}%</span>
+            <span className="badge-percent">{indexingRate}%</span>
             <span className="badge-label">Indexed</span>
           </div>
           <p className="badge-caption">
-            {animatedIndexedDocs} of {animatedTotalDocs} Documents Ready
+            {indexedDocs} of {totalDocs} Documents Ready
           </p>
         </div>
       </div>
@@ -181,7 +99,7 @@ export function DashboardView({
           </div>
           <div className="kpi-body">
             <span className="kpi-label">Total Documents</span>
-            <strong className="kpi-value">{loading ? "..." : animatedTotalDocs}</strong>
+            <strong className="kpi-value">{loading ? "..." : totalDocs}</strong>
             <span className="kpi-subtext">PDFs in raw storage</span>
           </div>
         </div>
@@ -192,7 +110,7 @@ export function DashboardView({
           </div>
           <div className="kpi-body">
             <span className="kpi-label">Indexed Documents</span>
-            <strong className="kpi-value">{loading ? "..." : animatedIndexedDocs}</strong>
+            <strong className="kpi-value">{loading ? "..." : indexedDocs}</strong>
             <span className="kpi-subtext">Ready for vector search</span>
           </div>
         </div>
@@ -203,7 +121,7 @@ export function DashboardView({
           </div>
           <div className="kpi-body">
             <span className="kpi-label">Knowledge Chunks</span>
-            <strong className="kpi-value">{loading ? "..." : animatedChunks}</strong>
+            <strong className="kpi-value">{loading ? "..." : totalChunks}</strong>
             <span className="kpi-subtext">FAISS indexed passages</span>
           </div>
         </div>
@@ -350,7 +268,7 @@ export function DashboardView({
       </div>
 
       {/* Two Column Layout: Quick Actions & Pipeline Specs */}
-      <div className="dashboard-sections-grid">
+      <div className="dashboard-panel-group">
         {/* Quick Actions Panel */}
         <div className="dashboard-panel">
           <div className="panel-header">
@@ -388,19 +306,6 @@ export function DashboardView({
               <ArrowRightIcon size={16} className="action-arrow" />
             </div>
 
-            <div
-              className="quick-action-item"
-              onClick={() => onNavigate("comparison")}
-            >
-              <div className="action-icon gold">
-                <BookOpenIcon size={18} />
-              </div>
-              <div className="action-info">
-                <strong>Multi-Document Comparison</strong>
-                <p>Contrast findings, similarities, and methodologies across PDFs</p>
-              </div>
-              <ArrowRightIcon size={16} className="action-arrow" />
-            </div>
 
             <div
               className="quick-action-item"
@@ -418,90 +323,13 @@ export function DashboardView({
           </div>
         </div>
 
-        {/* Pipeline Architecture Specifications */}
-        <div className="dashboard-panel">
-          <div className="panel-header">
-            <div>
-              <h2 className="panel-title">System Architecture</h2>
-              <p className="panel-desc">Multilingual RAG technology stack</p>
-            </div>
-          </div>
-          <div className="specs-list">
-            <div className="spec-item">
-              <span className="spec-label">Embeddings Model</span>
-              <strong className="spec-val">
-                paraphrase-multilingual-MiniLM-L12-v2
-              </strong>
-            </div>
-            <div className="spec-item">
-              <span className="spec-label">Dense Vector Index</span>
-              <strong className="spec-val">
-                FAISS IndexFlatIP (Cosine Similarity)
-              </strong>
-            </div>
-            <div className="spec-item">
-              <span className="spec-label">Answer Model</span>
-              <strong className="spec-val">
-                Fine-tuned mT5-small (local)
-              </strong>
-            </div>
-            <div className="spec-item">
-              <span className="spec-label">Unicode Normalizer</span>
-              <strong className="spec-val">
-                NFC Devanagari Clean-up (Zero Loss)
-              </strong>
-            </div>
-            <div className="spec-item">
-              <span className="spec-label">Backend Architecture</span>
-              <strong className="spec-val">FastAPI Asynchronous REST</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Suggested Inquiries */}
-      <div className="dashboard-panel">
-        <div className="panel-header">
-          <div>
-            <h2 className="panel-title">Explore Research Inquiries</h2>
-            <p className="panel-desc">
-              Click any sample prompt to launch directly in the AI Assistant
-            </p>
-          </div>
-        </div>
-        <div className="prompts-grid">
-          {samplePrompts.map((item, idx) => (
-            <div
-              key={idx}
-              className="prompt-card"
-              onClick={() => {
-                onAskQuestion(item.query);
-                onNavigate("assistant");
-              }}
-            >
-              <div className="prompt-top">
-                <span className="prompt-icon">{item.icon}</span>
-                <span className="prompt-lang-badge">{item.lang}</span>
-              </div>
-              <strong className="prompt-title">{item.title}</strong>
-              <p className="prompt-query">"{item.query}"</p>
-              <div className="prompt-action">
-                <span>Ask this query</span>
-                <ArrowRightIcon size={13} />
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
 
       {/* Recent Document Activity Table */}
       <div className="dashboard-panel">
         <div className="panel-header">
           <div>
-            <h2 className="panel-title">Recently Loaded Documents</h2>
-            <p className="panel-desc">
-              Current documents available for retrieval and cross-lingual analysis
-            </p>
+            <h2 className="panel-title">Recent PDFs</h2>
           </div>
           <button
             className="btn btn-secondary btn-sm"

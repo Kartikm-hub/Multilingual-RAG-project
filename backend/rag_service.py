@@ -5,7 +5,9 @@ from threading import Lock
 from backend import document_manager
 from src.evidence_gate import LocalEvidenceVerifier, PASSAGE_LIMIT
 from src.local_mt5 import load_local_answer_model, local_model_files_exist, passage_contains
+from src.local_translation import answer_in_language
 from src.retriever import INDEX_PATH, Retriever
+from src.utils.language import split_answer_language
 
 
 SUMMARY_FOCUS = {
@@ -40,7 +42,7 @@ def resolve_answer_page(source, answer):
         return None
     for page_number in source["page_numbers"]:
         text = pages.get(page_number, {}).get("text", "")
-        if passage_contains(text, answer):
+        if all(passage_contains(text, line) for line in answer.splitlines()):
             return {**source, "page": page_number, "text": text}
     return None
 
@@ -72,10 +74,12 @@ class RAGService:
         )
         return [{**source, "score": round(source["score"], 4)} for source in sources]
 
-    def ask(self, question, top_k=3, evidence_language=None, document_filter=None):
+    def ask(self, question, top_k=3, evidence_language=None, document_filter=None, answer_language=None):
         if not local_model_files_exist():
             raise RuntimeError("Install the local mT5 model files to use this mode.")
+        question, requested_language = split_answer_language(question)
         language = evidence_language or ("hi" if DEVANAGARI.search(question) else "en")
+        target_language = answer_language if answer_language in {"en", "hi"} else requested_language or language
         sources = self.search(question, PASSAGE_LIMIT, document_filter)
         accepted = get_evidence_verifier().verify(question, sources, language) if sources else []
         if accepted:
@@ -85,7 +89,11 @@ class RAGService:
             if answer:
                 cited_source = resolve_answer_page(source, answer)
                 if cited_source:
-                    return {"success": True, "answered": True, "answer": answer, "sources": [cited_source]}
+                    return {
+                        "success": True, "answered": True,
+                        "answer": answer_in_language(answer, target_language),
+                        "sources": [cited_source],
+                    }
 
         message = (
             "मिले हुए अंशों से भरोसेमंद उत्तर नहीं मिला।"
@@ -123,26 +131,6 @@ class RAGService:
             "language": language,
             "summary": format_passages(passages, language),
             "chunks_used": len(passages),
-        }
-
-    def compare_documents(self, filenames, aspect=None, language="en"):
-        filenames = list(dict.fromkeys(filenames))
-        if len(filenames) < 2:
-            raise ValueError("Choose at least two different PDFs.")
-        _, focus_en, focus_hi = SUMMARY_FOCUS["detailed"]
-        focus = (aspect or "").strip() or (focus_hi if language == "hi" else focus_en)
-        sections = []
-        supporting_sources = []
-        for filename in filenames:
-            passages = self.analysis_passages(filename, focus, limit=2)
-            sections.append(f"{filename}\n\n{format_passages(passages, language)}")
-            supporting_sources.extend(passages)
-        return {
-            "success": True,
-            "filenames": filenames,
-            "language": language,
-            "comparison": "\n\n".join(sections),
-            "supporting_sources": supporting_sources,
         }
 
     def suggest_questions(self, filename, language="auto"):

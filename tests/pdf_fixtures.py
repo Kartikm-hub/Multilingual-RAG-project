@@ -10,17 +10,16 @@ import pymupdf
 NIRMALA_FONT = Path(r"C:\Windows\Fonts\Nirmala.ttc")
 
 
-def make_text_pdf(path: Path, pages: list[str]) -> Path:
+def make_text_pdf(path: Path, pages: list[str], *, font_path: Path | None = NIRMALA_FONT) -> Path:
     """
     Create a PDF with selectable text on each page.
 
-    Uses Nirmala UI when available so Devanagari characters are embedded
-    correctly. Falls back to insert_text for plain ASCII-only pages.
+    Uses Nirmala UI by default to embed Devanagari characters. Use
+    font_path=None for the built-in PDF font with ASCII text.
     """
     path.parent.mkdir(parents=True, exist_ok=True)
     doc = pymupdf.open()
-    use_nirmala = NIRMALA_FONT.exists()
-    font = pymupdf.Font(fontfile=str(NIRMALA_FONT)) if use_nirmala else None
+    font = pymupdf.Font(fontfile=str(font_path)) if font_path is not None and font_path.exists() else None
 
     for page_text in pages:
         page = doc.new_page()

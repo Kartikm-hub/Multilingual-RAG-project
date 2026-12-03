@@ -7,8 +7,6 @@ import {
   PlusIcon,
   LogOutIcon,
   CloseIcon,
-  BookOpenIcon,
-  CheckCircleIcon,
 } from "./Icons";
 import { useAuth } from "../context/AuthContext";
 
@@ -32,26 +30,15 @@ export function Sidebar({
     },
     {
       id: "assistant",
-      label: "AI Assistant",
+      label: "Ask PDFs",
       icon: <ChatIcon size={18} />,
       badge: null,
     },
     {
       id: "summarizer",
-      label: "Document Summarizer",
+      label: "Summarize PDF",
       icon: <SparklesIcon size={18} />,
-      badge: "New",
-    },
-    {
-      id: "comparison",
-      label: "Doc Comparison",
-      icon: <BookOpenIcon size={18} />,
-      badge: "Multi-PDF",
-    },
-    {
-      id: "invoice-verification",
-      label: "Invoice Verification",
-      icon: <CheckCircleIcon size={18} />,
+      badge: null,
     },
     {
       id: "documents",
@@ -90,7 +77,6 @@ export function Sidebar({
             </div>
             <div>
               <h2>MultiRAG</h2>
-              <p>Cross-Language AI</p>
             </div>
           </div>
 
@@ -117,7 +103,6 @@ export function Sidebar({
         </button>
 
         <nav className="sidebar-section" aria-label="Main Navigation">
-          <p className="section-label">INTELLIGENCE SUITE</p>
 
           {navItems.map((item) => (
             <button

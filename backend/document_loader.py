@@ -13,6 +13,7 @@ from typing import Any
 import pymupdf  # PyMuPDF (preferred import; avoids deprecated `fitz` alias)
 
 from backend.config import LANGUAGE_ENGLISH, LANGUAGE_HINDI
+from src.utils.language import detect_language
 
 # Allowed language codes for this project
 SUPPORTED_LANGUAGES = {LANGUAGE_HINDI, LANGUAGE_ENGLISH}
@@ -24,15 +25,17 @@ class DocumentLoadError(Exception):
 
 def load_pdf(
     pdf_path: str | Path,
-    language: str,
+    language: str = "auto",
+    *,
+    content: bytes | None = None,
 ) -> list[dict[str, Any]]:
     """
     Open a PDF and extract text from each page.
 
     Args:
         pdf_path: Path to the PDF file.
-        language: Document language code ("hi" for Hindi, "en" for English).
-                  Language is passed explicitly so we never assume English.
+        language: "auto" to detect from text, or an explicit "hi" or "en".
+        content: PDF bytes for a file that has not been saved yet.
 
     Returns:
         A list of page records. Each record looks like:
@@ -51,16 +54,16 @@ def load_pdf(
     path = Path(pdf_path)
     language = language.lower().strip()
 
-    if language not in SUPPORTED_LANGUAGES:
+    if language != "auto" and language not in SUPPORTED_LANGUAGES:
         raise ValueError(
             f"Unsupported language '{language}'. "
-            f"Use one of: {sorted(SUPPORTED_LANGUAGES)}"
+            f"Use one of: {sorted(SUPPORTED_LANGUAGES | {'auto'})}"
         )
 
-    if not path.exists():
+    if content is None and not path.exists():
         raise DocumentLoadError(f"PDF file not found: {path}")
 
-    if not path.is_file():
+    if content is None and not path.is_file():
         raise DocumentLoadError(f"Path is not a file: {path}")
 
     if path.suffix.lower() != ".pdf":
@@ -71,7 +74,7 @@ def load_pdf(
 
     try:
         # open() may raise if the file is corrupted or not a real PDF
-        doc = pymupdf.open(path)
+        doc = pymupdf.open(path) if content is None else pymupdf.open(stream=content, filetype="pdf")
     except Exception as exc:  # noqa: BLE001 - surface any PyMuPDF/OS error clearly
         raise DocumentLoadError(f"Could not open PDF '{path}': {exc}") from exc
 
@@ -108,6 +111,11 @@ def load_pdf(
 
     finally:
         doc.close()
+
+    if language == "auto":
+        detected_language = detect_language(" ".join(page["text"] for page in page_records))
+        for page in page_records:
+            page["language"] = detected_language
 
     return page_records
 

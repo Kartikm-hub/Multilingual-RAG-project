@@ -98,14 +98,7 @@ export function HistoryView({
       {/* Header Bar */}
       <div className="history-header">
         <div>
-          <div className="eyebrow-tag">
-            <HistoryIcon size={14} /> PERSISTENT QUERY LOGS
-          </div>
           <h1 className="history-title">Search History</h1>
-          <p className="history-subtitle">
-            Review past multilingual questions, cited evidence passages, and synthesized
-            AI responses.
-          </p>
         </div>
 
         {history.length > 0 && (

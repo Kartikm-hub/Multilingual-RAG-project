@@ -1,21 +1,17 @@
-import { MenuIcon, GlobeIcon } from "./Icons";
+import { MenuIcon } from "./Icons";
 import { useAuth } from "../context/AuthContext";
 
 export function Topbar({
   activeView,
   backendStatus,
-  language,
-  setLanguage,
   setMobileOpen,
 }) {
   const { user } = useAuth();
 
   const viewTitles = {
-    dashboard: "Knowledge Base Dashboard",
-    assistant: "AI Assistant",
-    summarizer: "Document Summarization Studio",
-    comparison: "Multi-Document Comparison",
-    "invoice-verification": "Invoice Verification",
+    dashboard: "Dashboard",
+    assistant: "Ask PDFs",
+    summarizer: "Summarize PDF",
     documents: "My Documents",
     history: "Search History",
   };
@@ -34,8 +30,6 @@ export function Topbar({
         </button>
 
         <div className="breadcrumbs">
-          <span className="breadcrumb-root">Workspace</span>
-          <span className="breadcrumb-divider">/</span>
           <strong className="breadcrumb-current">
             {viewTitles[activeView] || "Multilingual RAG"}
           </strong>
@@ -43,33 +37,16 @@ export function Topbar({
       </div>
 
       <div className="topbar-right">
-        {/* Language Selection Pill in Topbar */}
-        <div className="topbar-language-pill" title="Target response language">
-          <GlobeIcon size={14} />
-          <select
-            value={language}
-            onChange={(e) => setLanguage(e.target.value)}
-            aria-label="Select default response language"
-            className="topbar-language-select"
-          >
-            <option value="Auto-detect">Auto-detect (स्वचालित)</option>
-            <option value="English">English</option>
-            <option value="हिन्दी">हिन्दी (Hindi)</option>
-          </select>
-        </div>
-
         {/* Backend health status pill */}
         <div
           className={`status-pill ${isOnline ? "online" : "checking"}`}
           title={
-            isOnline
-              ? "FastAPI RAG Backend is connected"
-              : "Connecting to FastAPI backend at :8000..."
+            isOnline ? "Connected" : "Connecting"
           }
         >
           <span className="status-indicator-dot" />
           <span className="status-pill-text">
-            {isOnline ? "Backend Live" : "FastAPI :8000"}
+            {isOnline ? "Connected" : "Connecting"}
           </span>
         </div>
 

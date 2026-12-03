@@ -61,6 +61,23 @@ def read_indexed_pdf_pages(filename):
         raise ValueError(f"Unable to read text from {filename}.") from error
 
 
+def reusable_embeddings(texts):
+    if not INDEX_PATH.is_file() or not METADATA_PATH.is_file():
+        return {}
+    try:
+        previous = json.loads(METADATA_PATH.read_text(encoding="utf-8"))
+        index = faiss.read_index(str(INDEX_PATH))
+        if index.ntotal != len(previous) or not isinstance(index, faiss.IndexFlat):
+            return {}
+        return {
+            chunk["text"]: index.reconstruct(position)
+            for position, chunk in enumerate(previous)
+            if chunk.get("embedding_model") == MODEL_NAME and chunk["text"] in texts
+        }
+    except (KeyError, OSError, RuntimeError, TypeError, ValueError):
+        return {}
+
+
 def rebuild_index():
     chunks = []
 
@@ -79,16 +96,15 @@ def rebuild_index():
         METADATA_PATH.write_text("[]\n", encoding="utf-8")
         return []
 
-    model = get_model()
-
-    embeddings = model.encode(
-        [chunk["text"] for chunk in chunks],
-        convert_to_numpy=True,
-        normalize_embeddings=True,
-        show_progress_bar=False
-    )
-
-    embeddings = np.asarray(embeddings, dtype=np.float32)
+    texts = dict.fromkeys(chunk["text"] for chunk in chunks)
+    by_text = reusable_embeddings(texts)
+    missing = [text for text in texts if text not in by_text]
+    if missing:
+        vectors = get_model().encode(
+            missing, convert_to_numpy=True, normalize_embeddings=True, show_progress_bar=False,
+        )
+        by_text.update(zip(missing, vectors, strict=True))
+    embeddings = np.asarray([by_text[chunk["text"]] for chunk in chunks], dtype=np.float32)
 
     index = faiss.IndexFlatIP(embeddings.shape[1])
     index.add(embeddings)
@@ -98,7 +114,7 @@ def rebuild_index():
     faiss.write_index(index, str(INDEX_PATH))
 
     with METADATA_PATH.open("w", encoding="utf-8") as f:
-        json.dump(chunks, f, ensure_ascii=False, indent=2)
+        json.dump([{**chunk, "embedding_model": MODEL_NAME} for chunk in chunks], f, ensure_ascii=False, indent=2)
 
     return chunks
 
@@ -138,13 +154,13 @@ def restore_backups(backups):
             path.write_bytes(contents)
 
 
-async def upload_document(file: UploadFile, language: str):
+async def upload_document(file: UploadFile, language: str = "auto"):
     language = language.lower().strip()
 
-    if language not in ("hi", "en"):
+    if language not in ("auto", "hi", "en"):
         raise HTTPException(
             status_code=400,
-            detail="Select Hindi or English."
+            detail="Language must be auto, hi, or en."
         )
 
     filename = Path(file.filename or "").name
@@ -178,24 +194,28 @@ def save_document(filename, language, content):
 
 
 def _save_document(filename, language, content):
-    folder = HINDI_DIR if language == "hi" else ENGLISH_DIR
-    folder.mkdir(parents=True, exist_ok=True)
-    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
-
-    pdf_path = folder / filename
-    processed_path = PROCESSED_DIR / f"{language}_{filename}.json"
-
     if any((directory / filename).exists() for directory in (HINDI_DIR, ENGLISH_DIR)):
         raise HTTPException(
             status_code=409,
             detail="A document with this filename already exists."
         )
 
+    try:
+        pages = load_pdf(filename, language=language, content=content)
+    except DocumentLoadError as error:
+        raise HTTPException(status_code=400, detail=str(error)) from error
+
+    language = pages[0]["language"]
+    folder = HINDI_DIR if language == "hi" else ENGLISH_DIR
+    folder.mkdir(parents=True, exist_ok=True)
+    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+    pdf_path = folder / filename
+    processed_path = PROCESSED_DIR / f"{language}_{filename}.json"
+
     backups = save_backups((pdf_path, processed_path, INDEX_PATH, METADATA_PATH))
     try:
         pdf_path.write_bytes(content)
 
-        pages = load_pdf(pdf_path, language=language)
         chunks = chunk_page_records(pages)
 
         if not chunks:
@@ -213,6 +233,7 @@ def _save_document(filename, language, content):
             "success": True,
             "message": "PDF uploaded and indexed successfully.",
             "filename": filename,
+            "language": language,
             "chunks": len(chunks)
         }
 

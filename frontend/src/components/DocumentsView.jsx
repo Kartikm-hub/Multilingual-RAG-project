@@ -33,7 +33,6 @@ export function DocumentsView({
   onSelectSuggestedQuestion,
 }) {
   const [selectedFile, setSelectedFile] = useState(null);
-  const [uploadLanguage, setUploadLanguage] = useState("hi");
   const [dragActive, setDragActive] = useState(false);
   const [searchFilter, setSearchFilter] = useState("");
   const [langFilter, setLangFilter] = useState("all");
@@ -121,7 +120,7 @@ export function DocumentsView({
     if (!selectedFile || uploading) return;
 
     try {
-      const result = await onUpload(selectedFile, uploadLanguage);
+      const result = await onUpload(selectedFile);
       setUploadMessage({
         type: "success",
         text: `Successfully uploaded ${result.filename || selectedFile.name}. ${
@@ -171,14 +170,7 @@ export function DocumentsView({
       {/* Header */}
       <div className="documents-header">
         <div>
-          <div className="eyebrow-tag">
-            <BookOpenIcon size={14} /> CORPUS REPOSITORY
-          </div>
           <h1 className="documents-title">My Documents</h1>
-          <p className="documents-subtitle">
-            Manage your Hindi and English PDF collection, track chunk indexing status,
-            and expand your multilingual knowledge base.
-          </p>
         </div>
 
         <button
@@ -188,34 +180,30 @@ export function DocumentsView({
           title="Refresh document inventory from backend"
         >
           <RefreshIcon size={15} className={loading ? "spin" : ""} />
-          <span>Refresh Knowledge Base</span>
+          <span>Refresh</span>
         </button>
       </div>
 
       {/* KPI Stats Bar */}
       <div className="documents-kpi-bar">
         <div className="kpi-mini-card">
-          <span className="kpi-mini-label">Total Collection</span>
+          <span className="kpi-mini-label">PDFs</span>
           <strong className="kpi-mini-val">
             {documentStats?.total_documents ?? documents.length}
           </strong>
         </div>
         <div className="kpi-mini-card">
-          <span className="kpi-mini-label">Indexed for Vector Search</span>
+          <span className="kpi-mini-label">Indexed</span>
           <strong className="kpi-mini-val emerald">
             {documentStats?.indexed_documents ??
               documents.filter((d) => d.indexed).length}
           </strong>
         </div>
         <div className="kpi-mini-card">
-          <span className="kpi-mini-label">Total FAISS Chunks</span>
+          <span className="kpi-mini-label">Chunks</span>
           <strong className="kpi-mini-val gold">
             {documentStats?.total_chunks ?? 0}
           </strong>
-        </div>
-        <div className="kpi-mini-card">
-          <span className="kpi-mini-label">Languages Represented</span>
-          <strong className="kpi-mini-val">Hindi 🇮🇳 & English 🇬🇧</strong>
         </div>
       </div>
 
@@ -227,11 +215,7 @@ export function DocumentsView({
               <UploadCloudIcon size={20} />
             </div>
             <div>
-              <h2 className="upload-title">Add New Document</h2>
-              <p className="upload-desc">
-                Upload a selectable-text PDF in Hindi or English. The backend extracts text,
-                cleans Devanagari characters, chunks content, and rebuilds the vector index.
-              </p>
+              <h2 className="upload-title">Upload PDF</h2>
             </div>
           </div>
         </div>
@@ -295,21 +279,7 @@ export function DocumentsView({
 
           {/* Controls Bar */}
           <div className="upload-controls-bar">
-            <div className="upload-lang-picker">
-              <label htmlFor="upload-lang-select" className="upload-lang-label">
-                Document Language:
-              </label>
-              <select
-                id="upload-lang-select"
-                value={uploadLanguage}
-                onChange={(e) => setUploadLanguage(e.target.value)}
-                disabled={uploading}
-                className="select-dropdown"
-              >
-                <option value="hi">🇮🇳 Hindi (हिन्दी)</option>
-                <option value="en">🇬🇧 English</option>
-              </select>
-            </div>
+            <span className="upload-lang-label">Language detected automatically</span>
 
             <button
               type="submit"

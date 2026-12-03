@@ -1,0 +1,183 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "answer": "Members may borrow up to 4 books for 14 days.",
+      "sources": [
+        "library-rules.pdf"
+      ],
+      "passed": true,
+      "ms": 5921.7
+    },
+    {
+      "id": 2,
+      "answer": "नियत तिथि के बाद प्रति पुस्तक प्रति दिन ₹5 विलंब शुल्क लगता है।",
+      "sources": [
+        "library-rules_hindi.pdf",
+        "library-rules.pdf"
+      ],
+      "passed": true,
+      "ms": 146.9
+    },
+    {
+      "id": 3,
+      "answer": "पिछली परीक्षा की अंकतालिका और आय प्रमाणपत्र जमा करें।",
+      "sources": [
+        "scholarship-guide_hindi.pdf"
+      ],
+      "passed": true,
+      "ms": 67.8
+    },
+    {
+      "id": 4,
+      "answer": "Applications close on 15 August 2027.",
+      "sources": [
+        "scholarship-guide.pdf",
+        "scholarship-guide_hindi.pdf"
+      ],
+      "passed": true,
+      "ms": 95.4
+    },
+    {
+      "id": 5,
+      "answer": "The last return shuttle leaves the science block at 5:40 p.m.",
+      "sources": [
+        "campus-shuttle.pdf"
+      ],
+      "passed": true,
+      "ms": 63.1
+    },
+    {
+      "id": 6,
+      "answer": "नीलवान लर्निंग सेंटर कैंपस शटल काल्पनिक नीलवान कैंपस शटल सप्ताह के दिनों में सुबह 8:15 बजे और सुबह 9:00 बजे मुख्य गेट से निकलता है।",
+      "sources": [
+        "campus-shuttle.pdf"
+      ],
+      "passed": true,
+      "ms": 20106.6
+    },
+    {
+      "id": 7,
+      "answer": "Maintenance staff clean the inlet filter every 30 days during the rainy season.",
+      "sources": [
+        "rainwater-project.pdf"
+      ],
+      "passed": true,
+      "ms": 376.0
+    },
+    {
+      "id": 8,
+      "answer": "नीलवन शिक्षण केंद्र वर्षा जल परियोजना काल्पनिक नीलवन परिसर में छत से बहने वाला वर्षा जल 5,000 लीटर की टंकी में जमा किया जाता है।\nएकत्रित जल का उपयोग बगीचे की सिंचाई के लिए होता है।",
+      "sources": [
+        "rainwater-project_hindi.pdf"
+      ],
+      "passed": true,
+      "ms": 151.4
+    },
+    {
+      "id": 9,
+      "answer": "Each booking lasts up to 90 minutes.\nNeelvan Learning Centre Computer Lab The fictional Neelvan computer lab has 24 workstations and requires a student ID for entry.",
+      "sources": [
+        "computer-lab.pdf"
+      ],
+      "passed": true,
+      "ms": 106.6
+    },
+    {
+      "id": 10,
+      "answer": "छात्रों को अपना काम अपने संग्रहण माध्यम पर सहेजना चाहिए क्योंकि स्थानीय फ़ाइलें हर शाम हटा दी जाती हैं।",
+      "sources": [
+        "computer-lab_hindi.pdf",
+        "computer-lab.pdf"
+      ],
+      "passed": true,
+      "ms": 80.3
+    },
+    {
+      "id": 11,
+      "answer": "The library closes 30 minutes later.",
+      "sources": [
+        "library-rules.pdf",
+        "computer-lab.pdf"
+      ],
+      "passed": true,
+      "ms": 47.1
+    },
+    {
+      "id": 12,
+      "answer": "कुल विलंब शुल्क ₹20 है (2 × 2 × ₹5)।",
+      "sources": [
+        "library-rules_hindi.pdf"
+      ],
+      "passed": true,
+      "ms": 50.4
+    },
+    {
+      "id": 13,
+      "answer": null,
+      "sources": [
+        "computer-lab_hindi.pdf",
+        "computer-lab.pdf",
+        "rainwater-project_hindi.pdf"
+      ],
+      "passed": true,
+      "ms": 114.2
+    },
+    {
+      "id": 14,
+      "answer": null,
+      "sources": [
+        "campus-shuttle.pdf",
+        "library-rules.pdf",
+        "library-rules_hindi.pdf"
+      ],
+      "passed": true,
+      "ms": 67.9
+    }
+  ],
+  "cross_language": [
+    {
+      "request": {
+        "question": "How many books can a member borrow, and for how long?",
+        "answer_language": "hi",
+        "document_filter": [
+          "library-rules.pdf"
+        ]
+      },
+      "answer": "सदस्य 14 दिनों के लिए 4 पुस्तकें तक उधार ले सकते हैं।",
+      "passed": true,
+      "ms": 20475.0
+    },
+    {
+      "request": {
+        "question": "पुस्तक लौटाने में देरी होने पर कितना शुल्क लगता है?",
+        "answer_language": "en",
+        "document_filter": [
+          "library-rules_hindi.pdf"
+        ]
+      },
+      "answer": "After the due date, there is a delay fee of ₹5 per book per day.",
+      "passed": true,
+      "ms": 25302.7
+    },
+    {
+      "request": {
+        "question": "What documents are needed for the scholarship application?",
+        "answer_language": "en",
+        "document_filter": [
+          "scholarship-guide_hindi.pdf"
+        ]
+      },
+      "answer": "Submit the marksheet and income certificate of the last examination.",
+      "passed": true,
+      "ms": 39324.0
+    }
+  ],
+  "edge_cases": {
+    "missing_filter": true,
+    "blank_question": true,
+    "removed_comparison": true
+  },
+  "first_pass_median_ms": 95.4,
+  "repeat_median_ms": 6.7
+}

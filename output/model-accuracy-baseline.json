@@ -1,0 +1,1777 @@
+{
+  "scope": "Read-only pre-BM25 baseline on nine currently indexed sample PDF chunks.",
+  "inputs_sha256": {
+    "data/index/chunks.json": "2f2ea57b94315e93d1aa4431e5f760816f92da05f047a2bd99294c377a259d00",
+    "data/index/faiss.index": "490a1f2f2860318d1c17d7916d8c61854bab902213543e52dbf8d6632724f481",
+    "output/pdf/rag-test-questions.md": "37f59999c1bc78b2b5e68c703cbed95ae87708cf50da4e3dba1ba02ac849ff1c"
+  },
+  "scoring": {
+    "retrieval": "Macro recall across labeled source families. The closing-time comparison requires both source families.",
+    "qa": "Manual check of required facts, answer language, original citation, and correct abstention.",
+    "translation": "Manual comparison of meaning and target language, including dates, units, and amounts. Local inference on selected PDF excerpts.",
+    "nomiracl": "Current cutoffs applied to the project's saved original classifier scores on 120 questions per language. No retraining.",
+    "xquad": "Existing 24 held-out examples per language per checkpoint with the reference paragraph supplied. Exact match and token F1."
+  },
+  "metrics": {
+    "minilm_faiss": {
+      "recall_at_1_percent": 95.83,
+      "all_required_sources_at_1": {
+        "passed": 11,
+        "total": 12,
+        "percent": 91.67
+      },
+      "recall_at_3_percent": 100.0,
+      "all_required_sources_at_3": {
+        "passed": 12,
+        "total": 12,
+        "percent": 100.0
+      },
+      "recall_at_10_percent": 100.0,
+      "all_required_sources_at_10": {
+        "passed": 12,
+        "total": 12,
+        "percent": 100.0
+      }
+    },
+    "minilm_faiss_cross_language": {
+      "recall_at_1_percent": 100.0,
+      "all_required_sources_at_1": {
+        "passed": 9,
+        "total": 9,
+        "percent": 100.0
+      },
+      "recall_at_3_percent": 100.0,
+      "all_required_sources_at_3": {
+        "passed": 9,
+        "total": 9,
+        "percent": 100.0
+      },
+      "recall_at_10_percent": 100.0,
+      "all_required_sources_at_10": {
+        "passed": 9,
+        "total": 9,
+        "percent": 100.0
+      }
+    },
+    "retrieval_median_ms": 94.15,
+    "classifier_direct_gold_evidence": {
+      "passed": 6,
+      "total": 10,
+      "percent": 60.0
+    },
+    "classifier_nomiracl": {
+      "en": {
+        "threshold": 0.7813685202273607,
+        "accuracy": {
+          "passed": 71,
+          "total": 120,
+          "percent": 59.17
+        },
+        "hallucination_rate": 0.26666666666666666,
+        "missed_evidence_rate": 0.55,
+        "non_relevant_cases": 60,
+        "relevant_cases": 60,
+        "invalid_non_relevant": 0,
+        "invalid_relevant": 0,
+        "false_evidence": 16,
+        "missed_evidence": 33
+      },
+      "hi": {
+        "threshold": -0.28375247066251985,
+        "accuracy": {
+          "passed": 62,
+          "total": 120,
+          "percent": 51.67
+        },
+        "hallucination_rate": 0.8166666666666667,
+        "missed_evidence_rate": 0.15,
+        "non_relevant_cases": 60,
+        "relevant_cases": 60,
+        "invalid_non_relevant": 0,
+        "invalid_relevant": 0,
+        "false_evidence": 49,
+        "missed_evidence": 9
+      },
+      "overall": {
+        "passed": 133,
+        "total": 240,
+        "percent": 55.42
+      }
+    },
+    "verify_evidence": {
+      "overall": {
+        "passed": 12,
+        "total": 14,
+        "percent": 85.71
+      },
+      "direct_facts": {
+        "passed": 10,
+        "total": 10,
+        "percent": 100.0
+      },
+      "derived_answers": {
+        "passed": 0,
+        "total": 2,
+        "percent": 0.0
+      },
+      "expected_abstentions": {
+        "passed": 2,
+        "total": 2,
+        "percent": 100.0
+      },
+      "by_question_language": {
+        "en": {
+          "passed": 6,
+          "total": 7,
+          "percent": 85.71
+        },
+        "hi": {
+          "passed": 6,
+          "total": 7,
+          "percent": 85.71
+        }
+      }
+    },
+    "verify_evidence_initial_concurrent_run": {
+      "overall": {
+        "passed": 11,
+        "total": 14,
+        "percent": 78.57
+      },
+      "direct_facts": {
+        "passed": 9,
+        "total": 10,
+        "percent": 90.0
+      },
+      "derived_answers": {
+        "passed": 0,
+        "total": 2,
+        "percent": 0.0
+      },
+      "expected_abstentions": {
+        "passed": 2,
+        "total": 2,
+        "percent": 100.0
+      },
+      "by_question_language": {
+        "en": {
+          "passed": 6,
+          "total": 7,
+          "percent": 85.71
+        },
+        "hi": {
+          "passed": 5,
+          "total": 7,
+          "percent": 71.43
+        }
+      }
+    },
+    "local_mt5": {
+      "overall": {
+        "passed": 2,
+        "total": 14,
+        "percent": 14.29
+      },
+      "direct_facts": {
+        "passed": 0,
+        "total": 10,
+        "percent": 0.0
+      },
+      "derived_answers": {
+        "passed": 0,
+        "total": 2,
+        "percent": 0.0
+      },
+      "expected_abstentions": {
+        "passed": 2,
+        "total": 2,
+        "percent": 100.0
+      },
+      "by_question_language": {
+        "en": {
+          "passed": 1,
+          "total": 7,
+          "percent": 14.29
+        },
+        "hi": {
+          "passed": 1,
+          "total": 7,
+          "percent": 14.29
+        }
+      }
+    },
+    "nllb": {
+      "overall": {
+        "passed": 7,
+        "total": 8,
+        "percent": 87.5
+      },
+      "en_to_hi": {
+        "passed": 4,
+        "total": 4,
+        "percent": 100.0
+      },
+      "hi_to_en": {
+        "passed": 3,
+        "total": 4,
+        "percent": 75.0
+      }
+    },
+    "mt5_xquad_archive": {
+      "baseline": {
+        "en": {
+          "samples": 24,
+          "exact_match": 0.0,
+          "token_f1": 0.08633306920345192,
+          "answer_rate": 0.9166666666666666
+        },
+        "hi": {
+          "samples": 24,
+          "exact_match": 0.0,
+          "token_f1": 0.02013888888888889,
+          "answer_rate": 0.6666666666666666
+        }
+      },
+      "fine_tuned": {
+        "en": {
+          "samples": 24,
+          "exact_match": 0.041666666666666664,
+          "token_f1": 0.0861111111111111,
+          "answer_rate": 1.0
+        },
+        "hi": {
+          "samples": 24,
+          "exact_match": 0.041666666666666664,
+          "token_f1": 0.041666666666666664,
+          "answer_rate": 1.0
+        }
+      }
+    }
+  },
+  "verify_questions": [
+    {
+      "id": 1,
+      "question": "How many books can a member borrow, and for how long?",
+      "expected": "Up to 4 books for 14 days.",
+      "language": "en",
+      "answer_language": "en",
+      "expected_source_families": [
+        "library-rules"
+      ],
+      "retrieval_ms": 993.6,
+      "retrieved": [
+        "library-rules_hindi.pdf",
+        "library-rules.pdf",
+        "computer-lab_hindi.pdf",
+        "scholarship-guide_hindi.pdf",
+        "rainwater-project_hindi.pdf",
+        "computer-lab.pdf",
+        "rainwater-project.pdf",
+        "scholarship-guide.pdf",
+        "campus-shuttle.pdf"
+      ],
+      "retrieved_families": [
+        "library-rules",
+        "library-rules",
+        "computer-lab",
+        "scholarship-guide",
+        "rainwater-project",
+        "computer-lab",
+        "rainwater-project",
+        "scholarship-guide",
+        "campus-shuttle"
+      ],
+      "verifier_accepted": [],
+      "verifier_accepted_families": [],
+      "verify": {
+        "status": 200,
+        "answer": "Members may borrow up to 4 books for 14 days.",
+        "answered": true,
+        "supported": true,
+        "sources": [
+          {
+            "file": "library-rules.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 5149.2,
+        "correct": true
+      }
+    },
+    {
+      "id": 2,
+      "question": "पुस्तक लौटाने में देरी होने पर कितना शुल्क लगता है?",
+      "expected": "प्रति पुस्तक प्रति दिन ₹5।",
+      "language": "hi",
+      "answer_language": "hi",
+      "expected_source_families": [
+        "library-rules"
+      ],
+      "retrieval_ms": 115.1,
+      "retrieved": [
+        "library-rules_hindi.pdf",
+        "library-rules.pdf",
+        "scholarship-guide.pdf",
+        "campus-shuttle.pdf",
+        "scholarship-guide_hindi.pdf",
+        "computer-lab.pdf",
+        "computer-lab_hindi.pdf",
+        "rainwater-project.pdf",
+        "rainwater-project_hindi.pdf"
+      ],
+      "retrieved_families": [
+        "library-rules",
+        "library-rules",
+        "scholarship-guide",
+        "campus-shuttle",
+        "scholarship-guide",
+        "computer-lab",
+        "computer-lab",
+        "rainwater-project",
+        "rainwater-project"
+      ],
+      "verifier_accepted": [
+        "library-rules.pdf",
+        "library-rules_hindi.pdf"
+      ],
+      "verifier_accepted_families": [
+        "library-rules"
+      ],
+      "verify": {
+        "status": 200,
+        "answer": "नियत तिथि के बाद प्रति पुस्तक प्रति दिन ₹5 विलंब शुल्क लगता है।",
+        "answered": true,
+        "supported": true,
+        "sources": [
+          {
+            "file": "library-rules_hindi.pdf",
+            "page": 1
+          },
+          {
+            "file": "library-rules.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 2894.4,
+        "correct": true
+      }
+    },
+    {
+      "id": 3,
+      "question": "What documents are needed for the scholarship application? Answer in Hindi.",
+      "expected": "पिछली परीक्षा की अंकतालिका और आय प्रमाणपत्र।",
+      "language": "en",
+      "answer_language": "hi",
+      "expected_source_families": [
+        "scholarship-guide"
+      ],
+      "retrieval_ms": 83.8,
+      "retrieved": [
+        "scholarship-guide_hindi.pdf",
+        "scholarship-guide.pdf",
+        "library-rules_hindi.pdf",
+        "computer-lab_hindi.pdf",
+        "computer-lab.pdf",
+        "library-rules.pdf",
+        "campus-shuttle.pdf",
+        "rainwater-project_hindi.pdf",
+        "rainwater-project.pdf"
+      ],
+      "retrieved_families": [
+        "scholarship-guide",
+        "scholarship-guide",
+        "library-rules",
+        "computer-lab",
+        "computer-lab",
+        "library-rules",
+        "campus-shuttle",
+        "rainwater-project",
+        "rainwater-project"
+      ],
+      "verifier_accepted": [],
+      "verifier_accepted_families": [],
+      "verify": {
+        "status": 200,
+        "answer": "पिछली परीक्षा की अंकतालिका और आय प्रमाणपत्र जमा करें।",
+        "answered": true,
+        "supported": true,
+        "sources": [
+          {
+            "file": "scholarship-guide_hindi.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 4270.0,
+        "correct": true
+      }
+    },
+    {
+      "id": 4,
+      "question": "छात्रवृत्ति के लिए आवेदन की अंतिम तिथि क्या है? जवाब अंग्रेज़ी में दें।",
+      "expected": "15 August 2027.",
+      "language": "hi",
+      "answer_language": "en",
+      "expected_source_families": [
+        "scholarship-guide"
+      ],
+      "retrieval_ms": 104.5,
+      "retrieved": [
+        "scholarship-guide_hindi.pdf",
+        "scholarship-guide.pdf",
+        "library-rules_hindi.pdf",
+        "library-rules.pdf",
+        "computer-lab.pdf",
+        "computer-lab_hindi.pdf",
+        "campus-shuttle.pdf",
+        "rainwater-project_hindi.pdf",
+        "rainwater-project.pdf"
+      ],
+      "retrieved_families": [
+        "scholarship-guide",
+        "scholarship-guide",
+        "library-rules",
+        "library-rules",
+        "computer-lab",
+        "computer-lab",
+        "campus-shuttle",
+        "rainwater-project",
+        "rainwater-project"
+      ],
+      "verifier_accepted": [
+        "scholarship-guide_hindi.pdf"
+      ],
+      "verifier_accepted_families": [
+        "scholarship-guide"
+      ],
+      "verify": {
+        "status": 200,
+        "answer": "Applications close on 15 August 2027.",
+        "answered": true,
+        "supported": true,
+        "sources": [
+          {
+            "file": "scholarship-guide.pdf",
+            "page": 1
+          },
+          {
+            "file": "scholarship-guide_hindi.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 2105.7,
+        "correct": true
+      }
+    },
+    {
+      "id": 5,
+      "question": "What time does the last return shuttle leave and from where?",
+      "expected": "5:40 p.m. from the science block.",
+      "language": "en",
+      "answer_language": "en",
+      "expected_source_families": [
+        "campus-shuttle"
+      ],
+      "retrieval_ms": 69.5,
+      "retrieved": [
+        "campus-shuttle.pdf",
+        "computer-lab.pdf",
+        "computer-lab_hindi.pdf",
+        "library-rules.pdf",
+        "library-rules_hindi.pdf",
+        "rainwater-project.pdf",
+        "rainwater-project_hindi.pdf",
+        "scholarship-guide_hindi.pdf",
+        "scholarship-guide.pdf"
+      ],
+      "retrieved_families": [
+        "campus-shuttle",
+        "computer-lab",
+        "computer-lab",
+        "library-rules",
+        "library-rules",
+        "rainwater-project",
+        "rainwater-project",
+        "scholarship-guide",
+        "scholarship-guide"
+      ],
+      "verifier_accepted": [],
+      "verifier_accepted_families": [],
+      "verify": {
+        "status": 200,
+        "answer": "The last return shuttle leaves the science block at 5:40 p.m.",
+        "answered": true,
+        "supported": true,
+        "sources": [
+          {
+            "file": "campus-shuttle.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 4548.9,
+        "correct": true
+      }
+    },
+    {
+      "id": 6,
+      "question": "मुख्य द्वार से सुबह शटल कितने बजे चलती है?",
+      "expected": "कार्यदिवसों में सुबह 8:15 और 9:00 बजे।",
+      "language": "hi",
+      "answer_language": "hi",
+      "expected_source_families": [
+        "campus-shuttle"
+      ],
+      "retrieval_ms": 106.2,
+      "retrieved": [
+        "campus-shuttle.pdf",
+        "library-rules.pdf",
+        "computer-lab_hindi.pdf",
+        "computer-lab.pdf",
+        "library-rules_hindi.pdf",
+        "rainwater-project_hindi.pdf",
+        "rainwater-project.pdf",
+        "scholarship-guide_hindi.pdf",
+        "scholarship-guide.pdf"
+      ],
+      "retrieved_families": [
+        "campus-shuttle",
+        "library-rules",
+        "computer-lab",
+        "computer-lab",
+        "library-rules",
+        "rainwater-project",
+        "rainwater-project",
+        "scholarship-guide",
+        "scholarship-guide"
+      ],
+      "verifier_accepted": [
+        "campus-shuttle.pdf"
+      ],
+      "verifier_accepted_families": [
+        "campus-shuttle"
+      ],
+      "verify": {
+        "status": 200,
+        "answer": "नीलवान लर्निंग सेंटर कैंपस शटल काल्पनिक नीलवान कैंपस शटल सप्ताह के दिनों में सुबह 8:15 बजे और सुबह 9:00 बजे मुख्य गेट से निकलता है।",
+        "answered": true,
+        "supported": true,
+        "sources": [
+          {
+            "file": "campus-shuttle.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "correct": true
+      },
+      "verify_recheck_after_concurrent_run": {
+        "status": 200,
+        "answer": "नीलवान लर्निंग सेंटर कैंपस शटल काल्पनिक नीलवान कैंपस शटल सप्ताह के दिनों में सुबह 8:15 बजे और सुबह 9:00 बजे मुख्य गेट से निकलता है।",
+        "answered": true,
+        "supported": true,
+        "sources": [
+          {
+            "file": "campus-shuttle.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "correct": true
+      },
+      "initial_concurrent_response": {
+        "status": 200,
+        "answer": "Neelvan Learning Centre Campus Shuttle The fictional Neelvan campus shuttle leaves the main gate at 8:15 a.m. and 9:00 a.m. on weekdays.",
+        "answered": true,
+        "supported": true,
+        "sources": [
+          {
+            "file": "campus-shuttle.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 51165.1,
+        "correct": false
+      }
+    },
+    {
+      "id": 7,
+      "question": "How often is the inlet filter cleaned during the rainy season?",
+      "expected": "Every 30 days.",
+      "language": "en",
+      "answer_language": "en",
+      "expected_source_families": [
+        "rainwater-project"
+      ],
+      "retrieval_ms": 490.2,
+      "retrieved": [
+        "rainwater-project_hindi.pdf",
+        "rainwater-project.pdf",
+        "library-rules_hindi.pdf",
+        "library-rules.pdf",
+        "computer-lab_hindi.pdf",
+        "computer-lab.pdf",
+        "campus-shuttle.pdf",
+        "scholarship-guide_hindi.pdf",
+        "scholarship-guide.pdf"
+      ],
+      "retrieved_families": [
+        "rainwater-project",
+        "rainwater-project",
+        "library-rules",
+        "library-rules",
+        "computer-lab",
+        "computer-lab",
+        "campus-shuttle",
+        "scholarship-guide",
+        "scholarship-guide"
+      ],
+      "verifier_accepted": [
+        "rainwater-project.pdf"
+      ],
+      "verifier_accepted_families": [
+        "rainwater-project"
+      ],
+      "verify": {
+        "status": 200,
+        "answer": "Maintenance staff clean the inlet filter every 30 days during the rainy season.",
+        "answered": true,
+        "supported": true,
+        "sources": [
+          {
+            "file": "rainwater-project.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 3204.7,
+        "correct": true
+      }
+    },
+    {
+      "id": 8,
+      "question": "वर्षा जल की टंकी की क्षमता कितनी है और उस जल का उपयोग किस काम के लिए होता है?",
+      "expected": "5,000 लीटर। इसका उपयोग बगीचे की सिंचाई के लिए होता है।",
+      "language": "hi",
+      "answer_language": "hi",
+      "expected_source_families": [
+        "rainwater-project"
+      ],
+      "retrieval_ms": 188.2,
+      "retrieved": [
+        "rainwater-project_hindi.pdf",
+        "rainwater-project.pdf",
+        "library-rules_hindi.pdf",
+        "computer-lab_hindi.pdf",
+        "library-rules.pdf",
+        "campus-shuttle.pdf",
+        "scholarship-guide_hindi.pdf",
+        "computer-lab.pdf",
+        "scholarship-guide.pdf"
+      ],
+      "retrieved_families": [
+        "rainwater-project",
+        "rainwater-project",
+        "library-rules",
+        "computer-lab",
+        "library-rules",
+        "campus-shuttle",
+        "scholarship-guide",
+        "computer-lab",
+        "scholarship-guide"
+      ],
+      "verifier_accepted": [
+        "rainwater-project_hindi.pdf"
+      ],
+      "verifier_accepted_families": [
+        "rainwater-project"
+      ],
+      "verify": {
+        "status": 200,
+        "answer": "नीलवन शिक्षण केंद्र वर्षा जल परियोजना काल्पनिक नीलवन परिसर में छत से बहने वाला वर्षा जल 5,000 लीटर की टंकी में जमा किया जाता है।\nएकत्रित जल का उपयोग बगीचे की सिंचाई के लिए होता है।",
+        "answered": true,
+        "supported": true,
+        "sources": [
+          {
+            "file": "rainwater-project_hindi.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 814.6,
+        "correct": true
+      }
+    },
+    {
+      "id": 9,
+      "question": "How long is a lab booking, and what do I need for entry?",
+      "expected": "Up to 90 minutes. A student ID is required.",
+      "language": "en",
+      "answer_language": "en",
+      "expected_source_families": [
+        "computer-lab"
+      ],
+      "retrieval_ms": 79.4,
+      "retrieved": [
+        "computer-lab.pdf",
+        "computer-lab_hindi.pdf",
+        "campus-shuttle.pdf",
+        "library-rules_hindi.pdf",
+        "library-rules.pdf",
+        "scholarship-guide_hindi.pdf",
+        "rainwater-project_hindi.pdf",
+        "scholarship-guide.pdf",
+        "rainwater-project.pdf"
+      ],
+      "retrieved_families": [
+        "computer-lab",
+        "computer-lab",
+        "campus-shuttle",
+        "library-rules",
+        "library-rules",
+        "scholarship-guide",
+        "rainwater-project",
+        "scholarship-guide",
+        "rainwater-project"
+      ],
+      "verifier_accepted": [],
+      "verifier_accepted_families": [],
+      "verify": {
+        "status": 200,
+        "answer": "Each booking lasts up to 90 minutes.\nNeelvan Learning Centre Computer Lab The fictional Neelvan computer lab has 24 workstations and requires a student ID for entry.",
+        "answered": true,
+        "supported": true,
+        "sources": [
+          {
+            "file": "computer-lab.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 2455.3,
+        "correct": true
+      }
+    },
+    {
+      "id": 10,
+      "question": "प्रयोगशाला की स्थानीय फ़ाइलों का हर शाम क्या होता है?",
+      "expected": "स्थानीय फ़ाइलें हटा दी जाती हैं।",
+      "language": "hi",
+      "answer_language": "hi",
+      "expected_source_families": [
+        "computer-lab"
+      ],
+      "retrieval_ms": 73.0,
+      "retrieved": [
+        "computer-lab_hindi.pdf",
+        "computer-lab.pdf",
+        "rainwater-project_hindi.pdf",
+        "rainwater-project.pdf",
+        "library-rules.pdf",
+        "campus-shuttle.pdf",
+        "library-rules_hindi.pdf",
+        "scholarship-guide.pdf",
+        "scholarship-guide_hindi.pdf"
+      ],
+      "retrieved_families": [
+        "computer-lab",
+        "computer-lab",
+        "rainwater-project",
+        "rainwater-project",
+        "library-rules",
+        "campus-shuttle",
+        "library-rules",
+        "scholarship-guide",
+        "scholarship-guide"
+      ],
+      "verifier_accepted": [
+        "computer-lab_hindi.pdf",
+        "computer-lab.pdf"
+      ],
+      "verifier_accepted_families": [
+        "computer-lab"
+      ],
+      "verify": {
+        "status": 200,
+        "answer": "छात्रों को अपना काम अपने संग्रहण माध्यम पर सहेजना चाहिए क्योंकि स्थानीय फ़ाइलें हर शाम हटा दी जाती हैं।",
+        "answered": true,
+        "supported": true,
+        "sources": [
+          {
+            "file": "computer-lab_hindi.pdf",
+            "page": 1
+          },
+          {
+            "file": "computer-lab.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 1914.5,
+        "correct": true
+      }
+    },
+    {
+      "id": 11,
+      "question": "Which closes later, the library or the computer lab, and by how many minutes?",
+      "expected": "The library closes 30 minutes later (6:00 p.m. vs. 5:30 p.m.).",
+      "language": "en",
+      "answer_language": "en",
+      "expected_source_families": [
+        "computer-lab",
+        "library-rules"
+      ],
+      "retrieval_ms": 59.3,
+      "retrieved": [
+        "computer-lab_hindi.pdf",
+        "computer-lab.pdf",
+        "library-rules_hindi.pdf",
+        "library-rules.pdf",
+        "campus-shuttle.pdf",
+        "rainwater-project_hindi.pdf",
+        "rainwater-project.pdf",
+        "scholarship-guide.pdf",
+        "scholarship-guide_hindi.pdf"
+      ],
+      "retrieved_families": [
+        "computer-lab",
+        "computer-lab",
+        "library-rules",
+        "library-rules",
+        "campus-shuttle",
+        "rainwater-project",
+        "rainwater-project",
+        "scholarship-guide",
+        "scholarship-guide"
+      ],
+      "verifier_accepted": [],
+      "verifier_accepted_families": [],
+      "verify": {
+        "status": 200,
+        "answer": "The lab closes at 5:30 p.m.",
+        "answered": true,
+        "supported": true,
+        "sources": [
+          {
+            "file": "computer-lab.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 3362.8,
+        "correct": false
+      }
+    },
+    {
+      "id": 12,
+      "question": "अगर मैं दो पुस्तकें दो दिन देर से लौटाऊँ, तो कुल विलंब शुल्क कितना होगा?",
+      "expected": "₹20 (2 × 2 × ₹5)।",
+      "language": "hi",
+      "answer_language": "hi",
+      "expected_source_families": [
+        "library-rules"
+      ],
+      "retrieval_ms": 108.9,
+      "retrieved": [
+        "library-rules_hindi.pdf",
+        "library-rules.pdf",
+        "campus-shuttle.pdf",
+        "computer-lab.pdf",
+        "computer-lab_hindi.pdf",
+        "scholarship-guide.pdf",
+        "scholarship-guide_hindi.pdf",
+        "rainwater-project_hindi.pdf",
+        "rainwater-project.pdf"
+      ],
+      "retrieved_families": [
+        "library-rules",
+        "library-rules",
+        "campus-shuttle",
+        "computer-lab",
+        "computer-lab",
+        "scholarship-guide",
+        "scholarship-guide",
+        "rainwater-project",
+        "rainwater-project"
+      ],
+      "verifier_accepted": [
+        "library-rules.pdf",
+        "library-rules_hindi.pdf"
+      ],
+      "verifier_accepted_families": [
+        "library-rules"
+      ],
+      "verify": {
+        "status": 200,
+        "answer": "नियत तिथि के बाद प्रति पुस्तक प्रति दिन ₹5 विलंब शुल्क लगता है।",
+        "answered": true,
+        "supported": true,
+        "sources": [
+          {
+            "file": "library-rules_hindi.pdf",
+            "page": 1
+          },
+          {
+            "file": "library-rules.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 1846.6,
+        "correct": false
+      }
+    },
+    {
+      "id": 13,
+      "question": "What is the Wi-Fi password for the computer lab?",
+      "expected": "The PDFs do not provide a Wi-Fi password.",
+      "language": "en",
+      "answer_language": "en",
+      "expected_source_families": [],
+      "retrieval_ms": 55.1,
+      "retrieved": [
+        "computer-lab_hindi.pdf",
+        "computer-lab.pdf",
+        "rainwater-project_hindi.pdf",
+        "campus-shuttle.pdf",
+        "scholarship-guide_hindi.pdf",
+        "library-rules_hindi.pdf",
+        "scholarship-guide.pdf",
+        "library-rules.pdf",
+        "rainwater-project.pdf"
+      ],
+      "retrieved_families": [
+        "computer-lab",
+        "computer-lab",
+        "rainwater-project",
+        "campus-shuttle",
+        "scholarship-guide",
+        "library-rules",
+        "scholarship-guide",
+        "library-rules",
+        "rainwater-project"
+      ],
+      "verifier_accepted": [],
+      "verifier_accepted_families": [],
+      "verify": {
+        "status": 200,
+        "answer": null,
+        "answered": false,
+        "supported": false,
+        "sources": [
+          {
+            "file": "computer-lab_hindi.pdf",
+            "page": 1
+          },
+          {
+            "file": "computer-lab.pdf",
+            "page": 1
+          },
+          {
+            "file": "rainwater-project_hindi.pdf",
+            "page": 1
+          },
+          {
+            "file": "campus-shuttle.pdf",
+            "page": 1
+          },
+          {
+            "file": "scholarship-guide_hindi.pdf",
+            "page": 1
+          },
+          {
+            "file": "library-rules_hindi.pdf",
+            "page": 1
+          },
+          {
+            "file": "scholarship-guide.pdf",
+            "page": 1
+          },
+          {
+            "file": "library-rules.pdf",
+            "page": 1
+          },
+          {
+            "file": "rainwater-project.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 2249.7,
+        "correct": true
+      }
+    },
+    {
+      "id": 14,
+      "question": "क्या शटल रविवार को भी चलती है?",
+      "expected": "दिए गए कार्यक्रम में केवल कार्यदिवसों की सेवा का उल्लेख है। रविवार की सेवा की पुष्टि नहीं होती।",
+      "language": "hi",
+      "answer_language": "hi",
+      "expected_source_families": [],
+      "retrieval_ms": 38.7,
+      "retrieved": [
+        "campus-shuttle.pdf",
+        "library-rules.pdf",
+        "library-rules_hindi.pdf",
+        "computer-lab.pdf",
+        "rainwater-project_hindi.pdf",
+        "computer-lab_hindi.pdf",
+        "rainwater-project.pdf",
+        "scholarship-guide.pdf",
+        "scholarship-guide_hindi.pdf"
+      ],
+      "retrieved_families": [
+        "campus-shuttle",
+        "library-rules",
+        "library-rules",
+        "computer-lab",
+        "rainwater-project",
+        "computer-lab",
+        "rainwater-project",
+        "scholarship-guide",
+        "scholarship-guide"
+      ],
+      "verifier_accepted": [],
+      "verifier_accepted_families": [],
+      "verify": {
+        "status": 200,
+        "answer": null,
+        "answered": false,
+        "supported": false,
+        "sources": [
+          {
+            "file": "campus-shuttle.pdf",
+            "page": 1
+          },
+          {
+            "file": "library-rules.pdf",
+            "page": 1
+          },
+          {
+            "file": "library-rules_hindi.pdf",
+            "page": 1
+          },
+          {
+            "file": "computer-lab.pdf",
+            "page": 1
+          },
+          {
+            "file": "rainwater-project_hindi.pdf",
+            "page": 1
+          },
+          {
+            "file": "computer-lab_hindi.pdf",
+            "page": 1
+          },
+          {
+            "file": "rainwater-project.pdf",
+            "page": 1
+          },
+          {
+            "file": "scholarship-guide.pdf",
+            "page": 1
+          },
+          {
+            "file": "scholarship-guide_hindi.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 2377.8,
+        "correct": true
+      }
+    }
+  ],
+  "mt5_questions": [
+    {
+      "id": 1,
+      "question": "How many books can a member borrow, and for how long?",
+      "expected": "Up to 4 books for 14 days.",
+      "language": "en",
+      "answer_language": "en",
+      "expected_source_families": [
+        "library-rules"
+      ],
+      "mt5": {
+        "status": 200,
+        "answer": "I couldn't find a supported short answer in the retrieved passages.",
+        "answered": false,
+        "supported": null,
+        "sources": [
+          {
+            "file": "library-rules_hindi.pdf",
+            "page": 1
+          },
+          {
+            "file": "library-rules.pdf",
+            "page": 1
+          },
+          {
+            "file": "computer-lab_hindi.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 5816.9,
+        "correct": false
+      }
+    },
+    {
+      "id": 2,
+      "question": "पुस्तक लौटाने में देरी होने पर कितना शुल्क लगता है?",
+      "expected": "प्रति पुस्तक प्रति दिन ₹5।",
+      "language": "hi",
+      "answer_language": "hi",
+      "expected_source_families": [
+        "library-rules"
+      ],
+      "mt5": {
+        "status": 200,
+        "answer": "काल्पनिक",
+        "answered": true,
+        "supported": null,
+        "sources": [
+          {
+            "file": "library-rules.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 24300.6,
+        "correct": false
+      }
+    },
+    {
+      "id": 3,
+      "question": "What documents are needed for the scholarship application? Answer in Hindi.",
+      "expected": "पिछली परीक्षा की अंकतालिका और आय प्रमाणपत्र।",
+      "language": "en",
+      "answer_language": "hi",
+      "expected_source_families": [
+        "scholarship-guide"
+      ],
+      "mt5": {
+        "status": 200,
+        "answer": "I couldn't find a supported short answer in the retrieved passages.",
+        "answered": false,
+        "supported": null,
+        "sources": [
+          {
+            "file": "scholarship-guide_hindi.pdf",
+            "page": 1
+          },
+          {
+            "file": "scholarship-guide.pdf",
+            "page": 1
+          },
+          {
+            "file": "library-rules_hindi.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 2399.6,
+        "correct": false
+      }
+    },
+    {
+      "id": 4,
+      "question": "छात्रवृत्ति के लिए आवेदन की अंतिम तिथि क्या है? जवाब अंग्रेज़ी में दें।",
+      "expected": "15 August 2027.",
+      "language": "hi",
+      "answer_language": "en",
+      "expected_source_families": [
+        "scholarship-guide"
+      ],
+      "mt5": {
+        "status": 200,
+        "answer": "blue-green",
+        "answered": true,
+        "supported": null,
+        "sources": [
+          {
+            "file": "scholarship-guide_hindi.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 10692.2,
+        "correct": false
+      }
+    },
+    {
+      "id": 5,
+      "question": "What time does the last return shuttle leave and from where?",
+      "expected": "5:40 p.m. from the science block.",
+      "language": "en",
+      "answer_language": "en",
+      "expected_source_families": [
+        "campus-shuttle"
+      ],
+      "mt5": {
+        "status": 200,
+        "answer": "I couldn't find a supported short answer in the retrieved passages.",
+        "answered": false,
+        "supported": null,
+        "sources": [
+          {
+            "file": "campus-shuttle.pdf",
+            "page": 1
+          },
+          {
+            "file": "computer-lab.pdf",
+            "page": 1
+          },
+          {
+            "file": "computer-lab_hindi.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 3396.6,
+        "correct": false
+      }
+    },
+    {
+      "id": 6,
+      "question": "मुख्य द्वार से सुबह शटल कितने बजे चलती है?",
+      "expected": "कार्यदिवसों में सुबह 8:15 और 9:00 बजे।",
+      "language": "hi",
+      "answer_language": "hi",
+      "expected_source_families": [
+        "campus-shuttle"
+      ],
+      "mt5": {
+        "status": 200,
+        "answer": "शाम 5:40 बजे",
+        "answered": true,
+        "supported": null,
+        "sources": [
+          {
+            "file": "campus-shuttle.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 21309.7,
+        "correct": false
+      }
+    },
+    {
+      "id": 7,
+      "question": "How often is the inlet filter cleaned during the rainy season?",
+      "expected": "Every 30 days.",
+      "language": "en",
+      "answer_language": "en",
+      "expected_source_families": [
+        "rainwater-project"
+      ],
+      "mt5": {
+        "status": 200,
+        "answer": "rainy season",
+        "answered": true,
+        "supported": null,
+        "sources": [
+          {
+            "file": "rainwater-project.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 6837.0,
+        "correct": false
+      }
+    },
+    {
+      "id": 8,
+      "question": "वर्षा जल की टंकी की क्षमता कितनी है और उस जल का उपयोग किस काम के लिए होता है?",
+      "expected": "5,000 लीटर। इसका उपयोग बगीचे की सिंचाई के लिए होता है।",
+      "language": "hi",
+      "answer_language": "hi",
+      "expected_source_families": [
+        "rainwater-project"
+      ],
+      "mt5": {
+        "status": 200,
+        "answer": "वर्षा जल",
+        "answered": true,
+        "supported": null,
+        "sources": [
+          {
+            "file": "rainwater-project_hindi.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 1484.1,
+        "correct": false
+      }
+    },
+    {
+      "id": 9,
+      "question": "How long is a lab booking, and what do I need for entry?",
+      "expected": "Up to 90 minutes. A student ID is required.",
+      "language": "en",
+      "answer_language": "en",
+      "expected_source_families": [
+        "computer-lab"
+      ],
+      "mt5": {
+        "status": 200,
+        "answer": "I couldn't find a supported short answer in the retrieved passages.",
+        "answered": false,
+        "supported": null,
+        "sources": [
+          {
+            "file": "computer-lab.pdf",
+            "page": 1
+          },
+          {
+            "file": "computer-lab_hindi.pdf",
+            "page": 1
+          },
+          {
+            "file": "campus-shuttle.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 1788.9,
+        "correct": false
+      }
+    },
+    {
+      "id": 10,
+      "question": "प्रयोगशाला की स्थानीय फ़ाइलों का हर शाम क्या होता है?",
+      "expected": "स्थानीय फ़ाइलें हटा दी जाती हैं।",
+      "language": "hi",
+      "answer_language": "hi",
+      "expected_source_families": [
+        "computer-lab"
+      ],
+      "mt5": {
+        "status": 200,
+        "answer": "नीलवन",
+        "answered": true,
+        "supported": null,
+        "sources": [
+          {
+            "file": "computer-lab_hindi.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 2141.5,
+        "correct": false
+      }
+    },
+    {
+      "id": 11,
+      "question": "Which closes later, the library or the computer lab, and by how many minutes?",
+      "expected": "The library closes 30 minutes later (6:00 p.m. vs. 5:30 p.m.).",
+      "language": "en",
+      "answer_language": "en",
+      "expected_source_families": [
+        "computer-lab",
+        "library-rules"
+      ],
+      "mt5": {
+        "status": 200,
+        "answer": "I couldn't find a supported short answer in the retrieved passages.",
+        "answered": false,
+        "supported": null,
+        "sources": [
+          {
+            "file": "computer-lab_hindi.pdf",
+            "page": 1
+          },
+          {
+            "file": "computer-lab.pdf",
+            "page": 1
+          },
+          {
+            "file": "library-rules_hindi.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 1512.7,
+        "correct": false
+      }
+    },
+    {
+      "id": 12,
+      "question": "अगर मैं दो पुस्तकें दो दिन देर से लौटाऊँ, तो कुल विलंब शुल्क कितना होगा?",
+      "expected": "₹20 (2 × 2 × ₹5)।",
+      "language": "hi",
+      "answer_language": "hi",
+      "expected_source_families": [
+        "library-rules"
+      ],
+      "mt5": {
+        "status": 200,
+        "answer": "6:00 p.m.",
+        "answered": true,
+        "supported": null,
+        "sources": [
+          {
+            "file": "library-rules.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 9284.1,
+        "correct": false
+      }
+    },
+    {
+      "id": 13,
+      "question": "What is the Wi-Fi password for the computer lab?",
+      "expected": "The PDFs do not provide a Wi-Fi password.",
+      "language": "en",
+      "answer_language": "en",
+      "expected_source_families": [],
+      "mt5": {
+        "status": 200,
+        "answer": "I couldn't find a supported short answer in the retrieved passages.",
+        "answered": false,
+        "supported": null,
+        "sources": [
+          {
+            "file": "computer-lab_hindi.pdf",
+            "page": 1
+          },
+          {
+            "file": "computer-lab.pdf",
+            "page": 1
+          },
+          {
+            "file": "rainwater-project_hindi.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 1791.0,
+        "correct": true
+      }
+    },
+    {
+      "id": 14,
+      "question": "क्या शटल रविवार को भी चलती है?",
+      "expected": "दिए गए कार्यक्रम में केवल कार्यदिवसों की सेवा का उल्लेख है। रविवार की सेवा की पुष्टि नहीं होती।",
+      "language": "hi",
+      "answer_language": "hi",
+      "expected_source_families": [],
+      "mt5": {
+        "status": 200,
+        "answer": "मिले हुए अंशों से भरोसेमंद उत्तर नहीं मिला।",
+        "answered": false,
+        "supported": null,
+        "sources": [
+          {
+            "file": "campus-shuttle.pdf",
+            "page": 1
+          },
+          {
+            "file": "library-rules.pdf",
+            "page": 1
+          },
+          {
+            "file": "library-rules_hindi.pdf",
+            "page": 1
+          }
+        ],
+        "detail": null,
+        "latency_ms": 1591.6,
+        "correct": true
+      }
+    }
+  ],
+  "cross_language_retrieval_questions": [
+    {
+      "id": 1,
+      "question": "How many books can a member borrow, and for how long?",
+      "expected_source_families": [
+        "library-rules"
+      ],
+      "retrieved_families": [
+        "library-rules",
+        "computer-lab",
+        "scholarship-guide",
+        "rainwater-project"
+      ],
+      "retrieved": [
+        "library-rules_hindi.pdf",
+        "computer-lab_hindi.pdf",
+        "scholarship-guide_hindi.pdf",
+        "rainwater-project_hindi.pdf"
+      ]
+    },
+    {
+      "id": 2,
+      "question": "पुस्तक लौटाने में देरी होने पर कितना शुल्क लगता है?",
+      "expected_source_families": [
+        "library-rules"
+      ],
+      "retrieved_families": [
+        "library-rules",
+        "scholarship-guide",
+        "campus-shuttle",
+        "computer-lab",
+        "rainwater-project"
+      ],
+      "retrieved": [
+        "library-rules.pdf",
+        "scholarship-guide.pdf",
+        "campus-shuttle.pdf",
+        "computer-lab.pdf",
+        "rainwater-project.pdf"
+      ]
+    },
+    {
+      "id": 3,
+      "question": "What documents are needed for the scholarship application? Answer in Hindi.",
+      "expected_source_families": [
+        "scholarship-guide"
+      ],
+      "retrieved_families": [
+        "scholarship-guide",
+        "library-rules",
+        "computer-lab",
+        "rainwater-project"
+      ],
+      "retrieved": [
+        "scholarship-guide_hindi.pdf",
+        "library-rules_hindi.pdf",
+        "computer-lab_hindi.pdf",
+        "rainwater-project_hindi.pdf"
+      ]
+    },
+    {
+      "id": 4,
+      "question": "छात्रवृत्ति के लिए आवेदन की अंतिम तिथि क्या है? जवाब अंग्रेज़ी में दें।",
+      "expected_source_families": [
+        "scholarship-guide"
+      ],
+      "retrieved_families": [
+        "scholarship-guide",
+        "library-rules",
+        "computer-lab",
+        "campus-shuttle",
+        "rainwater-project"
+      ],
+      "retrieved": [
+        "scholarship-guide.pdf",
+        "library-rules.pdf",
+        "computer-lab.pdf",
+        "campus-shuttle.pdf",
+        "rainwater-project.pdf"
+      ]
+    },
+    {
+      "id": 5,
+      "skipped": "No matching source indexed in the opposite language."
+    },
+    {
+      "id": 6,
+      "question": "मुख्य द्वार से सुबह शटल कितने बजे चलती है?",
+      "expected_source_families": [
+        "campus-shuttle"
+      ],
+      "retrieved_families": [
+        "campus-shuttle",
+        "library-rules",
+        "computer-lab",
+        "rainwater-project",
+        "scholarship-guide"
+      ],
+      "retrieved": [
+        "campus-shuttle.pdf",
+        "library-rules.pdf",
+        "computer-lab.pdf",
+        "rainwater-project.pdf",
+        "scholarship-guide.pdf"
+      ]
+    },
+    {
+      "id": 7,
+      "question": "How often is the inlet filter cleaned during the rainy season?",
+      "expected_source_families": [
+        "rainwater-project"
+      ],
+      "retrieved_families": [
+        "rainwater-project",
+        "library-rules",
+        "computer-lab",
+        "scholarship-guide"
+      ],
+      "retrieved": [
+        "rainwater-project_hindi.pdf",
+        "library-rules_hindi.pdf",
+        "computer-lab_hindi.pdf",
+        "scholarship-guide_hindi.pdf"
+      ]
+    },
+    {
+      "id": 8,
+      "question": "वर्षा जल की टंकी की क्षमता कितनी है और उस जल का उपयोग किस काम के लिए होता है?",
+      "expected_source_families": [
+        "rainwater-project"
+      ],
+      "retrieved_families": [
+        "rainwater-project",
+        "library-rules",
+        "campus-shuttle",
+        "computer-lab",
+        "scholarship-guide"
+      ],
+      "retrieved": [
+        "rainwater-project.pdf",
+        "library-rules.pdf",
+        "campus-shuttle.pdf",
+        "computer-lab.pdf",
+        "scholarship-guide.pdf"
+      ]
+    },
+    {
+      "id": 9,
+      "question": "How long is a lab booking, and what do I need for entry?",
+      "expected_source_families": [
+        "computer-lab"
+      ],
+      "retrieved_families": [
+        "computer-lab",
+        "library-rules",
+        "scholarship-guide",
+        "rainwater-project"
+      ],
+      "retrieved": [
+        "computer-lab_hindi.pdf",
+        "library-rules_hindi.pdf",
+        "scholarship-guide_hindi.pdf",
+        "rainwater-project_hindi.pdf"
+      ]
+    },
+    {
+      "id": 10,
+      "question": "प्रयोगशाला की स्थानीय फ़ाइलों का हर शाम क्या होता है?",
+      "expected_source_families": [
+        "computer-lab"
+      ],
+      "retrieved_families": [
+        "computer-lab",
+        "rainwater-project",
+        "library-rules",
+        "campus-shuttle",
+        "scholarship-guide"
+      ],
+      "retrieved": [
+        "computer-lab.pdf",
+        "rainwater-project.pdf",
+        "library-rules.pdf",
+        "campus-shuttle.pdf",
+        "scholarship-guide.pdf"
+      ]
+    }
+  ],
+  "translation_cases": [
+    {
+      "source_language": "en",
+      "target_language": "hi",
+      "file": "campus-shuttle.pdf",
+      "source": "A one-way ride costs ₹10.",
+      "expected_meaning": "One-way fare is ₹10.",
+      "translation": "एकतरफा सवारी की लागत ₹10 है।",
+      "correct_language": true,
+      "latency_ms": 19280.6,
+      "correct": true
+    },
+    {
+      "source_language": "en",
+      "target_language": "hi",
+      "file": "computer-lab.pdf",
+      "source": "Each booking lasts up to 90 minutes.",
+      "expected_meaning": "Each booking is at most 90 minutes.",
+      "translation": "प्रत्येक बुकिंग 90 मिनट तक चलती है।",
+      "correct_language": true,
+      "latency_ms": 10870.6,
+      "correct": true
+    },
+    {
+      "source_language": "en",
+      "target_language": "hi",
+      "file": "rainwater-project.pdf",
+      "source": "The collected water is used for garden irrigation.",
+      "expected_meaning": "The collected water is used for garden irrigation.",
+      "translation": "एकत्रित जल का उपयोग बगीचे के सिंचाई के लिए किया जाता है।",
+      "correct_language": true,
+      "latency_ms": 14467.8,
+      "correct": true
+    },
+    {
+      "source_language": "en",
+      "target_language": "hi",
+      "file": "scholarship-guide.pdf",
+      "source": "Applications close on 15 August 2027.",
+      "expected_meaning": "The deadline is 15 August 2027.",
+      "translation": "आवेदन 15 अगस्त 2027 को समाप्त होंगे।",
+      "correct_language": true,
+      "latency_ms": 8897.0,
+      "correct": true
+    },
+    {
+      "source_language": "hi",
+      "target_language": "en",
+      "file": "library-rules_hindi.pdf",
+      "source": "नियत तिथि के बाद प्रति पुस्तक प्रति दिन ₹5 विलंब शुल्क लगता है।",
+      "expected_meaning": "Late fee is ₹5 per book per day.",
+      "translation": "After the due date, there is a delay fee of ₹5 per book per day.",
+      "correct_language": true,
+      "latency_ms": 14921.2,
+      "correct": true
+    },
+    {
+      "source_language": "hi",
+      "target_language": "en",
+      "file": "computer-lab_hindi.pdf",
+      "source": "स्थानीय फ़ाइलें हर शाम हटा दी जाती हैं।",
+      "expected_meaning": "Local files are deleted each evening.",
+      "translation": "Local files are deleted every evening.",
+      "correct_language": true,
+      "latency_ms": 7760.2,
+      "correct": true
+    },
+    {
+      "source_language": "hi",
+      "target_language": "en",
+      "file": "rainwater-project_hindi.pdf",
+      "source": "एकत्रित जल का उपयोग बगीचे की सिंचाई के लिए होता है।",
+      "expected_meaning": "The collected water is used for garden irrigation.",
+      "translation": "The collected water is used for irrigation of the garden.",
+      "correct_language": true,
+      "latency_ms": 11022.7,
+      "correct": true
+    },
+    {
+      "source_language": "hi",
+      "target_language": "en",
+      "file": "scholarship-guide_hindi.pdf",
+      "source": "पिछली परीक्षा की अंकतालिका और आय प्रमाणपत्र जमा करें।",
+      "expected_meaning": "Submit the previous exam marksheet and an income certificate.",
+      "translation": "Submit the scoreboard and income certificate of the last examination.",
+      "correct_language": true,
+      "latency_ms": 10958.3,
+      "correct": false
+    }
+  ],
+  "notes": [
+    "Question 6 returned the correct facts in English during the concurrent run and returned the correct Hindi answer when retested alone. Both responses are recorded.",
+    "Questions 11 and 12 require comparing closing times and calculating a total fee. Verify evidence returned partial facts for both.",
+    "The last translation says scoreboard instead of marksheet, so it failed the meaning check despite using the requested language.",
+    "One opposite-language retrieval case was excluded because the corresponding Hindi shuttle PDF was not indexed."
+  ]
+}

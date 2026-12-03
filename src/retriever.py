@@ -1,5 +1,6 @@
 import json
 import time
+from functools import cached_property, lru_cache
 from pathlib import Path
 
 import faiss
@@ -87,9 +88,16 @@ class Retriever:
         print(f"Total initialization time: {total_time:.2f} seconds")
         print("=" * 50)
 
+    @cached_property
+    def _embed_query(self):
+        @lru_cache(maxsize=128)
+        def embed(question):
+            return self.model.encode([question], convert_to_numpy=True, normalize_embeddings=True)
+
+        return embed
+
     def search(
-        self, question, top_k=3, *, distinct_pages=False, exclude_source=None,
-        exclude_pages=(), prefer_chunk=None, include_sources=None,
+        self, question, top_k=3, *, distinct_pages=False, include_sources=None,
     ):
 
         # Validate the question
@@ -100,11 +108,7 @@ class Retriever:
         top_k = max(1, top_k if distinct_pages else min(top_k, self.index.ntotal))
 
         # Convert the question into an embedding
-        query_embedding = self.model.encode(
-            [question],
-            convert_to_numpy=True,
-            normalize_embeddings=True
-        )
+        query_embedding = self._embed_query(question.strip())
 
         # Search FAISS for the closest vectors
         scores, indices = self.index.search(
@@ -113,15 +117,12 @@ class Retriever:
         )
 
         results = []
-        seen_pages = set(exclude_pages)
+        seen_pages = set()
         ranked_hits = [
             (score, int(index))
             for score, index in zip(scores[0], indices[0])
             if index != -1
         ]
-        if distinct_pages and prefer_chunk is not None:
-            # Keep the semantic ordering within the preferred and remaining hits.
-            ranked_hits.sort(key=lambda hit: not prefer_chunk(self.chunks[hit[1]]["text"]))
 
         for score, index in ranked_hits:
             chunk = self.chunks[index]
@@ -129,8 +130,6 @@ class Retriever:
             if include_sources is not None and source not in include_sources:
                 continue
             page = chunk.get("page_number", "Unknown")
-            if distinct_pages and source == exclude_source:
-                continue
             pages = (chunk.get("page_numbers") or [page]) if distinct_pages else [page]
             for page in pages:
                 if distinct_pages:

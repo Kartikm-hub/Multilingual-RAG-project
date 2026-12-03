@@ -2,17 +2,16 @@ from fastapi import UploadFile, File, Form, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from backend.calculations import calculate_answer
 
 from backend.document_manager import (
     upload_document,
     delete_document,
-    read_indexed_pdf_pages,
 )
 
 from pathlib import Path
 from collections import Counter
 from contextlib import asynccontextmanager
-from functools import cache
 
 from backend.schemas import (
     QuestionResponse,
@@ -20,16 +19,14 @@ from backend.schemas import (
     SearchResponse,
     SummarizeRequest,
     SummarizeResponse,
-    CompareRequest,
-    CompareResponse,
     SuggestedQuestionsRequest,
     SuggestedQuestionsResponse,
-    InvoiceVerificationRequest,
 )
-from backend.invoice_verification import indexed_pdf_pages, verify_invoice
-from backend.rag_service import RAGService, get_evidence_verifier
+from backend.rag_service import RAGService, get_evidence_verifier, resolve_answer_page
 from src.evidence_gate import PASSAGE_LIMIT
 from src.local_mt5 import local_model_files_exist
+from src.local_translation import answer_in_language
+from src.utils.language import detect_language, split_answer_language
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -113,7 +110,8 @@ def ask_question(request: SearchRequest):
             question=request.question,
             top_k=request.top_k,
             evidence_language=request.evidence_language,
-            document_filter=request.document_filter
+            document_filter=request.document_filter,
+            answer_language=request.answer_language,
         )
     except (ImportError, MemoryError, OSError, ValueError, RuntimeError) as error:
         print(f"Local question processing error: {error}")
@@ -126,19 +124,63 @@ def ask_question(request: SearchRequest):
 def search_documents(request: SearchRequest):
     if rag_service.retriever is None:
         raise HTTPException(status_code=503, detail="Upload a text-based PDF to initialize search.")
+    verify = request.evidence_language is not None or request.answer_language is not None
+    question, requested_language = split_answer_language(request.question.strip()) if verify else (request.question.strip(), None)
+    question_language = request.evidence_language or detect_language(question)
+    preferred_language = (
+        request.answer_language if request.answer_language in {"en", "hi"} else requested_language or question_language
+    )
     try:
         sources = rag_service.search(
-            request.question, PASSAGE_LIMIT if request.evidence_language else request.top_k, request.document_filter,
+            question, max(PASSAGE_LIMIT, request.top_k) if verify else request.top_k, request.document_filter,
         )
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error)) from error
-    if request.evidence_language is None:
+    if not verify:
         return {"sources": sources}
+    if not sources:
+        return {"sources": [], "evidence_supported": False, "answer_language": preferred_language}
     try:
-        accepted = get_evidence_verifier().verify(request.question, sources, request.evidence_language) if sources else []
+        calculation = calculate_answer(question, sources, preferred_language)
+        if calculation is not None:
+            answer, references = calculation
+            citations = [resolve_answer_page(source, quote) for source, quote in references]
+            if answer and citations and all(citations):
+                localized = answer_in_language(answer, preferred_language)
+                return {
+                    "answer": localized,
+                    "answer_language": preferred_language,
+                    "translation_unavailable": detect_language(localized) != preferred_language,
+                    "sources": citations,
+                    "evidence_supported": True,
+                }
+            return {"sources": sources[:request.top_k], "evidence_supported": False,
+                    "answer_language": preferred_language}
+        verifier = get_evidence_verifier()
+        accepted = verifier.verify(question, sources, question_language)
+        # The same fact may appear in a second PDF in the requested language.
+        answer_pool = accepted if any(detect_language(source["text"]) == preferred_language for source in accepted) else sources
+        selected = verifier.short_answer(
+            question, answer_pool, question_language,
+            require_support=answer_pool is sources, answer_language=preferred_language,
+        )
+        if selected:
+            answer, source = selected
+            citation = resolve_answer_page(source, answer)
+            if citation:
+                localized = answer_in_language(answer, preferred_language)
+                return {
+                    "answer": localized,
+                    "answer_language": preferred_language,
+                    "translation_unavailable": any(char.isalpha() for char in localized)
+                    and detect_language(localized) != preferred_language,
+                    "sources": [citation, *(other for other in accepted if other is not source)][:request.top_k],
+                    "evidence_supported": True,
+                }
     except (OSError, ValueError, RuntimeError) as error:
         raise HTTPException(status_code=503, detail="The local evidence verifier is unavailable. Check the model cache.") from error
-    return {"sources": accepted or sources, "evidence_supported": bool(accepted)}
+    return {"sources": (accepted or sources)[:request.top_k], "evidence_supported": bool(accepted),
+            "answer_language": preferred_language}
 
 
 @app.get("/documents")
@@ -187,7 +229,7 @@ def get_documents():
 @app.post("/upload")
 async def upload_pdf(
     file: UploadFile = File(...),
-    language: str = Form(...)
+    language: str = Form("auto")
 ):
     return await upload_document(file, language)
 
@@ -238,45 +280,6 @@ def summarize_doc(request: SummarizeRequest):
     except Exception as err:
         print(f"Summarization error: {err}")
         raise HTTPException(status_code=500, detail=f"Summarization failed: {err}")
-
-
-@app.post("/compare", response_model=CompareResponse)
-def compare_docs(request: CompareRequest):
-    """Retrieve passages for the same focus across indexed PDFs."""
-    try:
-        return rag_service.compare_documents(
-            filenames=request.filenames,
-            aspect=request.aspect,
-            language=request.language
-        )
-    except ValueError as val_err:
-        raise HTTPException(status_code=400, detail=str(val_err))
-    except Exception as err:
-        print(f"Comparison error: {err}")
-        raise HTTPException(status_code=500, detail=f"Comparison failed: {err}")
-
-
-@app.post("/verify-invoice")
-def check_invoice(request: InvoiceVerificationRequest):
-    retriever = rag_service.retriever
-    if retriever is None:
-        raise HTTPException(status_code=503, detail="Upload an invoice PDF to initialize the index.")
-
-    if not any(chunk.get("document_name") == request.filename for chunk in retriever.chunks):
-        raise HTTPException(status_code=404, detail="Choose an indexed invoice PDF.")
-
-    try:
-        return verify_invoice(
-            request.filename,
-            cache(read_indexed_pdf_pages),
-            retriever.search,
-            indexed_pages=indexed_pdf_pages(retriever.chunks),
-            page_budget=request.page_budget,
-        )
-    except FileNotFoundError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
-    except ValueError as error:
-        raise HTTPException(status_code=422, detail=str(error)) from error
 
 
 @app.post("/suggest-questions", response_model=SuggestedQuestionsResponse)

@@ -4,8 +4,6 @@ import { Topbar } from "./components/Topbar";
 import { DashboardView } from "./components/DashboardView";
 import { ChatView } from "./components/ChatView";
 import { SummarizerView } from "./components/SummarizerView";
-import { ComparisonView } from "./components/ComparisonView";
-import { InvoiceVerificationView } from "./components/InvoiceVerificationView";
 import { DocumentsView } from "./components/DocumentsView";
 import { HistoryView } from "./components/HistoryView";
 import { AuthView } from "./components/AuthView";
@@ -39,7 +37,6 @@ function App() {
   const [messages, setMessages] = useState([]);
   const [question, setQuestion] = useState("");
   const [queryMode, setQueryMode] = useState("verify");
-  const [localGenerationConfigured, setLocalGenerationConfigured] = useState(false);
   const [language, setLanguage] = useState("Auto-detect"); // "Auto-detect" | "English" | "हिन्दी"
   const [isLoading, setIsLoading] = useState(false);
 
@@ -95,7 +92,6 @@ function App() {
     // 1. Check health
     checkHealth().then((health) => {
       if (isMounted) {
-        setLocalGenerationConfigured(Boolean(health.local_generation_configured));
         if (["healthy", "awaiting_documents"].includes(health.status) || health.rag_initialized) {
           setBackendStatus("healthy");
         } else {
@@ -151,7 +147,7 @@ function App() {
       const result = await askQuestion({
         question: queryText,
         top_k: docFilter ? 4 : 3,
-        question_language: langCode,
+        answer_language: langCode,
         document_filter: docFilter,
         mode: queryMode,
       });
@@ -211,7 +207,8 @@ function App() {
     // Find last user question
     const lastTurn = messages.findLast((message) => message.role === "user");
     if (!lastTurn) return;
-    const { text: lastUserQ, docFilter: lastDocFilter, mode = queryMode, language: lastLanguage = language } = lastTurn;
+    const { text: lastUserQ, docFilter: lastDocFilter, language: lastLanguage = language } = lastTurn;
+    const mode = (lastTurn.mode || queryMode) === "search" ? "search" : "verify";
 
     setIsLoading(true);
     const langCode = getLanguageCode(lastLanguage);
@@ -220,7 +217,7 @@ function App() {
       const result = await askQuestion({
         question: lastUserQ,
         top_k: lastDocFilter ? 4 : 3,
-        question_language: langCode,
+        answer_language: langCode,
         document_filter: lastDocFilter,
         mode,
       });
@@ -271,10 +268,10 @@ function App() {
   };
 
   // Upload PDF handler
-  const handleUploadDocument = async (file, uploadLang) => {
+  const handleUploadDocument = async (file) => {
     setUploading(true);
     try {
-      const result = await uploadDocument(file, uploadLang);
+      const result = await uploadDocument(file);
       await loadDocuments(true);
       showToast({
         type: "success",
@@ -366,11 +363,6 @@ function App() {
     setActiveView("assistant");
   };
 
-  // Prompt chip click from dashboard or welcome screen
-  const handlePromptSelect = (promptText) => {
-    setQuestion(promptText);
-  };
-
   // Open summarizer for a specific document
   const handleOpenSummarizer = (filename) => {
     setSummarizerTargetDoc(filename);
@@ -416,8 +408,6 @@ function App() {
         <Topbar
           activeView={activeView}
           backendStatus={backendStatus}
-          language={language}
-          setLanguage={setLanguage}
           setMobileOpen={setMobileOpen}
         />
 
@@ -430,10 +420,6 @@ function App() {
               error={documentsError}
               onRefresh={() => loadDocuments()}
               onNavigate={setActiveView}
-              onAskQuestion={(query) => {
-                setQuestion(query);
-                setActiveView("assistant");
-              }}
               onOpenSummarizer={handleOpenSummarizer}
             />
           )}
@@ -448,18 +434,16 @@ function App() {
               setLanguage={setLanguage}
               queryMode={queryMode}
               setQueryMode={setQueryMode}
-              localGenerationConfigured={localGenerationConfigured}
               onSubmit={handleQuestionSubmit}
               onClearChat={() => setMessages([])}
               onCopyAnswer={() => {
                 showToast({
                   type: "success",
                   title: "Copied to Clipboard",
-                  message: "Response copied with source citation references.",
+                  message: "Answer copied.",
                 });
               }}
               onRegenerate={handleRegenerate}
-              onPromptSelect={handlePromptSelect}
               availableDocuments={indexedDocs}
               onToast={showToast}
             />
@@ -471,24 +455,6 @@ function App() {
               onNavigate={setActiveView}
               onToast={showToast}
               initialDocument={summarizerTargetDoc}
-            />
-          )}
-
-          {activeView === "comparison" && (
-            <ComparisonView
-              documents={documents}
-              onNavigate={setActiveView}
-              onToast={showToast}
-            />
-          )}
-
-          {activeView === "invoice-verification" && (
-            <InvoiceVerificationView
-              documents={indexedDocs}
-              loading={documentsLoading}
-              documentsError={documentsError}
-              onNavigate={setActiveView}
-              onToast={showToast}
             />
           )}
 

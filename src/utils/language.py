@@ -12,6 +12,21 @@ import re
 # Devanagari block used by Hindi
 _DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 _LATIN_LETTER = re.compile(r"[A-Za-z]")
+_ANSWER_LANGUAGE = re.compile(
+    r"[,;]?\s+(?:(?:please\s+)?(?:answer|reply|respond)\s+in\s+(Hindi|English)"
+    r"|(?:जवाब|उत्तर)\s+(हिंदी|हिन्दी|अंग्रेज़ी|अंग्रेजी)\s+में\s+(?:दीजिए|दें))[.!।]?\s*$",
+    re.IGNORECASE,
+)
+
+
+def split_answer_language(question: str) -> tuple[str, str | None]:
+    """Remove a trailing output-language instruction before passage retrieval."""
+    match = _ANSWER_LANGUAGE.search(question)
+    if not match:
+        return question, None
+    requested = (match.group(1) or match.group(2)).casefold()
+    language = "hi" if requested in {"hindi", "हिंदी", "हिन्दी"} else "en"
+    return question[:match.start()].rstrip(), language
 
 
 def detect_language(text: str = "", document_name: str = "") -> str:

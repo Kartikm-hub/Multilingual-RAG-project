@@ -1,1 +1,65 @@
-[]
+[
+  {
+    "chunk_id": "campus-shuttle.pdf_p1_c001",
+    "document_name": "campus-shuttle.pdf",
+    "page_number": 1,
+    "language": "en",
+    "text": "Neelvan Learning Centre\nCampus Shuttle\nThe fictional Neelvan campus shuttle leaves the main gate at 8:15 a.m. and 9:00\na.m. on weekdays. It stops at the library and then at the science block.\nA one-way ride costs ₹10. The last return shuttle leaves the science block at 5:40\np.m.\nFictional sample document"
+  },
+  {
+    "chunk_id": "computer-lab.pdf_p1_c001",
+    "document_name": "computer-lab.pdf",
+    "page_number": 1,
+    "language": "en",
+    "text": "Neelvan Learning Centre\nComputer Lab\nThe fictional Neelvan computer lab has 24 workstations and requires a student ID\nfor entry. Each booking lasts up to 90 minutes.\nThe lab closes at 5:30 p.m. Students must save their work to their own storage\nbecause local files are cleared each evening.\nFictional sample document"
+  },
+  {
+    "chunk_id": "library-rules.pdf_p1_c001",
+    "document_name": "library-rules.pdf",
+    "page_number": 1,
+    "language": "en",
+    "text": "Neelvan Learning Centre\nLibrary Rules\nThe fictional Neelvan Learning Centre library opens at 9:00 a.m. and closes at 6:00\np.m. from Monday to Saturday. It is closed on Sunday.\nMembers may borrow up to 4 books for 14 days. A late fee of ₹5 per book per day\napplies after the due date.\nFictional sample document"
+  },
+  {
+    "chunk_id": "rainwater-project.pdf_p1_c001",
+    "document_name": "rainwater-project.pdf",
+    "page_number": 1,
+    "language": "en",
+    "text": "Neelvan Learning Centre\nRainwater Project\nThe fictional Neelvan campus collects roof runoff in a 5,000-litre tank. A first-flush\ndiverter routes the initial runoff away from the tank.\nThe collected water is used for garden irrigation. Maintenance staff clean the inlet\nfilter every 30 days during the rainy season.\nFictional sample document"
+  },
+  {
+    "chunk_id": "scholarship-guide.pdf_p1_c001",
+    "document_name": "scholarship-guide.pdf",
+    "page_number": 1,
+    "language": "en",
+    "text": "Neelvan Learning Centre\nScholarship Guide\nThe fictional Neelvan Merit Scholarship provides ₹12,000 per academic year.\nApplicants need at least 75% marks in their previous examination.\nApplications close on 15 August 2027. Submit the previous examination marksheet\nand an income certificate.\nFictional sample document"
+  },
+  {
+    "chunk_id": "computer-lab_hindi.pdf_p1_c001",
+    "document_name": "computer-lab_hindi.pdf",
+    "page_number": 1,
+    "language": "hi",
+    "text": "नीलवन शिक्षण केंद्र\nकंप्यूटर प्रयोगशाला\nकाल्पनिक नीलवन कंप्यूटर प्रयोगशाला में 24 कंप्यूटर हैं और प्रवेश के लिए छात्र पहचानपत्र\nआवश्यक है। हर बुकिंग अधिकतम 90 मिनट की होती है।\nप्रयोगशाला शाम 5:30 बजे बंद होती है। छात्रों को अपना काम अपने संग्रहण माध्यम पर सहेजना\nचाहिए क्योंकि स्थानीय फ़ाइलें हर शाम हटा दी जाती हैं।\nकाल्पनिक नमूना दस्तावेज़"
+  },
+  {
+    "chunk_id": "library-rules_hindi.pdf_p1_c001",
+    "document_name": "library-rules_hindi.pdf",
+    "page_number": 1,
+    "language": "hi",
+    "text": "नीलवन शिक्षण केंद्र\nपुस्तकालय के नियम\nकाल्पनिक नीलवन शिक्षण केंद्र का पुस्तकालय सोमवार से शनिवार तक सुबह 9 बजे से शाम 6 बजे\nतक खुला रहता है। रविवार को पुस्तकालय बंद रहता है।\nसदस्य 14 दिनों के लिए अधिकतम 4 पुस्तकें उधार ले सकते हैं। नियत तिथि के बाद प्रति पुस्तक\nप्रति दिन ₹5 विलंब शुल्क लगता है।\nकाल्पनिक नमूना दस्तावेज़"
+  },
+  {
+    "chunk_id": "rainwater-project_hindi.pdf_p1_c001",
+    "document_name": "rainwater-project_hindi.pdf",
+    "page_number": 1,
+    "language": "hi",
+    "text": "नीलवन शिक्षण केंद्र\nवर्षा जल परियोजना\nकाल्पनिक नीलवन परिसर में छत से बहने वाला वर्षा जल 5,000 लीटर की टंकी में जमा किया जाता\nहै। एक उपकरण शुरुआती बहाव को टंकी से दूर मोड़ देता है।\nएकत्रित जल का उपयोग बगीचे की सिंचाई के लिए होता है। बारिश के मौसम में रखरखाव कर्मचारी\nप्रवेश फ़िल्टर को हर 30 दिन में साफ़ करते हैं।\nकाल्पनिक नमूना दस्तावेज़"
+  },
+  {
+    "chunk_id": "scholarship-guide_hindi.pdf_p1_c001",
+    "document_name": "scholarship-guide_hindi.pdf",
+    "page_number": 1,
+    "language": "hi",
+    "text": "नीलवन शिक्षण केंद्र\nछात्रवृत्ति मार्गदर्शिका\nकाल्पनिक नीलवन मेधा छात्रवृत्ति के तहत प्रति शैक्षणिक वर्ष ₹12,000 मिलते हैं। आवेदकों को\nपिछली परीक्षा में कम से कम 75% अंक प्राप्त होने चाहिए।\nआवेदन की अंतिम तिथि 15 अगस्त 2027 है। पिछली परीक्षा की अंकतालिका और आय प्रमाणपत्र\nजमा करें।\nकाल्पनिक नमूना दस्तावेज़"
+  }
+]

@@ -24,18 +24,18 @@ export function ChatView({
   setLanguage,
   queryMode,
   setQueryMode,
-  localGenerationConfigured,
   onSubmit,
   onClearChat,
   onCopyAnswer,
   onRegenerate,
-  onPromptSelect,
   availableDocuments = [],
   onToast,
 }) {
   const [copiedId, setCopiedId] = useState(null);
   const [activePassage, setActivePassage] = useState(null);
-  const [selectedDocFilter, setSelectedDocFilter] = useState("all");
+  const [documentFilter, setSelectedDocFilter] = useState("all");
+  const selectedDocFilter = availableDocuments.some((doc) => doc.name === documentFilter) ? documentFilter : "all";
+  const canAsk = availableDocuments.length > 0 && !isLoading;
   const messagesEndRef = useRef(null);
   const textareaRef = useRef(null);
 
@@ -55,8 +55,13 @@ export function ChatView({
     }
   }, [question]);
 
-  const handleCopy = (text, id) => {
-    navigator.clipboard.writeText(text);
+  const handleCopy = async (text, id) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      onToast?.({ type: "error", title: "Could not copy the answer" });
+      return;
+    }
     setCopiedId(id);
     if (onCopyAnswer) onCopyAnswer(text);
     setTimeout(() => {
@@ -66,20 +71,19 @@ export function ChatView({
 
   const handleExportPdf = (msg) => {
     exportAsPdf({
-      title: "AI Grounded Research Response",
-      subtitle: "Multilingual Cross-Language RAG Synthesis",
+      title: "PDF answer",
       type: "Question Answering",
-      language: language === "hi" ? "हिन्दी" : "English",
+      language: /\p{Script=Devanagari}/u.test(msg.text) ? "हिन्दी" : "English",
       content: msg.text,
       sources: msg.sources || [],
-      author: "MultiRAG Academic Intelligence System",
+      author: "MultiRAG",
     });
   };
 
   const handleKeyDown = (e) => {
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
-      if (question.trim() && !isLoading) {
+      if (question.trim() && canAsk) {
         onSubmit(e, selectedDocFilter !== "all" ? [selectedDocFilter] : null);
       }
     }
@@ -87,37 +91,10 @@ export function ChatView({
 
   const handleFormSubmit = (e) => {
     e.preventDefault();
-    if (question.trim() && !isLoading) {
+    if (question.trim() && canAsk) {
       onSubmit(e, selectedDocFilter !== "all" ? [selectedDocFilter] : null);
     }
   };
-
-  const starterSuggestions = [
-    {
-      title: "Climate & Environment",
-      prompt: "जलवायु परिवर्तन के प्रमुख प्रभाव और उपाय क्या हैं?",
-      badge: "हिन्दी",
-      icon: "🌱",
-    },
-    {
-      title: "Renewable Energy",
-      prompt: "What are the core technical advantages of renewable energy systems?",
-      badge: "English",
-      icon: "☀️",
-    },
-    {
-      title: "Cross-Language Synthesis",
-      prompt: "Summarize findings across both Hindi and English documents in this collection.",
-      badge: "Bilingual",
-      icon: "🔄",
-    },
-    {
-      title: "Water Resource Policies",
-      prompt: "दस्तावेजों में जल संरक्षण और प्रबंधन के कौन से तरीके दिए गए हैं?",
-      badge: "हिन्दी",
-      icon: "💧",
-    },
-  ];
 
   return (
     <section className="chat-container">
@@ -131,17 +108,6 @@ export function ChatView({
 
       {/* Chat Sub-Header */}
       <div className="chat-header-bar">
-        <div className="chat-header-info">
-          <div className="chat-model-indicator">
-            <span className="pulsing-green-dot" />
-            <span className="model-name">Local PDF search and evidence verification</span>
-          </div>
-          <span className="chat-header-separator">·</span>
-          <span className="chat-header-desc">
-            Bilingual Document Grounding (English / हिन्दी)
-          </span>
-        </div>
-
         {/* Header Actions */}
         <div className="chat-header-actions">
           {availableDocuments.length > 0 && (
@@ -152,6 +118,7 @@ export function ChatView({
                 onChange={(e) => setSelectedDocFilter(e.target.value)}
                 className="doc-filter-select"
                 title="Limit search to a specific document or search all"
+                aria-label="Source PDF"
               >
                 <option value="all">Search All Documents ({availableDocuments.length})</option>
                 {availableDocuments.map((d) => (
@@ -181,51 +148,9 @@ export function ChatView({
       <div className="chat-scroll-area">
         {messages.length === 0 ? (
           <div className="chat-welcome-state">
-            <div className="welcome-badge">
-              <SparklesIcon size={16} />
-              <span>Cross-Lingual Retrieval-Augmented Generation</span>
-            </div>
-
-            <h1 className="welcome-headline">
-              Ask anything across your{" "}
-              <span className="headline-gradient">multilingual documents</span>
-            </h1>
-
             <p className="welcome-subtext">
-              Submit your inquiry in either Hindi or English. MultiRAG searches the
-              underlying FAISS vector space, extracts relevant evidence passages, and
-              synthesizes answers grounded directly in cited documents.
+              {availableDocuments.length ? "Ask a question about your PDFs." : "Upload a PDF in My Documents to get started."}
             </p>
-
-            <div className="welcome-language-row">
-              <span className="lang-tag">🇬🇧 English Sources</span>
-              <span className="lang-tag">🇮🇳 हिन्दी Sources</span>
-              <span className="lang-tag">⚡ Vector Similarity</span>
-              <span className="lang-tag">📖 Page-level Citations</span>
-            </div>
-
-            <div className="welcome-suggestions-section">
-              <p className="suggestions-title">
-                <SparklesIcon size={14} /> RECOMMENDED QUERIES TO START
-              </p>
-              <div className="suggestions-grid">
-                {starterSuggestions.map((item, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    className="suggestion-tile"
-                    onClick={() => onPromptSelect(item.prompt)}
-                  >
-                    <div className="suggestion-tile-header">
-                      <span className="suggestion-emoji">{item.icon}</span>
-                      <span className="suggestion-badge">{item.badge}</span>
-                    </div>
-                    <strong className="suggestion-tile-title">{item.title}</strong>
-                    <p className="suggestion-tile-query">"{item.prompt}"</p>
-                  </button>
-                ))}
-              </div>
-            </div>
           </div>
         ) : (
           <div className="messages-flow">
@@ -252,7 +177,7 @@ export function ChatView({
                   <div className="message-content-wrap">
                     <div className="message-header-meta">
                       <span className="sender-name">
-                        {isUser ? "You" : "MultiRAG Intelligence"}
+                        {isUser ? "You" : "MultiRAG"}
                       </span>
                       {msg.timestamp && (
                         <span className="message-time">
@@ -394,8 +319,7 @@ export function ChatView({
                 </div>
                 <div className="message-content-wrap">
                   <div className="message-header-meta">
-                    <span className="sender-name">MultiRAG Intelligence</span>
-                    <span className="message-status-pill">Thinking...</span>
+                    <span className="sender-name">MultiRAG</span>
                   </div>
                   <div className="loading-generating-box">
                     <div className="typing-dots">
@@ -427,10 +351,10 @@ export function ChatView({
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Ask a question in English or Hindi (e.g. 'Compare the major findings of these documents')..."
+              placeholder="Ask in English or Hindi…"
               rows={1}
               maxLength={2000}
-              disabled={isLoading}
+              disabled={!canAsk}
               className="composer-textarea"
               aria-label="Ask your question"
             />
@@ -438,7 +362,7 @@ export function ChatView({
             <button
               type="submit"
               className="composer-send-btn"
-              disabled={!question.trim() || isLoading}
+              disabled={!question.trim() || !canAsk}
               aria-label="Send inquiry"
               title="Send inquiry (Enter)"
             >
@@ -452,21 +376,20 @@ export function ChatView({
                 <span className="lang-label">Mode</span>
                 <select value={queryMode} onChange={(event) => setQueryMode(event.target.value)}
                   disabled={isLoading} className="lang-select" aria-label="Question mode">
-                  {localGenerationConfigured && <option value="generate-local">Local answer (mT5)</option>}
                   <option value="verify">Verify evidence</option>
                   <option value="search">Find passages</option>
                 </select>
               </label>
               <label className="language-badge-selector">
                 <GlobeIcon size={14} />
-                <span className="lang-label">Question language</span>
+                <span className="lang-label">Answer language</span>
                 <select
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
                   disabled={isLoading || queryMode === "search"}
                   className="lang-select"
                 >
-                  <option value="Auto-detect">Auto-detect (Same as query)</option>
+                  <option value="Auto-detect">Same as question</option>
                   <option value="English">English</option>
                   <option value="हिन्दी">हिन्दी (Hindi)</option>
                 </select>
@@ -486,16 +409,9 @@ export function ChatView({
               )}
             </div>
 
-            <div className="composer-hint-right">
-              <span className="hint-keys">
-                Press <kbd>Enter</kbd> to send, <kbd>Shift + Enter</kbd> for newline
-              </span>
-            </div>
           </div>
         </form>
 
-        {queryMode === "verify" && <p className="composer-disclaimer">Experimental verifier. Check the quoted passage against your question.</p>}
-        {queryMode === "generate-local" && <p className="composer-disclaimer">Experimental mT5 selects a short answer in the source language. Check the cited page for accuracy.</p>}
       </div>
     </section>
   );

@@ -50,15 +50,15 @@ export async function fetchDocuments() {
  * @param {Object} payload
  * @param {string} payload.question - The user query
  * @param {number} [payload.top_k=3] - Number of chunks to retrieve (1-15)
- * @param {string} [payload.question_language="auto"] - "auto" | "en" | "hi"
+ * @param {string} [payload.answer_language="auto"] - "auto" | "en" | "hi"
  * @param {string[]} [payload.document_filter=null] - Optional list of document filenames
  */
 export async function askQuestion({
   question,
   top_k = 3,
-  question_language = "auto",
+  answer_language = "auto",
   document_filter = null,
-  mode = "generate-local",
+  mode = "verify",
 }) {
   const body = {
     question: question.trim(),
@@ -70,9 +70,7 @@ export async function askQuestion({
   }
 
   if (mode === "verify" || mode === "generate-local") {
-    body.evidence_language = question_language === "auto"
-      ? (/\p{Script=Devanagari}/u.test(question) ? "hi" : "en")
-      : question_language;
+    body.answer_language = answer_language;
   }
 
   const route = mode === "generate-local" ? "/ask" : "/search";
@@ -91,12 +89,16 @@ export async function askQuestion({
   }
 
   if (mode === "verify") {
+    const hindi = data.answer_language === "hi";
+    const translationNote = hindi
+      ? "अनुवाद उपलब्ध नहीं है। मूल पाठ दिखाया गया है।"
+      : "Translation unavailable. Showing the original wording.";
     return {
       ...data,
-      answer: data.evidence_supported
-        ? `Possible supporting evidence found.\n\n${data.sources[0]?.text || ""}`
-        : "Insufficient supporting evidence in the retrieved passages.",
-      sourceLabel: data.evidence_supported ? "Possible supporting passages" : "Retrieved passages for review",
+      answer: data.answer
+        ? data.translation_unavailable ? `${data.answer}\n\n${translationNote}` : data.answer
+        : hindi ? "पर्याप्त प्रमाण नहीं मिला।" : "Insufficient supporting evidence.",
+      sourceLabel: data.answer ? "Sources" : "Passages for review",
     };
   }
   if (mode === "search") {
@@ -111,9 +113,8 @@ export async function askQuestion({
 /**
  * Upload a PDF document and index it
  * @param {File} file - PDF file object
- * @param {string} language - "hi" | "en"
  */
-export async function uploadDocument(file, language) {
+export async function uploadDocument(file) {
   if (!file) throw new Error("Please select a file to upload.");
   if (!file.name.toLowerCase().endsWith(".pdf")) {
     throw new Error("Only PDF files are supported.");
@@ -121,7 +122,6 @@ export async function uploadDocument(file, language) {
 
   const formData = new FormData();
   formData.append("file", file);
-  formData.append("language", language);
 
   const response = await fetch(`${API_BASE_URL}/upload`, {
     method: "POST",
@@ -181,44 +181,6 @@ export async function summarizeDocument({ filename, summary_type = "detailed", l
     throw new Error(data.detail || "Failed to generate document summary.");
   }
 
-  return data;
-}
-
-/**
- * Compare two or more documents
- * @param {Object} params
- * @param {string[]} params.filenames - List of PDF filenames
- * @param {string} [params.aspect] - Specific research aspect
- * @param {string} [params.language="en"] - "en" | "hi"
- */
-export async function compareDocuments({ filenames, aspect = null, language = "en" }) {
-  const response = await fetch(`${API_BASE_URL}/compare`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({ filenames, aspect, language }),
-  });
-
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    throw new Error(data.detail || "Failed to generate document comparison.");
-  }
-
-  return data;
-}
-
-export async function verifyInvoice(filename, pageBudget = 6) {
-  const response = await fetch(`${API_BASE_URL}/verify-invoice`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ filename, page_budget: pageBudget }),
-  });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    throw new Error(typeof data.detail === "string" ? data.detail : "Invoice verification failed.");
-  }
   return data;
 }
 

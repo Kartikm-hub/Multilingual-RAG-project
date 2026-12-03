@@ -144,12 +144,9 @@ export function SummarizerView({
       {/* Header */}
       <div className="summarizer-header">
         <div>
-          <div className="eyebrow-tag">
-            <SparklesIcon size={14} /> AI DOCUMENT SUMMARIZATION
-          </div>
-          <h1 className="summarizer-title">Document Summarization Studio</h1>
+          <h1 className="summarizer-title">Summarize PDF</h1>
           <p className="summarizer-subtitle">
-            Select a focus to extract relevant passages and page numbers. Excerpts use the PDF's original language.
+            Excerpts use the PDF’s original language.
           </p>
         </div>
       </div>
